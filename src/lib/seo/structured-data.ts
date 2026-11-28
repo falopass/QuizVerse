@@ -24,6 +24,8 @@ export function organizationNode(): JsonLdNode {
     '@id': `${SITE_URL}/#organization`,
     name: SITE_NAME,
     url: SITE_URL,
+    description:
+      'Bilingual editorial quiz platform for pop culture trivia and personality tests in English and Spanish at quizverse.org.',
     logo: {
       '@type': 'ImageObject',
       '@id': `${SITE_URL}/#logo`,

@@ -277,6 +277,23 @@ describe('QuizDetailPage · render SEO', () => {
     );
   });
 
+  it('muestra las partidas visibles cuando plays_count > 0 en coherencia con JSON-LD', async () => {
+    const { container } = await renderDetail('es', makeQuiz({ plays_count: 2 }));
+
+    expect(screen.getByText('Partidas')).toBeInTheDocument();
+    expect(screen.getByText('2')).toBeInTheDocument();
+    const quizNode = jsonLdGraph(container)['@graph'].find((n) => n['@type'] === 'Quiz') as
+      | (GraphNode & { interactionStatistic?: { userInteractionCount?: number } })
+      | undefined;
+    expect(quizNode?.interactionStatistic?.userInteractionCount).toBe(2);
+  });
+
+  it('oculta la fila de partidas cuando plays_count es 0', async () => {
+    await renderDetail('en', makeQuiz({ language: 'en', plays_count: 0 }));
+
+    expect(screen.queryByText('Plays')).not.toBeInTheDocument();
+  });
+
   it('si el slug no existe llama a notFound()', async () => {
     await expect(renderDetail('es', null)).rejects.toThrow('notFound');
   });

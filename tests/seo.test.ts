@@ -13,10 +13,12 @@ import {
   categoryPath,
   isoDuration,
   itemListNode,
+  organizationNode,
   quizNode,
   quizPath,
   webPageNode,
 } from '@/lib/seo/structured-data';
+import { getFaq } from '@/lib/i18n/faq';
 import { aboutOgImage, contactOgImage, leaderboardOgImage, SITE_URL } from '@/lib/seo/site';
 import type { Quiz } from '@/types/quiz';
 
@@ -222,6 +224,18 @@ describe('structured data', () => {
   it('formats durations as ISO 8601', () => {
     expect(isoDuration(4)).toBe('PT4M');
     expect(isoDuration(0)).toBe('PT1M');
+  });
+
+  it('emits a factual disambiguating description on Organization', () => {
+    const org = organizationNode();
+    expect(org.description).toContain('quizverse.org');
+  });
+
+  it('keeps bilingual FAQ language claim accurate without promising 100% parity', () => {
+    const enLang = getFaq('en').find((item) => /languages/i.test(item.question));
+    const esLang = getFaq('es').find((item) => /idiomas/i.test(item.question));
+    expect(enLang?.answer).not.toMatch(/full catalog in both/i);
+    expect(esLang?.answer).not.toMatch(/catálogo completo en ambos/i);
   });
 });
 
