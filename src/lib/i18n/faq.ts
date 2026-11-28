@@ -20,7 +20,7 @@ const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
     {
       question: 'What languages is QuizVerse available in?',
       answer:
-        'English and Spanish, with the full catalog in both. You can switch languages anytime from the selector in the top menu.',
+        'English and Spanish. Most of our editorial catalog is available in both languages, and you can switch anytime from the selector in the top menu.',
     },
     {
       question: 'How do you play and how does scoring work?',
@@ -72,7 +72,7 @@ const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
     {
       question: '¿En qué idiomas está QuizVerse?',
       answer:
-        'En español y en inglés, con el catálogo completo en ambos. Puedes cambiar de idioma en cualquier momento desde el selector del menú superior.',
+        'En español y en inglés. Gran parte del catálogo editorial está disponible en ambos idiomas y puedes cambiar en cualquier momento desde el selector del menú superior.',
     },
     {
       question: '¿Cómo se juega y cómo se puntúa?',

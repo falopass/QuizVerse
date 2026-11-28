@@ -210,6 +210,12 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
                 </dd>
               </div>
             )}
+            {quiz.plays_count > 0 && (
+              <div>
+                <dt>{es ? 'Partidas' : 'Plays'}</dt>
+                <dd>{quiz.plays_count.toLocaleString(es ? 'es-ES' : 'en-US')}</dd>
+              </div>
+            )}
           </dl>
           <div className="arcade-report">
             <ReportButton quizId={quiz.id} quizSlug={quiz.slug} locale={locale} />
