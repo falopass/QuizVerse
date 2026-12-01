@@ -202,6 +202,12 @@ export default async function LocalizedHomePage({ params }: LocalePageProps) {
           >
             {dictionary.footer.whatsNew} ↗
           </Link>
+          <Link
+            href={localizeHref(locale, '/indice')}
+            className="text-accent-primary text-xs font-semibold"
+          >
+            {dictionary.footer.catalogIndex} ↗
+          </Link>
         </div>
       </section>
     </div>

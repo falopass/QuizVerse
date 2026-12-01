@@ -63,6 +63,11 @@ describe('Footer · estructura', () => {
     const brand = screen.getByRole('navigation', { name: 'QuizVerse' });
     expect(brand.textContent).toContain('About');
     expect(brand.textContent).toContain('FAQ');
+    expect(brand.textContent).toContain('Embed a quiz');
     expect(brand.textContent).toContain('Contact');
+    expect(screen.getByRole('link', { name: 'Embed a quiz' })).toHaveAttribute(
+      'href',
+      '/en/widget'
+    );
   });
 });

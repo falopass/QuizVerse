@@ -1,7 +1,16 @@
 import type { Locale } from '@/lib/i18n/dictionaries';
 import type { Category, Quiz } from '@/types/quiz';
 import { getLocalizedDifficultyLabel, getLocalizedTypeLabel } from '@/lib/i18n/catalog';
-import { BRAND_LOGO, SITE_NAME, SITE_URL, absoluteUrl, safePath } from './site';
+import {
+  BRAND_LOGO,
+  CREATOR_NAME,
+  CREATOR_SAME_AS,
+  ORGANIZATION_SAME_AS,
+  SITE_NAME,
+  SITE_URL,
+  absoluteUrl,
+  safePath,
+} from './site';
 
 export type JsonLdNode = Record<string, unknown>;
 
@@ -15,6 +24,21 @@ export function buildGraph(nodes: Array<JsonLdNode | null | undefined>): JsonLdG
   return {
     '@context': 'https://schema.org',
     '@graph': nodes.filter((node): node is JsonLdNode => Boolean(node)),
+  };
+}
+
+export function founderPersonNode(locale: Locale = 'en'): JsonLdNode {
+  return {
+    '@type': 'Person',
+    '@id': `${SITE_URL}/#founder`,
+    name: CREATOR_NAME,
+    url: `${SITE_URL}/${locale}/about`,
+    jobTitle:
+      locale === 'es'
+        ? 'Desarrollador y creador de QuizVerse'
+        : 'Developer and creator of QuizVerse',
+    worksFor: { '@id': `${SITE_URL}/#organization` },
+    sameAs: [...CREATOR_SAME_AS],
   };
 }
 
@@ -37,6 +61,13 @@ export function organizationNode(): JsonLdNode {
       caption: SITE_NAME,
     },
     image: { '@id': `${SITE_URL}/#logo` },
+    founder: {
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#founder`,
+      name: CREATOR_NAME,
+      url: `${SITE_URL}/en/about`,
+    },
+    sameAs: [...ORGANIZATION_SAME_AS],
   };
 }
 

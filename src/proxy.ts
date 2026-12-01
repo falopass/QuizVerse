@@ -99,6 +99,11 @@ const CACHEABLE_PAGE_RE =
 // una caché que no discrimine `search`.
 const QUERY_DYNAMIC_PAGE_RE = /^\/(en|es)\/category\/[^/.]+\/?$/;
 
+// HSTS para respuestas emitidas directamente por el proxy (redirecciones de
+// idioma desde `/` y verificación de Search Console): `next.config.ts` ya la
+// aplica en las rutas Next y `/embed/{en,es}/*`, y `public/_headers` en assets.
+const HSTS_HEADER = 'max-age=63072000; includeSubDomains; preload';
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -117,7 +122,10 @@ export async function proxy(request: NextRequest) {
   // Search Console verification lives at the root and must answer before any
   // locale redirect or auth round-trip.
   const verification = googleVerificationResponse(pathname);
-  if (verification) return verification;
+  if (verification) {
+    verification.headers.set('Strict-Transport-Security', HSTS_HEADER);
+    return verification;
+  }
 
   // Solo los errores sin params necesitan este fallback; los layouts usan la ruta.
   request.headers.set(
@@ -187,6 +195,7 @@ export async function proxy(request: NextRequest) {
   // SEO debe consolidarse en la URL localizada.
   const redirect = NextResponse.redirect(redirectUrl, pathname === '/' ? 307 : 308);
   redirect.headers.set('Vary', 'Accept-Language');
+  redirect.headers.set('Strict-Transport-Security', HSTS_HEADER);
   return redirect;
 }
 

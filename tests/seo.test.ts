@@ -11,6 +11,7 @@ import {
   buildGraph,
   breadcrumbNode,
   categoryPath,
+  founderPersonNode,
   isoDuration,
   itemListNode,
   organizationNode,
@@ -226,9 +227,31 @@ describe('structured data', () => {
     expect(isoDuration(0)).toBe('PT1M');
   });
 
-  it('emits a factual disambiguating description on Organization', () => {
+  it('emits description, founder and verified sameAs on Organization', () => {
     const org = organizationNode();
     expect(org.description).toContain('quizverse.org');
+    expect(org.sameAs).toContain('https://github.com/falopass/QuizVerse');
+    expect(org.founder).toMatchObject({
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#founder`,
+      name: 'Diego Bravo Opazo',
+    });
+  });
+
+  it('emits founderPersonNode with verified GitHub sameAs in both locales', () => {
+    const enFounder = founderPersonNode('en');
+    expect(enFounder).toMatchObject({
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#founder`,
+      name: 'Diego Bravo Opazo',
+      url: `${SITE_URL}/en/about`,
+      worksFor: { '@id': `${SITE_URL}/#organization` },
+      sameAs: ['https://github.com/falopass'],
+    });
+
+    const esFounder = founderPersonNode('es');
+    expect(esFounder.url).toBe(`${SITE_URL}/es/about`);
+    expect(esFounder.jobTitle).toBe('Desarrollador y creador de QuizVerse');
   });
 
   it('keeps bilingual FAQ language claim accurate without promising 100% parity', () => {

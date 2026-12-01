@@ -3,9 +3,14 @@ import { hasLocale } from '@/lib/i18n/dictionaries';
 import { localizeHref } from '@/lib/i18n/navigation';
 import type { Metadata } from 'next';
 import { buildMetadata } from '@/lib/seo/metadata';
-import { aboutOgImage } from '@/lib/seo/site';
+import { CREATOR_GITHUB_URL, aboutOgImage } from '@/lib/seo/site';
 import { JsonLd } from '@/components/seo/json-ld';
-import { breadcrumbNode, buildGraph, webPageNode } from '@/lib/seo/structured-data';
+import {
+  breadcrumbNode,
+  buildGraph,
+  founderPersonNode,
+  webPageNode,
+} from '@/lib/seo/structured-data';
 
 export async function generateMetadata({
   params,
@@ -39,6 +44,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       <JsonLd
         data={buildGraph([
           webPageNode(`/${lang}/about`, lang, title),
+          founderPersonNode(lang),
           breadcrumbNode([
             { name: lang === 'es' ? 'Inicio' : 'Home', path: `/${lang}` },
             { name: title, path: `/${lang}/about` },
@@ -52,9 +58,17 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           {lang === 'es' ? (
             <>
               <p>
-                QuizVerse es creado y mantenido por Diego Bravo Opazo, desarrollador y estudiante de
-                Ingeniería Civil en Computación, como un proyecto web independiente y bilingüe en
-                QuizVerse.org.
+                QuizVerse es creado y mantenido por{' '}
+                <a
+                  href={CREATOR_GITHUB_URL}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  className="text-accent-primary underline"
+                >
+                  Diego Bravo Opazo
+                </a>
+                , desarrollador y estudiante de Ingeniería Civil en Computación, como un proyecto
+                web independiente y bilingüe en QuizVerse.org.
               </p>
               <p>
                 El catálogo ofrece formatos de trivia y personalidad sobre cultura pop, ciencia,
@@ -65,9 +79,17 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           ) : (
             <>
               <p>
-                QuizVerse is built and maintained by Diego Bravo Opazo, a developer and Civil
-                Computer Engineering student, as an independent bilingual web project at
-                QuizVerse.org.
+                QuizVerse is built and maintained by{' '}
+                <a
+                  href={CREATOR_GITHUB_URL}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  className="text-accent-primary underline"
+                >
+                  Diego Bravo Opazo
+                </a>
+                , a developer and Civil Computer Engineering student, as an independent bilingual
+                web project at QuizVerse.org.
               </p>
               <p>
                 The catalog focuses on trivia and personality formats across pop culture, science,

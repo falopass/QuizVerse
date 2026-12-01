@@ -98,12 +98,18 @@ describe('next.config headers()', () => {
     expect(csp).toContain('frame-src');
   });
 
-  it('keeps /embed framable: CSP without frame-ancestors, no X-Frame-Options', async () => {
+  it('keeps /embed framable while still sending HSTS on normal and embed routes', async () => {
     const { rules } = await loadConfig();
+    expect(headerValue(rules[0], 'Strict-Transport-Security')).toBe(
+      'max-age=63072000; includeSubDomains; preload'
+    );
     const embedRules = rules.filter((r) => r.source.startsWith('/embed/'));
     expect(embedRules).toHaveLength(2);
 
     for (const rule of embedRules) {
+      expect(headerValue(rule, 'Strict-Transport-Security')).toBe(
+        'max-age=63072000; includeSubDomains; preload'
+      );
       const csp = headerValue(rule, 'Content-Security-Policy-Report-Only');
       expect(csp).toBeDefined();
       expect(csp).not.toContain('frame-ancestors');
@@ -174,8 +180,11 @@ describe('public/_headers (Cloudflare assets layer)', () => {
     expect(section).toContain(`Cache-Control: ${cacheControl}`);
   });
 
-  it('sets nosniff on every static asset', () => {
+  it('sets nosniff and HSTS on every static asset', () => {
     const all = file.split(/\n\s*\n/).find((block) => block.startsWith('/*\n'));
     expect(all).toContain('X-Content-Type-Options: nosniff');
+    expect(all).toContain(
+      'Strict-Transport-Security: max-age=63072000; includeSubDomains; preload'
+    );
   });
 });

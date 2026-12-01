@@ -303,21 +303,41 @@ describe('LocalizedCategoryPage · paginación', () => {
     makeQuiz({ id: `q${index}`, slug: `quiz-${index}`, title: `Quiz ${index}` })
   );
 
-  it('la página 1 enlaza a la 2 con ?page y no muestra anterior', async () => {
+  it('la página 1 enlaza a la 2 con ?page y saltos numerados sin anterior', async () => {
     dbMocks.getCategoryPayload.mockResolvedValue(
       payload({ quizzes: manyQuizzes, totalQuizzes: 100, page: 1, pageCount: 3 })
     );
 
     await renderPage();
 
-    expect(screen.getByRole('navigation', { name: 'Paginación' })).toHaveTextContent(
-      'Página 1 / 3'
-    );
+    const nav = screen.getByRole('navigation', { name: 'Paginación' });
+    expect(nav).toHaveTextContent('Página 1 / 3');
     expect(screen.getByRole('link', { name: /Siguiente/ })).toHaveAttribute(
       'href',
       '/es/category/movies-tv?page=2'
     );
+    expect(screen.getByRole('link', { name: 'Página 3' })).toHaveAttribute(
+      'href',
+      '/es/category/movies-tv?page=3'
+    );
     expect(screen.queryByRole('link', { name: /Anterior/ })).not.toBeInTheDocument();
+  });
+
+  it('en hubs largos enlaza cuartiles y última página para aplanar profundidad', async () => {
+    dbMocks.getCategoryPayload.mockResolvedValue(
+      payload({ quizzes: manyQuizzes, totalQuizzes: 500, page: 1, pageCount: 14 })
+    );
+
+    await renderPage();
+
+    expect(screen.getByRole('link', { name: 'Página 7' })).toHaveAttribute(
+      'href',
+      '/es/category/movies-tv?page=7'
+    );
+    expect(screen.getByRole('link', { name: 'Página 14' })).toHaveAttribute(
+      'href',
+      '/es/category/movies-tv?page=14'
+    );
   });
 
   it('la página intermedia enlaza anterior a la URL limpia y siguiente con ?page', async () => {

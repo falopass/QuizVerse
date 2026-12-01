@@ -95,4 +95,27 @@ describe('generateMetadata — ficha de quiz como artículo', () => {
       'x-default': `${SITE_URL}/en/quiz/space-trivia`,
     });
   });
+
+  it('alinea client words para la consulta verificada pokemon energy test', async () => {
+    mocks.getQuizBySlug.mockResolvedValue(
+      makeQuiz({
+        slug: 'en-which-pokemon-energy-matches-you-best',
+        title: 'Which Pokémon energy matches you best?',
+        quiz_type: 'personality',
+      })
+    );
+
+    const metadata = await generateMetadata({
+      params: params('en-which-pokemon-energy-matches-you-best'),
+    });
+    const title =
+      typeof metadata.title === 'string'
+        ? metadata.title
+        : metadata.title && 'absolute' in metadata.title
+          ? metadata.title.absolute
+          : '';
+
+    expect(title.toLowerCase()).toContain('pokemon energy test');
+    expect(metadata.description?.toLowerCase()).toContain('pokemon energy test');
+  });
 });

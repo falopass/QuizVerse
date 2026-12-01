@@ -13,6 +13,7 @@ import { InviteBar } from '@/components/shared/invite-bar';
 import { QuizCoverArt } from '@/components/shared/quiz-cover-art';
 import { getPublishedQuizzes, getQuizBySlug, getRelatedQuizzesBySlug } from '@/lib/data/public';
 import { getQuizFandom } from '@/lib/data/fandom';
+import { getQuizCategoryNeighbors } from '@/lib/data/internal-links';
 import { getStockCoverEntry } from '@/lib/data/stock-cover-manifest';
 import { LAUNCH_QUIZZES } from '@/lib/data/launch-catalog';
 import { getDictionary } from '@/lib/i18n/dictionaries';
@@ -70,6 +71,17 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
   // Category names are localized for display, breadcrumbs and JSON-LD.
   const quiz = localizeQuizCategory(stored, locale);
   const stockCover = getStockCoverEntry(quiz.slug);
+  const fandomSiblingSlugs = fandom
+    ? fandom.quizzes
+        .filter((item) => item.slug !== quiz.slug)
+        .slice(0, 4)
+        .map((item) => item.slug)
+    : [];
+  const neighbors = await getQuizCategoryNeighbors(locale, quiz.slug, quiz.category?.slug ?? null, [
+    quiz.slug,
+    ...fandomSiblingSlugs,
+    ...related.slice(0, 3).map((item) => item.slug),
+  ]);
 
   const es = locale === 'es';
   const typeSlug =
@@ -358,6 +370,29 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
               ? `Ver todos los quizzes de ${quiz.category.name} ↗`
               : `See all ${quiz.category.name} quizzes ↗`}
           </Link>
+        </section>
+      )}
+
+      {neighbors.length > 0 && (
+        <section className="arcade-related" aria-labelledby="category-neighbors">
+          <div className="arcade-section-head">
+            <h2 id="category-neighbors">
+              {quiz.category
+                ? es
+                  ? `Sigue explorando en ${quiz.category.name}`
+                  : `Keep exploring ${quiz.category.name}`
+                : es
+                  ? 'Más quizzes para descubrir'
+                  : 'More quizzes to discover'}
+            </h2>
+          </div>
+          <nav className="arcade-filters" aria-labelledby="category-neighbors">
+            {neighbors.map((neighbor) => (
+              <Link key={neighbor.slug} prefetch={false} href={quizPath(locale, neighbor.slug)}>
+                {neighbor.title}
+              </Link>
+            ))}
+          </nav>
         </section>
       )}
 
