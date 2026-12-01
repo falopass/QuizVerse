@@ -96,7 +96,10 @@ export default async function LocalizedQuizExplorerPage({
         totalQuizzes={totalQuizzes}
         isFallback={isFallback}
         copy={{
-          title: dictionary.explore.title,
+          title: dictionary.explore.title.replace(
+            '{count}',
+            new Intl.NumberFormat(locale).format(totalQuizzes)
+          ),
           subtitle: dictionary.explore.subtitle,
           searchPlaceholder: dictionary.explore.searchPlaceholder,
           emptyTitle: dictionary.explore.emptyTitle,

@@ -166,6 +166,12 @@ export interface Dictionary {
     typesTrivia: string;
     typesPersonality: string;
     typesMixed: string;
+    formatTitle: string;
+    formatBody: string;
+    fanNotice: string;
+    trustLine: string;
+    recommendationTrivia: string;
+    recommendationPersonality: string;
     categoryLink: string;
     moreFrom: string;
     hubLink: string;
@@ -240,8 +246,8 @@ const dictionaries: Record<Locale, Dictionary> = {
       },
     },
     explore: {
-      title: 'Explore the full catalog',
-      subtitle: 'Search by feeling, topic, pace or popularity.',
+      title: 'Explore all {count} quizzes',
+      subtitle: 'Free trivia and personality quizzes, filtered by topic, format and pace.',
       searchPlaceholder: 'Search for fandoms, topics, vibes or creators',
       allCategories: 'All categories',
       emptyTitle: 'Nothing matched that search',
@@ -273,8 +279,9 @@ const dictionaries: Record<Locale, Dictionary> = {
     },
     arcade: {
       pickGame: 'Pick a game',
-      heroTitle: 'Play your pop culture.',
-      heroBody: 'Find your character. Prove you are a superfan. Do it in three minutes.',
+      heroTitle: 'Play a free quiz in under four minutes.',
+      heroBody:
+        'Factual trivia, playful personality matches and fan-made games in English and Spanish. No signup; results are for entertainment, not psychological tests.',
       featured: 'Featured',
       playFeatured: 'Play featured quiz',
       stripStart: 'Personality ✦ Trivia ✦ Fandom',
@@ -371,12 +378,20 @@ const dictionaries: Record<Locale, Dictionary> = {
       eyebrow: 'Fandom',
       title: '{name} quizzes',
       intro:
-        'All {count} {name} quizzes in one place: {types}, inside {category}. Free, no signup, instant results.',
+        'All {count} free {name} fan quizzes in one place: {types}, inside {category}. Test the facts or play for a shareable character result — no signup needed.',
       introNoCategory:
-        'All {count} {name} quizzes in one place: {types}. Free, no signup, instant results.',
-      typesTrivia: 'trivia rounds',
-      typesPersonality: 'personality tests',
-      typesMixed: 'trivia and personality tests',
+        'All {count} free {name} fan quizzes in one place: {types}. Test the facts or play for a shareable character result — no signup needed.',
+      typesTrivia: 'factual trivia rounds',
+      typesPersonality: 'playful personality tests',
+      typesMixed: 'factual trivia and playful personality tests',
+      formatTitle: 'Trivia for facts, personality for fun',
+      formatBody:
+        'Trivia cards check what you know about the franchise. Personality cards are playful fan scenarios: they match your choices to a character-style result and are not psychological tests.',
+      fanNotice:
+        'Unofficial fan-made quizzes — not affiliated with or endorsed by the rights holders.',
+      trustLine: 'Fan-made quizzes; results are entertainment, not psychological tests.',
+      recommendationTrivia: 'start here for facts',
+      recommendationPersonality: 'pick this for a shareable character result',
       categoryLink: 'See all {category} quizzes',
       moreFrom: 'More from {name}',
       hubLink: 'All {name} quizzes',
@@ -452,8 +467,8 @@ const dictionaries: Record<Locale, Dictionary> = {
       },
     },
     explore: {
-      title: 'Explora el catálogo completo',
-      subtitle: 'Busca por tema, ánimo, ritmo o popularidad.',
+      title: 'Explora los {count} quizzes',
+      subtitle: 'Trivia y tests de personalidad gratis, filtrados por tema, formato y ritmo.',
       searchPlaceholder: 'Busca fandoms, temas, estados de ánimo o creadores',
       allCategories: 'Todas las categorías',
       emptyTitle: 'No encontramos coincidencias',
@@ -485,8 +500,9 @@ const dictionaries: Record<Locale, Dictionary> = {
     },
     arcade: {
       pickGame: 'Elige un juego',
-      heroTitle: 'Juega tu cultura pop.',
-      heroBody: 'Encuentra tu personaje. Demuestra que eres fan. Hazlo en tres minutos.',
+      heroTitle: 'Juega un quiz gratis en menos de cuatro minutos.',
+      heroBody:
+        'Trivia factual, matches de personalidad lúdicos y juegos fan en español e inglés. Sin registro; los resultados son entretenimiento, no tests psicológicos.',
       featured: 'Destacado',
       playFeatured: 'Jugar el destacado',
       stripStart: 'Personalidad ✦ Trivia ✦ Fandom',
@@ -583,12 +599,21 @@ const dictionaries: Record<Locale, Dictionary> = {
       eyebrow: 'Fandom',
       title: 'Quizzes de {name}',
       intro:
-        'Aquí juntamos los {count} quizzes de {name}: {types}, dentro de {category}. Gratis, sin registro y con resultado al instante.',
+        'Aquí juntamos los {count} quizzes fan gratuitos de {name}: {types}, dentro de {category}. Pon a prueba los datos o juega por un resultado de personaje para compartir, sin registro.',
       introNoCategory:
-        'Aquí juntamos los {count} quizzes de {name}: {types}. Gratis, sin registro y con resultado al instante.',
-      typesTrivia: 'rondas de trivia',
-      typesPersonality: 'tests de personalidad',
-      typesMixed: 'trivia y tests de personalidad',
+        'Aquí juntamos los {count} quizzes fan gratuitos de {name}: {types}. Pon a prueba los datos o juega por un resultado de personaje para compartir, sin registro.',
+      typesTrivia: 'rondas de trivia factual',
+      typesPersonality: 'tests de personalidad lúdicos',
+      typesMixed: 'trivia factual y tests de personalidad lúdicos',
+      formatTitle: 'Trivia para datos, personalidad para jugar',
+      formatBody:
+        'Las cartas de trivia comprueban lo que sabes de la franquicia. Las de personalidad son escenarios fan lúdicos: cruzan tus elecciones con un resultado de estilo de personaje y no son tests psicológicos.',
+      fanNotice:
+        'Quizzes fan no oficiales — sin afiliación ni respaldo de los titulares de la marca.',
+      trustLine:
+        'Quizzes hechos por fans; los resultados son entretenimiento, no tests psicológicos.',
+      recommendationTrivia: 'empieza aquí para datos',
+      recommendationPersonality: 'elige este para un resultado de personaje compartible',
       categoryLink: 'Ver todos los quizzes de {category}',
       moreFrom: 'Más de {name}',
       hubLink: 'Todos los quizzes de {name}',

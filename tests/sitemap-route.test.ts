@@ -97,21 +97,26 @@ describe('GET /api/sitemap', () => {
     expect(xml).toContain('<urlset');
   });
 
-  it('lista las páginas editoriales en ambos locales', () => {
-    for (const path of ['/quiz', '/about', '/contact', '/privacy', '/terms', '/leaderboard']) {
+  it('lista las páginas editoriales indexables en ambos locales', () => {
+    for (const path of ['/quiz', '/about', '/contact', '/privacy', '/terms']) {
       expect(xml).toContain(`<loc>https://quizverse.org/en${path}</loc>`);
       expect(xml).toContain(`<loc>https://quizverse.org/es${path}</loc>`);
     }
     expect(xml).toContain('<loc>https://quizverse.org/en</loc>');
     expect(xml).toContain('<loc>https://quizverse.org/es</loc>');
+    expect(xml).not.toContain('/en/leaderboard</loc>');
+    expect(xml).not.toContain('/es/leaderboard</loc>');
+  });
+
+  it('no emite changefreq ni priority', () => {
+    expect(xml).not.toContain('<changefreq>');
+    expect(xml).not.toContain('<priority>');
   });
 
   it('lista el índice del catálogo en ambos locales con sus alternates', () => {
     for (const locale of ['en', 'es']) {
       const block = urlBlock(xml, `https://quizverse.org/${locale}/indice`);
       expect(block).toBeDefined();
-      expect(block).toContain('<priority>0.6</priority>');
-      expect(block).toContain('<changefreq>weekly</changefreq>');
       expect(block).toContain('xhtml:link');
       expect(block).toContain('hreflang="en" href="https://quizverse.org/en/indice"');
       expect(block).toContain('hreflang="es" href="https://quizverse.org/es/indice"');

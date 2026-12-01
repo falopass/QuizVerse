@@ -8,8 +8,13 @@ export default function Loading() {
   return (
     <EditorialLoadingStage
       variant="explore"
-      eyebrow={es ? 'Cargando' : 'Loading'}
-      title={es ? 'Cargando catálogo.' : 'Loading catalog.'}
+      eyebrow={es ? 'Catálogo' : 'Catalog'}
+      title={es ? 'Explora todos los quizzes' : 'Explore all quizzes'}
+      body={
+        es
+          ? 'Filtra trivia y tests de personalidad por tema, formato y duración.'
+          : 'Filter trivia and personality quizzes by topic, format and duration.'
+      }
     />
   );
 }

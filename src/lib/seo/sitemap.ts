@@ -15,8 +15,6 @@ export interface SitemapImage {
 export interface SitemapEntry {
   url: string;
   lastModified?: string;
-  changeFrequency?: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
-  priority?: number;
   /**
    * Versiones del mismo contenido en otros idiomas.
    *
@@ -61,12 +59,6 @@ export function generateSitemapXml(entries: SitemapEntry[], baseUrl: string): st
         if (!Number.isNaN(parsed.getTime())) {
           parts.push(`<lastmod>${parsed.toISOString()}</lastmod>`);
         }
-      }
-      if (entry.changeFrequency) {
-        parts.push(`<changefreq>${entry.changeFrequency}</changefreq>`);
-      }
-      if (typeof entry.priority === 'number') {
-        parts.push(`<priority>${entry.priority.toFixed(1)}</priority>`);
       }
       for (const image of entry.images ?? []) {
         const imageParts = [`<image:loc>${escapeXml(image.url)}</image:loc>`];

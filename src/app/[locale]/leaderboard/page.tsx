@@ -34,6 +34,8 @@ export async function generateMetadata({
     alternatePath: `/${locale === 'es' ? 'en' : 'es'}/leaderboard`,
     locale,
     image: leaderboardOgImage(locale),
+    noindex: true,
+    follow: true,
   });
 }
 

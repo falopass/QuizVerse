@@ -611,8 +611,8 @@ export function getCategoryGuide(
   const type =
     slug === 'trivia'
       ? es
-        ? 'Son trivias: después de cada respuesta ves si acertaste.'
-        : 'They are trivia rounds: you see a verdict after every answer.'
+        ? 'Son rondas de trivia gratis agrupadas por tema: ves el veredicto después de cada respuesta y puedes revisar todas al final.'
+        : 'They are free trivia rounds grouped by topic: you see a verdict after every answer and can review them all at the end.'
       : slug === 'personality'
         ? es
           ? 'Son quizzes de personalidad: cada uno termina en un perfil escrito.'

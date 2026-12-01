@@ -28,6 +28,11 @@ const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
         'In trivia, each correct answer counts toward your score; in personality quizzes there are no right answers: your choices determine the dominant profile of your result.',
     },
     {
+      question: 'Are personality results scientific?',
+      answer:
+        'No. They are entertainment and do not diagnose or measure psychological traits. The editorial policy on the About page explains how quizzes are made and corrected.',
+    },
+    {
       question: 'How do I share my result or challenge a friend?',
       answer:
         'When you finish, your result gets a unique shareable link. From there you can issue a challenge: whoever opens it plays the same quiz trying to beat your score.',
@@ -78,6 +83,11 @@ const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
       question: '¿Cómo se juega y cómo se puntúa?',
       answer:
         'En trivia, cada respuesta correcta suma un acierto; en personalidad no hay aciertos: tus elecciones definen el perfil dominante del resultado que recibes al final.',
+    },
+    {
+      question: '¿Los resultados de personalidad son científicos?',
+      answer:
+        'No. Son entretenimiento y no diagnostican ni miden rasgos psicológicos. La política editorial en Acerca de explica cómo se crean y corrigen los quizzes.',
     },
     {
       question: '¿Cómo comparto mi resultado o reto a alguien?',
