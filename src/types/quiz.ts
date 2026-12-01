@@ -4,6 +4,8 @@
 
 import type { QuizType, Difficulty, QuizStatus } from './database';
 
+export type { QuizType };
+
 export type CoverMode = 'procedural' | 'stock' | 'generated' | 'curated';
 
 export type VisualFamily =

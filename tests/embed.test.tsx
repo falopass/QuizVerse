@@ -81,7 +81,7 @@ describe('InviteBar', () => {
     expect(copied).toContain('href="https://quizverse.org/es/quiz/mi-quiz"');
     expect(screen.getByRole('link', { name: 'Incrustar este quiz' })).toHaveAttribute(
       'href',
-      '/es/widget'
+      '/es/widget?q=Mi%20Quiz'
     );
   });
 

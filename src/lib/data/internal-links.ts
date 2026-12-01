@@ -10,7 +10,7 @@ import 'server-only';
 
 import { cache } from 'react';
 import { buildFandomHubs } from '@/lib/content/franchise';
-import { getExplorePayload } from '@/lib/data/public';
+import * as publicData from '@/lib/data/public';
 import type { Locale } from '@/lib/i18n/dictionaries';
 import { selectCategoryNeighbors, selectRelatedFandoms } from '@/lib/seo/internal-links';
 import type { ExploreCardQuiz, QuizType } from '@/types/quiz';
@@ -28,8 +28,9 @@ export interface InternalFandomLink {
 }
 
 const getCachedExploreQuizzes = cache(async (locale: Locale): Promise<ExploreCardQuiz[]> => {
-  if (typeof getExplorePayload !== 'function') return [];
   try {
+    const getExplorePayload = publicData.getExplorePayload;
+    if (typeof getExplorePayload !== 'function') return [];
     const payload = await getExplorePayload(locale);
     return Array.isArray(payload?.quizzes) ? payload.quizzes : [];
   } catch {

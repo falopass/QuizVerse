@@ -103,7 +103,7 @@ export function InviteBar({ url, quizTitle, locale, labels }: InviteBarProps) {
               {embedCopied ? labels.copied : es ? 'Insertar' : 'Embed'}
             </button>
             <Link
-              href={`/${locale}/widget`}
+              href={`/${locale}/widget?q=${encodeURIComponent(quizTitle)}`}
               prefetch={false}
               className="inline-flex min-h-11 min-w-11 items-center rounded-full border border-[#474558] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
             >

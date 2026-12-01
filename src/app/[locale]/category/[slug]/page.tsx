@@ -92,14 +92,14 @@ export default async function LocalizedCategoryPage({ params, searchParams }: Ca
   if (!hasLocale(locale)) notFound();
   const page = parsePageParam(query.page);
   if (page === null) notFound();
-  const payload = await getCategoryPayload(slug, locale, page);
-  // Fuera de rango la consulta llega vacía: la página no existe, no se sirve
-  // una lista vacía con 200.
-  if (!payload || payload.quizzes.length === 0) notFound();
-  const [dictionary, fandomHubs] = await Promise.all([
+  const [payload, dictionary, fandomHubs] = await Promise.all([
+    getCategoryPayload(slug, locale, page),
     getDictionary(locale),
     getCategoryFandomHubs(locale, slug, 12),
   ]);
+  // Fuera de rango la consulta llega vacía: la página no existe, no se sirve
+  // una lista vacía con 200.
+  if (!payload || payload.quizzes.length === 0) notFound();
   const paginationWindow = buildPaginationWindow(page, payload.pageCount);
   const category = localizeCategory(payload.category, locale)!;
   const quizzes = localizeQuizList(payload.quizzes, locale);
