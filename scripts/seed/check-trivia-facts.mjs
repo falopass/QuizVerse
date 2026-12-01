@@ -113,7 +113,7 @@ export function validateTriviaFacts(quizzes, { file = 'input' } = {}) {
       }
       if (
         /Hades II/i.test(`${quiz.title} ${quiz.source_topic}`) &&
-        /(arma inicial|arma.*comienza|comienza.*arma|al inicio del juego|arma.*inicio|weapon.*start|start.*weapon)/i.test(
+        /(arma inicial|arma.*comienza|comienza.*arma|arma.*inicio|inicio.*arma|weapon.*start|start.*weapon)/i.test(
           question.question
         ) &&
         !/(witch'?s staff|bastón de bruja)/i.test(answer)
