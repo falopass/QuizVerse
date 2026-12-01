@@ -5,6 +5,7 @@ import { hasLocale } from '@/lib/i18n/dictionaries';
 import { getPublishedQuizzes, getQuizBySlug, getQuizLocaleRedirect } from '@/lib/data/public';
 import { getEquivalentQuizSlug } from '@/lib/data/quiz-locale-map';
 import { buildMetadata } from '@/lib/seo/metadata';
+import { buildQuizSeoDescription, buildQuizSeoTitle } from '@/lib/seo/quiz-metadata';
 import { quizOgImage } from '@/lib/seo/site';
 
 export async function generateStaticParams() {
@@ -40,14 +41,9 @@ export async function generateMetadata({
   const equivalentSlug = getEquivalentQuizSlug(slug, otherLocale);
   const counterpart = equivalentSlug ? await getQuizBySlug(equivalentSlug, otherLocale) : null;
 
-  const fallbackDescription =
-    locale === 'es'
-      ? `${quiz.questions.length} preguntas de ${quiz.title} en QuizVerse. Gratis, sin registro y con resultado al instante.`
-      : `${quiz.questions.length} questions in ${quiz.title} on QuizVerse. Free, no signup, instant result.`;
-
   return buildMetadata({
-    title: quiz.title,
-    description: quiz.description ?? fallbackDescription,
+    title: buildQuizSeoTitle(quiz, locale),
+    description: buildQuizSeoDescription(quiz, locale),
     path: `/${locale}/quiz/${encodeURIComponent(quiz.slug)}`,
     // Only emit a translated hreflang when the translated quiz actually exists.
     alternatePath: counterpart
