@@ -15,9 +15,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const DEFAULT_INPUTS = [
-  join(ROOT, 'generated', 'trending-seed.normalized.json'),
-];
+const DEFAULT_INPUTS = [join(ROOT, 'generated', 'trending-seed.normalized.json')];
 
 const META_EXPLANATION_PATTERNS = [
   /\bcorrigiendo\b/i,
