@@ -67,14 +67,21 @@ describe('JSON-LD en páginas institucionales', () => {
     });
   }
 
-  it('/about emite la URL en inglés sin duplicar el prefijo de idioma', async () => {
+  it('/about emite la URL en inglés y declara la entidad del creador', async () => {
     const graph = await renderGraph(AboutPage, 'en');
     const webPage = graph['@graph'].find((node) => node['@type'] === 'WebPage');
+    const person = graph['@graph'].find((node) => node['@type'] === 'Person');
 
     expect(webPage).toMatchObject({
       url: `${SITE_URL}/en/about`,
       name: 'About QuizVerse',
       inLanguage: 'en',
+    });
+    expect(person).toMatchObject({
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#founder`,
+      name: 'Diego Bravo Opazo',
+      sameAs: ['https://github.com/falopass'],
     });
   });
 });

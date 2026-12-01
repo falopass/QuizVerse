@@ -28,11 +28,14 @@ beforeEach(() => {
 });
 
 describe('proxy — locale redirect', () => {
-  it('redirects / to /es when Accept-Language prefers Spanish', async () => {
+  it('redirects / to /es when Accept-Language prefers Spanish and emits HSTS', async () => {
     const res = await proxy(req('/', { 'accept-language': 'es-CL,es;q=0.9' }));
     expect(res.status).toBe(307);
     expect(res.headers.get('location')).toBe(`${BASE}/es`);
     expect(res.headers.get('vary')).toBe('Accept-Language');
+    expect(res.headers.get('strict-transport-security')).toBe(
+      'max-age=63072000; includeSubDomains; preload'
+    );
   });
 
   it('redirects / to /en when Accept-Language prefers English', async () => {

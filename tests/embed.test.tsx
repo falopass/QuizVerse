@@ -79,6 +79,10 @@ describe('InviteBar', () => {
     const copied = writeText.mock.calls[0][0] as string;
     expect(copied).toContain('<iframe src="https://quizverse.org/embed/es/mi-quiz"');
     expect(copied).toContain('href="https://quizverse.org/es/quiz/mi-quiz"');
+    expect(screen.getByRole('link', { name: 'Incrustar este quiz' })).toHaveAttribute(
+      'href',
+      '/es/widget'
+    );
   });
 
   it('la proyección de cliente para embed elimina is_correct y explanation previas', () => {
