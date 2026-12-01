@@ -230,9 +230,22 @@ export async function GET() {
       });
     }
 
-    for (const hub of fandomHubsByLocale[locale].values()) {
-      if (!shouldIndexFandomHub(hub)) continue;
-      const paired = pairedFandomSlug(fandomHubsByLocale, locale, hub.slug, getEquivalentQuizSlug);
+    const indexableFandomHubsByLocale = {
+      en: new Map(
+        [...fandomHubsByLocale.en.entries()].filter(([, hub]) => shouldIndexFandomHub(hub))
+      ),
+      es: new Map(
+        [...fandomHubsByLocale.es.entries()].filter(([, hub]) => shouldIndexFandomHub(hub))
+      ),
+    };
+
+    for (const hub of indexableFandomHubsByLocale[locale].values()) {
+      const paired = pairedFandomSlug(
+        indexableFandomHubsByLocale,
+        locale,
+        hub.slug,
+        getEquivalentQuizSlug
+      );
       entries.push({
         url: `/${locale}/fandom/${hub.slug}`,
         lastModified: newestIso(hub.quizzes.map((quiz) => lastModifiedBySlug.get(quiz.slug))),

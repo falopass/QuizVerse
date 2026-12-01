@@ -599,12 +599,12 @@ const dictionaries: Record<Locale, Dictionary> = {
       eyebrow: 'Fandom',
       title: 'Quizzes de {name}',
       intro:
-        'Aquí juntamos los {count} quizzes fan gratuitos de {name}: {types}, dentro de {category}. Pon a prueba los datos o juega por un resultado de personaje para compartir, sin registro.',
+        'Aquí juntamos los {count} quizzes de {name}: {types}, dentro de {category}. Son quizzes fan gratuitos para jugar sin registro.',
       introNoCategory:
-        'Aquí juntamos los {count} quizzes fan gratuitos de {name}: {types}. Pon a prueba los datos o juega por un resultado de personaje para compartir, sin registro.',
+        'Aquí juntamos los {count} quizzes de {name}: {types}. Son quizzes fan gratuitos para jugar sin registro.',
       typesTrivia: 'rondas de trivia factual',
       typesPersonality: 'tests de personalidad lúdicos',
-      typesMixed: 'trivia factual y tests de personalidad lúdicos',
+      typesMixed: 'trivia y tests de personalidad',
       formatTitle: 'Trivia para datos, personalidad para jugar',
       formatBody:
         'Las cartas de trivia comprueban lo que sabes de la franquicia. Las de personalidad son escenarios fan lúdicos: cruzan tus elecciones con un resultado de estilo de personaje y no son tests psicológicos.',

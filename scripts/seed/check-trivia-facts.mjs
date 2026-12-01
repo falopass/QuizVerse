@@ -16,7 +16,6 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DEFAULT_INPUTS = [
-  join(ROOT, 'generated', 'trending-seed.json'),
   join(ROOT, 'generated', 'trending-seed.normalized.json'),
 ];
 
@@ -116,7 +115,7 @@ export function validateTriviaFacts(quizzes, { file = 'input' } = {}) {
       }
       if (
         /Hades II/i.test(`${quiz.title} ${quiz.source_topic}`) &&
-        /(arma inicial|arma.*comienza|comienza.*arma|weapon.*start|start.*weapon)/i.test(
+        /(arma inicial|arma.*comienza|comienza.*arma|al inicio del juego|arma.*inicio|weapon.*start|start.*weapon)/i.test(
           question.question
         ) &&
         !/(witch'?s staff|bastón de bruja)/i.test(answer)

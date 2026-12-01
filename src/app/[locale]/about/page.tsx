@@ -57,9 +57,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 QuizVerse.org.
               </p>
               <p>
-                El catálogo combina trivia factual sobre cultura pop, ciencia, historia y otros
-                temas con tests de personalidad lúdicos. Jugar es gratis, no exige registro y los
-                resultados se pueden compartir al instante.
+                El catálogo ofrece formatos de trivia y personalidad sobre cultura pop, ciencia,
+                historia y otros temas. Jugar es gratis, no exige registro y los resultados se
+                pueden compartir al instante.
               </p>
             </>
           ) : (
@@ -70,9 +70,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 QuizVerse.org.
               </p>
               <p>
-                The catalog combines factual trivia about pop culture, science, history and other
-                topics with playful personality quizzes. Playing is free, requires no signup and
-                results can be shared instantly.
+                The catalog focuses on trivia and personality formats across pop culture, science,
+                history and other topics. Playing is free, requires no signup and results can be
+                shared instantly.
               </p>
             </>
           )}

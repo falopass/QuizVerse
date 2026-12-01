@@ -53,14 +53,9 @@ const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
         'Every completed quiz earns 10 points and a perfect run adds a 25-point bonus. Points feed the global leaderboard and unlock achievements on your profile.',
     },
     {
-      question: 'How do I report a quiz or a mistake?',
+      question: 'How do I report a mistake or contact QuizVerse?',
       answer:
-        'Every quiz has a report button on its page. Use it to flag wrong answers or inappropriate content and the team will review it.',
-    },
-    {
-      question: 'How do I contact the QuizVerse team?',
-      answer:
-        'Email us at hello@quizverse.org or use the contact page. We read quiz suggestions, content reports and collaboration proposals.',
+        'Use the report button on any quiz to flag wrong answers, or email hello@quizverse.org (or use the contact page) for suggestions and corrections.',
     },
   ],
   es: [
@@ -110,14 +105,9 @@ const FAQ_ITEMS: Record<Locale, FaqItem[]> = {
         'Cada quiz completado suma 10 puntos y una partida perfecta añade 25 de bonus. Los puntos alimentan el ranking global y desbloquean logros en tu perfil.',
     },
     {
-      question: '¿Cómo reporto un quiz o un error?',
+      question: '¿Cómo reporto un error o contacto a QuizVerse?',
       answer:
-        'Cada quiz tiene un botón de reporte en su página. Úsalo para señalar respuestas incorrectas o contenido inapropiado y el equipo lo revisará.',
-    },
-    {
-      question: '¿Cómo contacto al equipo de QuizVerse?',
-      answer:
-        'Escríbenos a hello@quizverse.org o usa la página de contacto. Atendemos sugerencias de quizzes, reportes de contenido y propuestas de colaboración.',
+        'Usa el botón de reporte en cualquier quiz para señalar errores, o escribe a hello@quizverse.org (o usa la página de contacto) para correcciones y sugerencias.',
     },
   ],
 };
