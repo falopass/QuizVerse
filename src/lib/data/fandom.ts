@@ -12,7 +12,12 @@ import 'server-only';
 import { cache } from 'react';
 import { getExplorePayload } from '@/lib/data/public';
 import { getEquivalentQuizSlug } from '@/lib/data/quiz-locale-map';
-import { buildFandomHubs, pairedFandomSlug, type FandomHub } from '@/lib/content/franchise';
+import {
+  buildFandomHubs,
+  pairedFandomSlug,
+  shouldIndexFandomHub,
+  type FandomHub,
+} from '@/lib/content/franchise';
 import type { Locale } from '@/lib/i18n/dictionaries';
 import type { ExploreCardQuiz } from '@/types/quiz';
 
@@ -45,7 +50,12 @@ export async function getFandomHub(locale: Locale, slug: string): Promise<Fandom
  */
 export async function getFandomAlternateSlug(locale: Locale, slug: string): Promise<string | null> {
   const hubsByLocale = await getFandomHubsByLocale();
-  return pairedFandomSlug(hubsByLocale, locale, slug, getEquivalentQuizSlug);
+  const indexableByLocale: Record<Locale, Map<string, FandomQuizHub>> = {
+    en: new Map([...hubsByLocale.en.entries()].filter(([, hub]) => shouldIndexFandomHub(hub))),
+    es: new Map([...hubsByLocale.es.entries()].filter(([, hub]) => shouldIndexFandomHub(hub))),
+  };
+  if (!indexableByLocale[locale].has(slug)) return null;
+  return pairedFandomSlug(indexableByLocale, locale, slug, getEquivalentQuizSlug);
 }
 
 /**

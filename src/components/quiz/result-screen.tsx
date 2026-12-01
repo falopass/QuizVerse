@@ -23,6 +23,7 @@ import {
   type CompatibilityPeer,
 } from '@/lib/quiz/compatibility';
 import { CompatibilityCard } from '@/components/quiz/compatibility-card';
+import { PersonalityEntertainmentNotice } from '@/components/quiz/personality-entertainment-notice';
 import { groupShareText, type QuizGroupInfo } from '@/lib/quiz/group';
 import { isNicknameAllowed } from '@/lib/moderation/nickname';
 import { createQuizGroup, joinQuizGroup } from '@/actions/group.actions';
@@ -572,6 +573,7 @@ export function ResultScreen({
               {result?.description ||
                 ((review ?? answers).length > 0 ? copy.fallbackBody : copy.fallbackBodyNoReview)}
             </p>
+            {personality ? <PersonalityEntertainmentNotice locale={uiLocale} /> : null}
 
             {showCompatibility && compatibility && compatVerdict ? (
               <CompatibilityCard

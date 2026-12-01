@@ -8,6 +8,7 @@ import { ReportButton } from '@/components/shared/report-button';
 import { LikeButton } from '@/components/shared/like-button';
 import { AdSlot } from '@/components/shared/ad-slot';
 import { QuizComments } from '@/components/quiz/quiz-comments';
+import { PersonalityEntertainmentNotice } from '@/components/quiz/personality-entertainment-notice';
 import { InviteBar } from '@/components/shared/invite-bar';
 import { QuizCoverArt } from '@/components/shared/quiz-cover-art';
 import { getPublishedQuizzes, getQuizBySlug, getRelatedQuizzesBySlug } from '@/lib/data/public';
@@ -151,6 +152,9 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
           </Link>
           <h1>{quiz.title}</h1>
           <p>{quiz.description}</p>
+          {quiz.quiz_type === 'personality' ? (
+            <PersonalityEntertainmentNotice locale={locale} />
+          ) : null}
           {quiz.creator ? (
             <p className="arcade-attribution">
               {es ? 'por' : 'by'}{' '}

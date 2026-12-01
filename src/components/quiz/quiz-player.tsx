@@ -20,6 +20,7 @@ import type { ChallengeInfo } from '@/lib/quiz/challenge';
 import type { CompatibilityPeer } from '@/lib/quiz/compatibility';
 import type { QuizGroupInfo } from '@/lib/quiz/group';
 import { GameModeSelector } from './game-mode-selector';
+import { PersonalityEntertainmentNotice } from './personality-entertainment-notice';
 import { PowerUpBar } from './power-up-bar';
 import { QuestionCard } from './question-card';
 import { QuizProgress } from './quiz-progress';
@@ -1117,6 +1118,9 @@ export function QuizPlayer({
                 {getLocalizedTypeLabel(quiz.quiz_type, uiLocale)} · {quiz.estimated_minutes} min ·{' '}
                 {getLocalizedLanguageLabel(quiz.language, uiLocale)}
               </p>
+              {quiz.quiz_type === 'personality' ? (
+                <PersonalityEntertainmentNotice locale={uiLocale} />
+              ) : null}
             </div>
           </div>
 

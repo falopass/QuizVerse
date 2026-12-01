@@ -16,8 +16,8 @@ export async function generateMetadata({
   const lang = hasLocale(locale) ? locale : 'en';
   const description =
     lang === 'es'
-      ? 'QuizVerse es una plataforma editorial bilingüe de quizzes con tests de personalidad, trivia afilada y resultados que vale la pena compartir.'
-      : 'QuizVerse is a bilingual editorial quiz platform with personality tests, sharp trivia and results worth sharing.';
+      ? 'QuizVerse.org es un proyecto independiente creado y mantenido por Diego Bravo Opazo: trivia factual y tests de personalidad lúdicos en español e inglés.'
+      : 'QuizVerse.org is an independent project built and maintained by Diego Bravo Opazo: factual trivia and playful personality quizzes in English and Spanish.';
 
   return buildMetadata({
     title: lang === 'es' ? 'Acerca de QuizVerse' : 'About QuizVerse',
@@ -46,169 +46,181 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         ])}
       />
       <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-        <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
-          {lang === 'es' ? 'Acerca de QuizVerse' : 'About QuizVerse'}
-        </h1>
+        <h1 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
 
         <div className="text-text-secondary mt-8 space-y-6 text-lg leading-relaxed">
           {lang === 'es' ? (
             <>
               <p>
-                QuizVerse nace de una idea simple: los quizzes merecen el mismo criterio editorial
-                que cualquier otro producto de entretenimiento. No somos una plantilla genérica ni
-                un generador de contenido sin alma.
+                QuizVerse es creado y mantenido por Diego Bravo Opazo, desarrollador y estudiante de
+                Ingeniería Civil en Computación, como un proyecto web independiente y bilingüe en
+                QuizVerse.org.
               </p>
               <p>
-                Construimos una plataforma bilingüe que prioriza la calidad del catálogo, la
-                experiencia de juego pulida y un sistema de diseño con identidad propia. Cada quiz
-                pasa por un pipeline editorial que incluye generación con IA, curaduría humana,
-                pulido de textos, asignación de portadas y validación de estructura.
-              </p>
-              <p>
-                Nuestro motor soporta formatos de trivia y personalidad, con puntuación inteligente,
-                rachas, potenciadores y resultados compartibles. Todo corre sobre Next.js, Supabase
-                y DeepSeek, con un stack moderno pensado para escalar.
-              </p>
-              <p>
-                QuizVerse es un producto editorial bilingüe, orientado al descubrimiento y diseñado
-                para gente curiosa — no una fábrica de quizzes genéricos.
+                El catálogo ofrece formatos de trivia y personalidad sobre cultura pop, ciencia,
+                historia y otros temas. Jugar es gratis, no exige registro y los resultados se
+                pueden compartir al instante.
               </p>
             </>
           ) : (
             <>
               <p>
-                QuizVerse was born from a simple idea: quizzes deserve the same editorial standards
-                as any other entertainment product. We are not a generic template or a soulless
-                content generator.
+                QuizVerse is built and maintained by Diego Bravo Opazo, a developer and Civil
+                Computer Engineering student, as an independent bilingual web project at
+                QuizVerse.org.
               </p>
               <p>
-                We built a bilingual platform that prioritizes catalog quality, polished gameplay,
-                and a design system with its own identity. Every quiz goes through an editorial
-                pipeline that includes AI generation, human curation, copy polish, cover assignment,
-                and structure validation.
-              </p>
-              <p>
-                Our engine supports trivia and personality formats with intelligent scoring,
-                streaks, power-ups, and shareable results. Everything runs on Next.js, Supabase, and
-                DeepSeek — a modern stack built to scale.
-              </p>
-              <p>
-                QuizVerse is a bilingual editorial product, discovery-oriented and designed for
-                curious people — not a generic quiz factory.
+                The catalog focuses on trivia and personality formats across pop culture, science,
+                history and other topics. Playing is free, requires no signup and results can be
+                shared instantly.
               </p>
             </>
           )}
         </div>
 
-        <div className="border-border-subtle mt-12 border-t pt-8">
+        <section className="border-border-subtle mt-12 border-t pt-8">
           <h2 className="font-display text-2xl font-semibold">
-            {lang === 'es' ? 'El equipo' : 'The team'}
+            {lang === 'es' ? 'Cómo se hacen los quizzes' : 'How the quizzes are made'}
           </h2>
-          <p className="text-text-secondary mt-3 text-base leading-relaxed">
-            {lang === 'es'
-              ? 'QuizVerse es desarrollado por un equipo pequeño con experiencia en producto, diseño editorial y desarrollo full-stack. Creemos que el contenido interactivo merece mejor ejecución.'
-              : 'QuizVerse is built by a small team with experience in product, editorial design, and full-stack development. We believe interactive content deserves better execution.'}
-          </p>
-        </div>
-
-        <div className="border-border-subtle mt-12 border-t pt-8">
-          <h2 className="font-display text-2xl font-semibold">
-            {lang === 'es' ? 'Cómo se hacen los quizzes' : 'How our quizzes are made'}
-          </h2>
-          <div className="text-text-secondary mt-4 space-y-4 text-lg leading-relaxed">
+          <div className="text-text-secondary mt-4 space-y-4 text-base leading-relaxed">
             {lang === 'es' ? (
               <>
                 <p>
-                  Cada quiz empieza con generación asistida por IA y termina con curaduría humana.
-                  La máquina propone preguntas, opciones y descripciones; una persona revisa el
-                  resultado, pule los copys y decide qué se publica y qué se descarta. Nada llega al
-                  catálogo sin pasar por ese filtro.
+                  La IA ayuda a redactar parte del catálogo. Antes de publicar, cada lote pasa por
+                  validación estructural — una única respuesta correcta en trivia, slugs únicos,
+                  opciones completas y metadatos de procedencia — y por revisión manual por
+                  muestreo. Ese proceso reduce errores, pero no los elimina.
                 </p>
                 <p>
-                  La clasificación también es determinista: una tabla de reglas ordenada asigna cada
-                  quiz a su categoría por tema — primero franquicias, luego temas y al final las
-                  categorías generales — en lugar de depender de etiquetado manual. El mismo
-                  contenido produce siempre la misma clasificación, así que el catálogo se puede
-                  auditar de punta a punta.
+                  La clasificación por categorías es determinista: reglas ordenadas asignan cada
+                  quiz por franquicia, tema y categoría general, de modo que el mismo contenido
+                  produce siempre la misma clasificación y el catálogo se puede auditar.
                 </p>
                 <p>
-                  Antes de publicarse, una auditoría automática bloquea el lote si encuentra
-                  preguntas sin una única respuesta correcta, opciones vacías, slugs duplicados o
-                  descripciones demasiado cortas. Si un quiz no pasa la validación, no se publica.
+                  Cuando se confirma un error factual, la corrección se prepara como contenido
+                  editorial y se aplica también a la clave de respuestas del servidor. Si ves un
+                  error, puedes reportarlo desde la página del quiz o desde{' '}
+                  <Link
+                    href={localizeHref(lang, '/contact')}
+                    className="text-accent-primary underline"
+                  >
+                    contacto
+                  </Link>
+                  .
                 </p>
               </>
             ) : (
               <>
                 <p>
-                  Every quiz starts with AI-assisted generation and ends with human curation. The
-                  machine proposes questions, options, and descriptions; a person reviews the
-                  result, polishes the copy, and decides what gets published and what gets cut.
-                  Nothing reaches the catalog without passing that filter.
+                  AI helps draft parts of the catalog. Before publication, each batch goes through
+                  structural validation — one correct answer in trivia, unique slugs, complete
+                  options and provenance metadata — and manual spot review. That process reduces
+                  mistakes, but it does not eliminate them.
                 </p>
                 <p>
-                  Classification is deterministic too: an ordered rule table assigns each quiz to
-                  its subject category — franchises first, then topics, then broader themes —
-                  instead of relying on manual tagging. The same content always produces the same
-                  classification, so the whole catalog can be audited end to end.
+                  Category classification is deterministic: ordered rules assign each quiz by
+                  franchise, topic and broader category, so the same content always produces the
+                  same classification and the catalog can be audited.
                 </p>
                 <p>
-                  Before anything ships, an automated audit blocks the batch if it finds questions
-                  without a single correct answer, empty options, duplicate slugs, or thin
-                  descriptions. If a quiz fails validation, it does not get published.
+                  When a factual error is confirmed, the correction is prepared as editorial content
+                  and applied to the server answer key as well. If you spot one, report it from the
+                  quiz page or through the{' '}
+                  <Link
+                    href={localizeHref(lang, '/contact')}
+                    className="text-accent-primary underline"
+                  >
+                    contact page
+                  </Link>
+                  .
                 </p>
               </>
             )}
           </div>
-        </div>
+        </section>
 
-        <div className="border-border-subtle mt-12 border-t pt-8">
+        <section className="border-border-subtle mt-12 border-t pt-8">
           <h2 className="font-display text-2xl font-semibold">
-            {lang === 'es' ? '¿Tienes una web?' : 'Run a website?'}
+            {lang === 'es'
+              ? 'Qué miden — y qué no miden — los tests'
+              : 'What the quizzes do — and do not — measure'}
           </h2>
-          <p className="text-text-secondary mt-3 text-base leading-relaxed">
+          <div className="text-text-secondary mt-4 space-y-4 text-base leading-relaxed">
             {lang === 'es' ? (
               <>
-                Puedes{' '}
-                <Link
-                  href={localizeHref(lang, '/widget')}
-                  className="text-accent-primary underline"
-                >
-                  incrustar cualquier quiz de QuizVerse
-                </Link>{' '}
-                con un iframe: gratis, sin registro para tus visitantes y siempre actualizado.
+                <p>
+                  La trivia evalúa conocimiento factual dentro del juego. Las preguntas deben poder
+                  contrastarse con fuentes oficiales o primarias cuando existen, y las correcciones
+                  documentadas forman parte del mantenimiento editorial.
+                </p>
+                <p>
+                  Los tests de personalidad son experiencias fan lúdicas. Sus resultados solo sirven
+                  para entretenimiento y no son evaluaciones psicológicas, diagnósticas ni
+                  psicométricas validadas.
+                </p>
               </>
             ) : (
               <>
-                You can{' '}
-                <Link
-                  href={localizeHref(lang, '/widget')}
-                  className="text-accent-primary underline"
-                >
-                  embed any QuizVerse quiz
-                </Link>{' '}
-                with an iframe: free, no sign-up for your visitors and always up to date.
+                <p>
+                  Trivia measures factual knowledge inside the game. Questions should be checkable
+                  against official or primary sources when those exist, and documented corrections
+                  are part of editorial maintenance.
+                </p>
+                <p>
+                  Personality quizzes are playful fan experiences. Their results are for
+                  entertainment only and are not validated psychological, diagnostic or psychometric
+                  assessments.
+                </p>
               </>
             )}
-          </p>
-        </div>
+          </div>
+        </section>
 
-        <div className="border-border-subtle mt-12 border-t pt-8">
+        <section className="border-border-subtle mt-12 border-t pt-8">
+          <h2 className="font-display text-2xl font-semibold">
+            {lang === 'es'
+              ? 'Proyecto independiente y contenido fan'
+              : 'Independent project and fan content'}
+          </h2>
+          <div className="text-text-secondary mt-4 space-y-4 text-base leading-relaxed">
+            {lang === 'es' ? (
+              <>
+                <p>
+                  QuizVerse.org es un proyecto web independiente. No está conectado con otros
+                  productos, empresas u organizaciones que puedan tener nombres parecidos.
+                </p>
+                <p>
+                  Los hubs y quizzes de fandom son contenido fan no oficial. QuizVerse no tiene
+                  afiliación ni respaldo de los titulares de las marcas, series, juegos o
+                  franquicias mencionadas.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  QuizVerse.org is an independent web project. It is not connected to other
+                  products, companies or organizations that may have similar names.
+                </p>
+                <p>
+                  Fandom hubs and quizzes are unofficial fan-made content. QuizVerse is not
+                  affiliated with or endorsed by the rights holders of the brands, shows, games or
+                  franchises mentioned.
+                </p>
+              </>
+            )}
+          </div>
+        </section>
+
+        <section className="border-border-subtle mt-12 border-t pt-8">
           <h2 className="font-display text-2xl font-semibold">
             {lang === 'es' ? 'Empieza a explorar' : 'Start exploring'}
           </h2>
           <p className="text-text-secondary mt-3 text-base leading-relaxed">
             {lang === 'es' ? (
               <>
-                ¿Por dónde empezar? Recorre el{' '}
+                Recorre el{' '}
                 <Link href={localizeHref(lang, '/quiz')} className="text-accent-primary underline">
                   catálogo de quizzes
-                </Link>
-                , mira quién encabeza el{' '}
-                <Link
-                  href={localizeHref(lang, '/leaderboard')}
-                  className="text-accent-primary underline"
-                >
-                  ranking
                 </Link>
                 ,{' '}
                 <Link
@@ -224,20 +236,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 >
                   escríbenos
                 </Link>{' '}
-                si tienes una idea que debería existir.
+                si encontraste un error o tienes una idea que debería existir.
               </>
             ) : (
               <>
-                Not sure where to begin? Browse the{' '}
+                Browse the{' '}
                 <Link href={localizeHref(lang, '/quiz')} className="text-accent-primary underline">
                   quiz catalog
-                </Link>
-                , see who is on top of the{' '}
-                <Link
-                  href={localizeHref(lang, '/leaderboard')}
-                  className="text-accent-primary underline"
-                >
-                  leaderboard
                 </Link>
                 ,{' '}
                 <Link
@@ -253,11 +258,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 >
                   get in touch
                 </Link>{' '}
-                if there is an idea you think should exist.
+                if you found a mistake or have an idea that should exist.
               </>
             )}
           </p>
-        </div>
+        </section>
       </div>
     </>
   );

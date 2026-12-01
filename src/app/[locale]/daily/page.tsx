@@ -22,18 +22,18 @@ const COPY: Record<
   { title: string; description: string; emptyTitle: string; emptyBody: string; emptyCta: string }
 > = {
   es: {
-    title: 'El quiz diario de QuizVerse',
+    title: 'El quiz rápido de hoy',
     description:
-      'Cinco preguntas de trivia, el mismo reto para todo el mundo cada día. Comparte tu resultado en emojis y mantén la racha.',
+      'Un quiz corto elegido para hoy: cinco preguntas de trivia, el mismo reto para todo el mundo. Dura unos cuatro minutos, no exige registro y se renueva una vez al día.',
     emptyTitle: 'Hoy no hay reto.',
     emptyBody:
       'Todavía no hay trivia publicada para armar el reto diario. Explora el catálogo mientras tanto.',
     emptyCta: 'Explorar quizzes',
   },
   en: {
-    title: 'The QuizVerse daily quiz',
+    title: "Today's quick quiz",
     description:
-      'Five trivia questions, the same challenge for everyone every day. Share your result as emojis and keep the streak going.',
+      'One short quiz picked for today: five trivia questions, the same challenge for everyone. It takes about four minutes, needs no signup and updates once a day.',
     emptyTitle: 'No challenge today.',
     emptyBody:
       'There is no published trivia to build today’s challenge yet. Browse the catalog meanwhile.',

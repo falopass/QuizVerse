@@ -25,14 +25,14 @@ interface LocalePageProps {
 
 const HOME_COPY = {
   en: {
-    title: 'QuizVerse — Free personality quizzes and trivia',
+    title: 'QuizVerse — Free trivia and personality quizzes in English and Spanish',
     description:
-      'Play free personality tests, trivia and fandom quizzes in English and Spanish. Pick a game, answer fast and share a result worth posting.',
+      'Play free factual trivia and playful personality quizzes in English and Spanish. Pick a game, answer in minutes and share your result.',
   },
   es: {
-    title: 'QuizVerse — Tests de personalidad, trivia y quizzes gratis',
+    title: 'QuizVerse — Trivia y tests de personalidad gratis en español e inglés',
     description:
-      'Juega tests de personalidad, trivia y quizzes de fandom gratis en español e inglés. Elige un juego, responde rápido y comparte tu resultado.',
+      'Juega trivia factual y tests de personalidad lúdicos gratis en español e inglés. Elige un juego, responde en minutos y comparte tu resultado.',
   },
 } as const;
 

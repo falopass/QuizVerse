@@ -10,7 +10,7 @@ import {
 } from '@/lib/seo/sitemap-alternates';
 import { newestIso, quizLastModified } from '@/lib/seo/sitemap-dates';
 import { SITE_URL } from '@/lib/seo/site';
-import { buildFandomHubs, pairedFandomSlug } from '@/lib/content/franchise';
+import { buildFandomHubs, pairedFandomSlug, shouldIndexFandomHub } from '@/lib/content/franchise';
 import { getEquivalentQuizSlug } from '@/lib/data/quiz-locale-map';
 import { versionedStockCoverUrl } from '@/lib/data/stock-cover-manifest';
 import { locales, type Locale } from '@/lib/i18n/dictionaries';
@@ -20,10 +20,10 @@ import { locales, type Locale } from '@/lib/i18n/dictionaries';
  *
  * The sitemap only lists URLs that are indexable, self-canonical and actually
  * render content: every published quiz in its own language, every category and
- * quiz type that has at least one quiz in that language, every fandom hub
- * (franchise group with at least three quizzes in that language), and the
- * editorial pages. Login-gated tools (/create) and personalized views
- * (/play, /result) are intentionally absent.
+ * quiz type that has at least one quiz in that language, every indexable fandom
+ * hub (4+ quizzes and real format diversity), and the editorial pages.
+ * Login-gated tools (/create), personalized views (/play, /result), empty or
+ * noindex hubs (/leaderboard, thin fandoms) are intentionally absent.
  *
  * Bilingual pairs are declared with `xhtml:link`, but only when the translated
  * page really exists. A category with quizzes in one language only has no page
@@ -90,24 +90,19 @@ async function fetchPublishedQuizzes(): Promise<{ quizzes: QuizRow[]; failed: bo
   }
 }
 
-const EDITORIAL_PAGES: Array<{
-  path: string;
-  priority: number;
-  changeFrequency: SitemapEntry['changeFrequency'];
-}> = [
-  { path: '', priority: 1.0, changeFrequency: 'daily' },
-  { path: '/quiz', priority: 0.9, changeFrequency: 'daily' },
-  { path: '/daily', priority: 0.8, changeFrequency: 'daily' },
-  { path: '/novedades', priority: 0.6, changeFrequency: 'daily' },
-  { path: '/leaderboard', priority: 0.4, changeFrequency: 'daily' },
-  { path: '/indice', priority: 0.6, changeFrequency: 'weekly' },
-  { path: '/about', priority: 0.4, changeFrequency: 'monthly' },
-  { path: '/faq', priority: 0.4, changeFrequency: 'monthly' },
-  { path: '/contact', priority: 0.3, changeFrequency: 'monthly' },
-  { path: '/widget', priority: 0.4, changeFrequency: 'monthly' },
-  { path: '/privacy', priority: 0.2, changeFrequency: 'yearly' },
-  { path: '/terms', priority: 0.2, changeFrequency: 'yearly' },
-];
+const EDITORIAL_PAGES = [
+  '',
+  '/quiz',
+  '/daily',
+  '/novedades',
+  '/indice',
+  '/about',
+  '/faq',
+  '/contact',
+  '/widget',
+  '/privacy',
+  '/terms',
+] as const;
 
 /** Quiz types that are exposed as their own hub page. */
 const TYPE_HUBS = ['trivia', 'personality'];
@@ -208,13 +203,11 @@ export async function GET() {
     const localeQuizzes = perLocale.get(locale) ?? [];
     const localeNewest = newestIso(localeQuizzes.map((quiz) => lastModifiedBySlug.get(quiz.slug)));
 
-    for (const page of EDITORIAL_PAGES) {
+    for (const path of EDITORIAL_PAGES) {
       entries.push({
-        url: `/${locale}${page.path}`,
-        lastModified: page.path === '' ? localeNewest : undefined,
-        changeFrequency: page.changeFrequency,
-        priority: page.priority,
-        alternates: sharedPathAlternates(page.path),
+        url: `/${locale}${path}`,
+        lastModified: path === '' ? localeNewest : undefined,
+        alternates: sharedPathAlternates(path),
       });
     }
 
@@ -224,8 +217,6 @@ export async function GET() {
       entries.push({
         url: `/${locale}/category/${hub.slug}`,
         lastModified: newestIso(hub.dates),
-        changeFrequency: 'daily',
-        priority: 0.8,
         alternates: hubAlternates(locale, hub.slug, hubSlugsByLocale),
       });
     }
@@ -235,19 +226,29 @@ export async function GET() {
       entries.push({
         url: `/${locale}/category/${hub.slug}`,
         lastModified: newestIso(hub.dates),
-        changeFrequency: 'weekly',
-        priority: 0.7,
         alternates: hubAlternates(locale, hub.slug, hubSlugsByLocale),
       });
     }
 
-    for (const hub of fandomHubsByLocale[locale].values()) {
-      const paired = pairedFandomSlug(fandomHubsByLocale, locale, hub.slug, getEquivalentQuizSlug);
+    const indexableFandomHubsByLocale = {
+      en: new Map(
+        [...fandomHubsByLocale.en.entries()].filter(([, hub]) => shouldIndexFandomHub(hub))
+      ),
+      es: new Map(
+        [...fandomHubsByLocale.es.entries()].filter(([, hub]) => shouldIndexFandomHub(hub))
+      ),
+    };
+
+    for (const hub of indexableFandomHubsByLocale[locale].values()) {
+      const paired = pairedFandomSlug(
+        indexableFandomHubsByLocale,
+        locale,
+        hub.slug,
+        getEquivalentQuizSlug
+      );
       entries.push({
         url: `/${locale}/fandom/${hub.slug}`,
         lastModified: newestIso(hub.quizzes.map((quiz) => lastModifiedBySlug.get(quiz.slug))),
-        changeFrequency: 'weekly',
-        priority: 0.7,
         alternates: fandomAlternates(locale, hub.slug, paired),
       });
     }
@@ -257,8 +258,6 @@ export async function GET() {
       entries.push({
         url: `/${locale}/quiz/${encodeURIComponent(quiz.slug)}`,
         lastModified: lastModifiedBySlug.get(quiz.slug),
-        changeFrequency: 'weekly',
-        priority: 0.7,
         images: [{ url: quizCoverImageUrl(quiz), title: quiz.title ?? undefined }],
         alternates: quizAlternates(
           locale,

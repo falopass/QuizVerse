@@ -23,6 +23,7 @@ export function organizationNode(): JsonLdNode {
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
     name: SITE_NAME,
+    alternateName: 'QuizVerse.org',
     url: SITE_URL,
     description:
       'Bilingual editorial quiz platform for pop culture trivia and personality tests in English and Spanish at quizverse.org.',

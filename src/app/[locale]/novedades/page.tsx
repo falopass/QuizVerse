@@ -31,10 +31,10 @@ const COPY = {
   en: {
     title: "What's new on QuizVerse",
     description:
-      'The latest quizzes published on QuizVerse: fresh trivia and personality tests from the last 7 days and everything released before.',
-    heading: 'Fresh off the press.',
+      'Product changes, new quiz batches and factual corrections in one place, with the newest QuizVerse releases first.',
+    heading: 'Fresh quizzes, product changes and corrections.',
     intro:
-      'The 30 newest quizzes on QuizVerse, freshest first. Whatever dropped in the last week is up top; the ones before it follow.',
+      'The 30 newest quizzes on QuizVerse, freshest first. Catalog additions belong here; factual corrections are editorial maintenance, not marketing.',
     fresh: 'Last 7 days',
     older: 'Earlier',
     fallbackTitle: 'Base catalog selection',
@@ -46,10 +46,10 @@ const COPY = {
   es: {
     title: 'Novedades de QuizVerse',
     description:
-      'Los últimos quizzes publicados en QuizVerse: trivia y tests de personalidad recién salidos en los últimos 7 días y todo lo anterior.',
-    heading: 'Recién salido del horno.',
+      'Cambios de producto, nuevos lotes de quizzes y correcciones factuales en un solo lugar, con lo más reciente primero.',
+    heading: 'Quizzes nuevos, cambios de producto y correcciones.',
     intro:
-      'Los 30 quizzes más recientes de QuizVerse, del más nuevo al más antiguo. Arriba lo publicado en la última semana; abajo, lo anterior.',
+      'Los 30 quizzes más recientes de QuizVerse, del más nuevo al más antiguo. Las correcciones factuales son mantenimiento editorial, no marketing.',
     fresh: 'Últimos 7 días',
     older: 'Anteriores',
     fallbackTitle: 'Selección base del catálogo',

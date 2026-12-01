@@ -27,6 +27,7 @@ const CATEGORIES = new Set([
 // SQL files in supabase/seed that are not emitted from an editorial JSON batch.
 const NON_EDITORIAL_SQL = new Set([
   'audit-export.sql',
+  'fix-seo-audit-fact-checks.sql',
   'neutral-spanish.sql',
   'quizverse-bootstrap.sql',
 ]);

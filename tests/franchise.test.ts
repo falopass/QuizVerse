@@ -15,6 +15,7 @@ import {
   extractFranchise,
   franchiseSlug,
   pairedFandomSlug,
+  shouldIndexFandomHub,
 } from '@/lib/content/franchise';
 
 describe('extractFranchise — español', () => {
@@ -308,5 +309,45 @@ describe('dominantCategory', () => {
 
   it('null cuando nadie tiene categoría', () => {
     expect(dominantCategory([quiz('a', 'x')])).toBeNull();
+  });
+});
+
+describe('shouldIndexFandomHub', () => {
+  const member = (slug: string, quiz_type: 'trivia' | 'personality') => ({ slug, quiz_type });
+
+  it('exige al menos 4 quizzes y dos formatos reales', () => {
+    expect(
+      shouldIndexFandomHub({
+        slug: 'fandom',
+        name: 'Fandom',
+        quizzes: [
+          member('a', 'trivia'),
+          member('b', 'trivia'),
+          member('c', 'personality'),
+          member('d', 'trivia'),
+        ],
+      })
+    ).toBe(true);
+
+    expect(
+      shouldIndexFandomHub({
+        slug: 'fandom',
+        name: 'Fandom',
+        quizzes: [member('a', 'trivia'), member('b', 'trivia'), member('c', 'personality')],
+      })
+    ).toBe(false);
+
+    expect(
+      shouldIndexFandomHub({
+        slug: 'fandom',
+        name: 'Fandom',
+        quizzes: [
+          member('a', 'trivia'),
+          member('b', 'trivia'),
+          member('c', 'trivia'),
+          member('d', 'trivia'),
+        ],
+      })
+    ).toBe(false);
   });
 });

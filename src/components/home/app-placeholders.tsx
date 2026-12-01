@@ -68,10 +68,11 @@ export function EditorialLoadingStage({
             <section className="grid gap-5 lg:grid-cols-2">
               <div className="surface-panel flex min-h-[340px] flex-col justify-between p-6 md:p-8">
                 <div className="space-y-4">
-                  <Skeleton className="h-4 w-28" />
-                  <Skeleton className="h-14 w-4/5" />
-                  <Skeleton className="h-14 w-3/5" />
-                  <Skeleton className="h-5 w-2/3" />
+                  <p className="eyebrow">{eyebrow}</p>
+                  <h1 className="font-display text-text-primary max-w-3xl text-3xl font-normal md:text-5xl">
+                    {title}
+                  </h1>
+                  <p className="text-text-secondary max-w-2xl text-base leading-7">{body}</p>
                 </div>
                 <Skeleton className="mt-8 h-12 w-48 rounded-full" />
               </div>
@@ -92,9 +93,11 @@ export function EditorialLoadingStage({
         ) : variant === 'explore' ? (
           <>
             <section className="surface-panel p-6 md:p-8">
-              <Skeleton className="h-4 w-24" />
-              <Skeleton className="mt-3 h-11 w-2/3 max-w-md" />
-              <Skeleton className="mt-3 h-5 w-1/2 max-w-sm" />
+              <p className="eyebrow">{eyebrow}</p>
+              <h1 className="font-display text-text-primary mt-3 max-w-3xl text-3xl font-normal md:text-5xl">
+                {title}
+              </h1>
+              <p className="text-text-secondary mt-4 max-w-2xl text-base leading-7">{body}</p>
               <Skeleton className="mt-6 h-12 w-full" />
               <div className="mt-4 flex flex-wrap gap-2">
                 <Skeleton className="h-9 w-24 rounded-full" />
