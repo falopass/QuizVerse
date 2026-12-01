@@ -77,12 +77,11 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
         .slice(0, 4)
         .map((item) => item.slug)
     : [];
-  const neighbors = await getQuizCategoryNeighbors(
-    locale,
+  const neighbors = await getQuizCategoryNeighbors(locale, quiz.slug, quiz.category?.slug ?? null, [
     quiz.slug,
-    quiz.category?.slug ?? null,
-    [quiz.slug, ...fandomSiblingSlugs, ...related.slice(0, 3).map((item) => item.slug)]
-  );
+    ...fandomSiblingSlugs,
+    ...related.slice(0, 3).map((item) => item.slug),
+  ]);
 
   const es = locale === 'es';
   const typeSlug =
