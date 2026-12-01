@@ -61,7 +61,9 @@ export function EmbedBuilder({ locale, labels }: { locale: Locale; labels: Embed
   const [query, setQuery] = React.useState('');
   React.useEffect(() => {
     const initial = new URLSearchParams(window.location.search).get('q')?.trim();
-    if (initial) setQuery(initial.slice(0, QUERY_MAX));
+    if (!initial) return;
+    const timer = window.setTimeout(() => setQuery(initial.slice(0, QUERY_MAX)), 0);
+    return () => window.clearTimeout(timer);
   }, []);
   const [items, setItems] = React.useState<QuizOption[]>([]);
   const [open, setOpen] = React.useState(false);
