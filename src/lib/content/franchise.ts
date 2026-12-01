@@ -19,6 +19,9 @@ import type { Locale } from '@/lib/i18n/dictionaries';
 /** Un hub de fandom solo existe con este mínimo de quizzes en el idioma. */
 export const FANDOM_MIN_QUIZZES = 3;
 
+/** Umbral editorial para indexar: 4+ quizzes y más de un formato real. */
+export const FANDOM_INDEX_MIN_QUIZZES = 4;
+
 /**
  * Plantillas por idioma. Cada regex captura ÚNICAMENTE el nombre de la
  * franquicia; el resto del título es literal. En `en`, «fan trivia» va antes
@@ -89,6 +92,18 @@ export interface FandomHub<Q> {
   slug: string;
   name: string;
   quizzes: Q[];
+}
+
+/**
+ * Regla única para metadata y sitemap: los hubs finos quedan navegables pero
+ * fuera del índice. «Diversidad real» significa al menos dos formatos de juego
+ * (trivia factual y personality lúdico), no el mismo formato repetido.
+ */
+export function shouldIndexFandomHub<Q extends { quiz_type?: string | null }>(
+  hub: FandomHub<Q>
+): boolean {
+  const formats = new Set(hub.quizzes.map((quiz) => quiz.quiz_type).filter(Boolean));
+  return hub.quizzes.length >= FANDOM_INDEX_MIN_QUIZZES && formats.size > 1;
 }
 
 /**

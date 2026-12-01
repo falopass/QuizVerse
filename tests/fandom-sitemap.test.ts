@@ -2,9 +2,10 @@
  * Tests de los hubs de fandom en `GET /api/sitemap` (/sitemap.xml).
  *
  * Cada `/{locale}/fandom/{slug}` entra al sitemap solo cuando su franquicia
- * tiene ≥3 quizzes publicados en ese idioma; `lastmod` es el último cambio de
- * sus miembros y los `alternates` solo aparecen cuando la votación del mapa de
- * quizzes empareja el hub del otro idioma («merlina» ↔ «wednesday»).
+ * tiene ≥4 quizzes publicados en ese idioma y diversidad de formatos; `lastmod`
+ * es el último cambio de sus miembros y los `alternates` solo aparecen cuando
+ * la votación del mapa de quizzes empareja el hub del otro idioma
+ * («merlina» ↔ «wednesday»).
  */
 
 import { describe, expect, it, vi } from 'vitest';
@@ -24,7 +25,13 @@ function row(
     published_at,
     created_at: published_at,
     updated_at,
-    quiz_type: 'trivia',
+    quiz_type:
+      slug.includes('role') ||
+      slug.includes('rol') ||
+      slug.includes('energy') ||
+      slug.includes('energia')
+        ? 'personality'
+        : 'trivia',
     category_id: 'anime-manga',
     category: { slug: 'anime-manga' },
   };
@@ -59,10 +66,21 @@ const quizRows = [
     'es',
     '2026-10-04T00:00:00Z'
   ),
+  row(
+    'es-merlina-deep',
+    '¿Qué tan profundo llega tu conocimiento de Merlina?',
+    'es',
+    '2026-10-06T00:00:00Z'
+  ),
   // Solo en inglés y sin par en el mapa: hub sin alternates.
   row('en-dune-fan', 'Dune Fan Trivia Challenge', 'en', '2026-10-02T00:00:00Z'),
   row('en-dune-role', 'What role would you play inside Dune?', 'en', '2026-10-02T00:00:00Z'),
   row('en-dune-energy', 'Which Dune energy matches you best?', 'en', '2026-10-02T00:00:00Z'),
+  row('en-dune-deep', 'How deep does your Dune knowledge go?', 'en', '2026-10-02T00:00:00Z'),
+  // Tres quizzes son navegables pero noindex: no entran al sitemap.
+  row('en-avatar-fan', 'Avatar Fan Trivia Challenge', 'en', '2026-10-02T00:00:00Z'),
+  row('en-avatar-role', 'What role would you play inside Avatar?', 'en', '2026-10-02T00:00:00Z'),
+  row('en-avatar-energy', 'Which Avatar energy matches you best?', 'en', '2026-10-02T00:00:00Z'),
   // Dos quizzes no hacen hub.
   row('es-dune-fan', 'Trivia fan de Dune', 'es', '2026-10-02T00:00:00Z'),
   row('es-dune-rol', '¿Qué rol jugarías dentro de Dune?', 'es', '2026-10-02T00:00:00Z'),
@@ -79,10 +97,11 @@ const PAIRS: Record<string, string> = {
   'en-wednesday-fan': 'es-merlina-fan',
   'en-wednesday-role': 'es-merlina-rol',
   'en-wednesday-energy': 'es-merlina-energia',
-  'en-wednesday-deep': 'es-merlina-rol',
+  'en-wednesday-deep': 'es-merlina-deep',
   'es-merlina-fan': 'en-wednesday-fan',
   'es-merlina-rol': 'en-wednesday-role',
   'es-merlina-energia': 'en-wednesday-energy',
+  'es-merlina-deep': 'en-wednesday-deep',
 };
 
 vi.mock('server-only', () => ({}));
@@ -121,15 +140,16 @@ async function xml() {
 }
 
 describe('sitemap · hubs de fandom', () => {
-  it('incluye cada hub con ≥3 quizzes en su idioma', async () => {
+  it('incluye cada hub indexable con ≥4 quizzes y diversidad de formatos', async () => {
     const body = await xml();
     expect(body).toContain('<loc>https://quizverse.org/en/fandom/wednesday</loc>');
     expect(body).toContain('<loc>https://quizverse.org/es/fandom/merlina</loc>');
     expect(body).toContain('<loc>https://quizverse.org/en/fandom/dune</loc>');
   });
 
-  it('omite la franquicia que no llega a 3 en ese idioma', async () => {
+  it('omite hubs noindex o franquicias sin hub en ese idioma', async () => {
     const body = await xml();
+    expect(body).not.toContain('/en/fandom/avatar');
     expect(body).not.toContain('/es/fandom/dune');
     expect(body).not.toContain('/en/fandom/merlina');
     expect(body).not.toContain('/fandom/animales');
