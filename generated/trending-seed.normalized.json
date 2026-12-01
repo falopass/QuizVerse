@@ -10832,7 +10832,7 @@
     "questions": [
       {
         "id": "q1",
-        "question": "What city is Deborah Vance's Las Vegas residency based in?",
+        "question": "What is the fictional casino venue where Deborah Vance performs her Las Vegas residency?",
         "options": [
           {
             "id": "a",
@@ -10855,35 +10855,35 @@
             "is_correct": false
           }
         ],
-        "explanation": "Deborah headlines at the Palmetto, a fictional casino on the Las Vegas Strip.",
+        "explanation": "Deborah headlines at the Palmetto, a fictional casino venue in Las Vegas; it is not the city itself.",
         "time_limit_seconds": 30
       },
       {
         "id": "q2",
-        "question": "What is the name of Ava's podcast that causes controversy in season 1?",
+        "question": "What incident derails Ava's writing career before she starts working with Deborah?",
         "options": [
           {
             "id": "a",
-            "text": "The Ava Daniels Show",
-            "is_correct": false
+            "text": "A controversial tweet ruins her job prospects",
+            "is_correct": true
           },
           {
             "id": "b",
-            "text": "Out of the Closet",
+            "text": "Her podcast is cancelled by HBO",
             "is_correct": false
           },
           {
             "id": "c",
-            "text": "The Gays of Our Lives",
+            "text": "She loses a script in a studio leak",
             "is_correct": false
           },
           {
             "id": "d",
-            "text": "The Gays of Our Lives",
-            "is_correct": true
+            "text": "She is arrested at a comedy club",
+            "is_correct": false
           }
         ],
-        "explanation": "Ava's podcast 'The Gays of Our Lives' gets her fired and leads to her meeting Deborah.",
+        "explanation": "In season 1, Ava is a young comedy writer whose career collapses after a controversial tweet; Jimmy then sends her to Las Vegas to work with Deborah Vance.",
         "time_limit_seconds": 30
       },
       {
@@ -10920,7 +10920,7 @@
         "options": [
           {
             "id": "a",
-            "text": "DJ",
+            "text": "Dani",
             "is_correct": false
           },
           {
@@ -10944,30 +10944,30 @@
       },
       {
         "id": "q5",
-        "question": "Which actor plays Ava's love interest in season 1?",
+        "question": "Who is Damien in Deborah Vance's world?",
         "options": [
           {
             "id": "a",
-            "text": "Carl Clemons-Hopkins",
-            "is_correct": false
-          },
-          {
-            "id": "b",
-            "text": "Mark Indelicato",
+            "text": "Deborah Vance's personal assistant",
             "is_correct": true
           },
           {
+            "id": "b",
+            "text": "Ava's boyfriend and a waiter",
+            "is_correct": false
+          },
+          {
             "id": "c",
-            "text": "Paul W. Downs",
+            "text": "Deborah's manager",
             "is_correct": false
           },
           {
             "id": "d",
-            "text": "Christopher McDonald",
+            "text": "The Palmetto's owner",
             "is_correct": false
           }
         ],
-        "explanation": "Mark Indelicato plays Damien, Ava's boyfriend in season 1 who works as a waiter.",
+        "explanation": "Mark Indelicato plays Damien, Deborah Vance's personal assistant — not Ava's boyfriend.",
         "time_limit_seconds": 30
       },
       {
@@ -11549,7 +11549,7 @@
             "is_correct": false
           }
         ],
-        "explanation": "Deborah tiene su show permanente en el Palacio Caesars de Las Vegas y vive allí en una mansión.",
+        "explanation": "Deborah tiene su residencia en Las Vegas y se presenta en el Palmetto, un casino ficticio de la serie; no en Caesars Palace.",
         "time_limit_seconds": 30
       },
       {
@@ -16901,7 +16901,7 @@
         "options": [
           {
             "id": "a",
-            "text": "Pereza",
+            "text": "Orgullo",
             "is_correct": false
           },
           {
@@ -40177,30 +40177,30 @@
       },
       {
         "id": "q3",
-        "question": "What is Melinoë's signature weapon?",
+        "question": "Which weapon does Melinoë start with in Hades II?",
         "options": [
           {
             "id": "a",
-            "text": "Sister Blades",
+            "text": "Witch's Staff",
             "is_correct": true
           },
           {
             "id": "b",
-            "text": "Stygian Blade",
+            "text": "Sister Blades",
             "is_correct": false
           },
           {
             "id": "c",
-            "text": "Heart-Seeking Bow",
+            "text": "Stygian Blade",
             "is_correct": false
           },
           {
             "id": "d",
-            "text": "Eternal Spear",
+            "text": "Heart-Seeking Bow",
             "is_correct": false
           }
         ],
-        "explanation": "Melinoë wields the Sister Blades, twin daggers that emphasize speed and close-quarters combat.",
+        "explanation": "The Witch's Staff is Melinoë's starting weapon in Hades II. The Sister Blades are one of the other Nocturnal Arms she can unlock.",
         "time_limit_seconds": 30
       },
       {
@@ -40289,7 +40289,7 @@
       },
       {
         "id": "q7",
-        "question": "Who is the first major boss Melinoë faces in the game?",
+        "question": "Who is the first major boss of Erebus on the Underworld route in Hades II?",
         "options": [
           {
             "id": "a",
@@ -40312,7 +40312,7 @@
             "is_correct": false
           }
         ],
-        "explanation": "Hecate, the goddess of magic, is the first major boss, testing your combat skills early on.",
+        "explanation": "Hecate is the first major boss of Erebus on the Underworld route, where she tests Melinoë near the end of that region.",
         "time_limit_seconds": 30
       },
       {
@@ -40819,12 +40819,12 @@
         "options": [
           {
             "id": "a",
-            "text": "La hoz de la Luna",
+            "text": "El bastón de bruja (Witch's Staff)",
             "is_correct": true
           },
           {
             "id": "b",
-            "text": "La espada de Hades",
+            "text": "Las Sister Blades",
             "is_correct": false
           },
           {
@@ -40838,7 +40838,7 @@
             "is_correct": false
           }
         ],
-        "explanation": "La hoz de la Luna es el arma característica de Melinoë, combinando ataques cuerpo a cuerpo con magia lunar.",
+        "explanation": "El bastón de bruja (Witch's Staff) es el arma inicial de Melinoë. Las Sister Blades son una de las armas nocturnas desbloqueables.",
         "time_limit_seconds": 30
       },
       {
@@ -41276,22 +41276,22 @@
       },
       {
         "id": "q2",
-        "question": "¿Cuál es la nueva arma principal que Melinoë puede usar al inicio del juego?",
+        "question": "¿Con qué arma comienza Melinoë en Hades II?",
         "options": [
           {
             "id": "a",
-            "text": "La Espada de la Hermandad",
-            "is_correct": false
+            "text": "El bastón de bruja (Witch's Staff)",
+            "is_correct": true
           },
           {
             "id": "b",
-            "text": "La Hoz de la Muerte",
+            "text": "Las Sister Blades",
             "is_correct": false
           },
           {
             "id": "c",
-            "text": "Las Hermanas de la Llama",
-            "is_correct": true
+            "text": "La Hoz de la Muerte",
+            "is_correct": false
           },
           {
             "id": "d",
@@ -41299,7 +41299,7 @@
             "is_correct": false
           }
         ],
-        "explanation": "Melinoë comienza con las Hermanas de la Llama, un par de dagas que lanzan proyectiles de fuego, aunque pronto desbloquea más armas.",
+        "explanation": "Melinoë comienza Hades II con el bastón de bruja (Witch's Staff). Las Sister Blades son otra de las armas nocturnas que puede desbloquear.",
         "time_limit_seconds": 30
       },
       {
@@ -42596,7 +42596,7 @@
         "options": [
           {
             "id": "a",
-            "text": "The Frontier",
+            "text": "The Discovery",
             "is_correct": false
           },
           {
@@ -65559,11 +65559,11 @@
           },
           {
             "id": "d",
-            "text": "Greedent",
+            "text": "Calyrex",
             "is_correct": true
           }
         ],
-        "explanation": "Greedent is a Normal-type Pokemon introduced in Generation VIII, known for hoarding berries and its gluttonous nature.",
+        "explanation": "Calyrex is known as the King of Bountiful Harvests. Greedent is a Normal-type Pokemon known for hoarding berries, not the harvest king.",
         "time_limit_seconds": 30
       },
       {
@@ -65596,7 +65596,7 @@
       },
       {
         "id": "q7",
-        "question": "What type is Ghost super effective against?",
+        "question": "Besides Ghost itself, what type is Ghost super effective against?",
         "options": [
           {
             "id": "a",
@@ -65619,7 +65619,7 @@
             "is_correct": false
           }
         ],
-        "explanation": "Ghost-type moves are super effective against Psychic and Ghost types. They are not very effective against Dark and Normal is immune.",
+        "explanation": "Ghost-type moves are super effective against Psychic-type Pokemon and other Ghost-type Pokemon. Among these options, Psychic is the correct answer.",
         "time_limit_seconds": 30
       },
       {
@@ -65804,7 +65804,7 @@
           {
             "id": "a",
             "text": "Tijera X",
-            "is_correct": true
+            "is_correct": false
           },
           {
             "id": "b",
@@ -65814,7 +65814,7 @@
           {
             "id": "c",
             "text": "Mega Cuerno",
-            "is_correct": false
+            "is_correct": true
           },
           {
             "id": "d",
@@ -65822,7 +65822,7 @@
             "is_correct": false
           }
         ],
-        "explanation": "Tijera X (X-Scissor en inglés) es un movimiento de tipo Bicho con potencia 80, no 120. En realidad, el movimiento de tipo Bicho con potencia 120 es 'Enjambre' (Attack Order) de Vespiquen, pero ninguna opción lo es. Corrigiendo: 'Mega Cuerno' es tipo Bicho y tiene potencia 120. Sin embargo, en la generación actual, 'Mega Cuerno' (Megahorn) es tipo Bicho y potencia 120. Por lo tanto, la respuesta correcta es 'Mega Cuerno'.",
+        "explanation": "Mega Cuerno (Megahorn) es un movimiento de tipo Bicho con potencia base 120. Tijera X tiene potencia 80.",
         "time_limit_seconds": 30
       },
       {
@@ -80496,7 +80496,7 @@
             "is_correct": false
           }
         ],
-        "explanation": "Los Cicatrices (Scars) o el Frente de Liberación de Washington (WLF) son un grupo militar. Sin embargo, los Serafitas son el culto religioso que se enfrenta a ellos. La respuesta correcta es 'Los Cicatrices' como apodo común.",
+        "explanation": "Los Serafitas, conocidos como Cicatrices (Scars), son el culto religioso antagonista. Los Lobos son el Frente de Liberación de Washington (WLF), un grupo militar distinto.",
         "time_limit_seconds": 30
       },
       {
@@ -90159,11 +90159,11 @@
       },
       {
         "id": "q2",
-        "question": "¿Cuál es el nombre del director de Nevermore?",
+        "question": "¿Cuál es el nombre de la directora de Nevermore?",
         "options": [
           {
             "id": "a",
-            "text": "Larissa Weems",
+            "text": "Marilyn Thornhill",
             "is_correct": false
           },
           {
@@ -94908,7 +94908,7 @@
           },
           {
             "id": "b",
-            "text": "Monarca de la Niebla",
+            "text": "Monarca de la Bestia",
             "is_correct": false
           },
           {
