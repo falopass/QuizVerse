@@ -737,9 +737,10 @@ select {
 }
 .arcade-pagination {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 10px;
   margin-top: 28px;
 }
 .arcade-pagination a {
@@ -749,8 +750,11 @@ select {
   font-size: 12px;
   font-weight: 700;
 }
-.arcade-pagination a:hover {
-  border-color: var(--accent-primary);
+.arcade-pagination a:hover,
+.arcade-pagination .arcade-pagination-current {
+  border: 1px solid var(--accent-primary);
+  border-radius: 99px;
+  padding: 10px 15px;
   background: var(--accent-primary);
   color: #101019;
 }

@@ -6,12 +6,14 @@ import { EditorialQuizCard } from '@/components/home/editorial-quiz-card';
 import { Breadcrumbs } from '@/components/seo/breadcrumbs';
 import { JsonLd } from '@/components/seo/json-ld';
 import { getHubGuide, getRelatedCategories, RELATED_HEADING } from '@/lib/content/hub-guides';
+import { getCategoryFandomHubs } from '@/lib/data/internal-links';
 import {
   getCategoryPayload,
   translatedHubExists,
   translatedHubPageExists,
 } from '@/lib/data/public';
 import { CATEGORY_PAGE_SIZE, parsePageParam } from '@/lib/data/quiz-pagination';
+import { buildPaginationWindow } from '@/lib/seo/internal-links';
 import { getDictionary, hasLocale, type Locale } from '@/lib/i18n/dictionaries';
 import { localizeCategory, localizeQuizList } from '@/lib/i18n/catalog';
 import { categoryDescription, visibleGamesLabel } from '@/lib/i18n/counts';
@@ -94,7 +96,11 @@ export default async function LocalizedCategoryPage({ params, searchParams }: Ca
   // Fuera de rango la consulta llega vacía: la página no existe, no se sirve
   // una lista vacía con 200.
   if (!payload || payload.quizzes.length === 0) notFound();
-  const dictionary = await getDictionary(locale);
+  const [dictionary, fandomHubs] = await Promise.all([
+    getDictionary(locale),
+    getCategoryFandomHubs(locale, slug, 12),
+  ]);
+  const paginationWindow = buildPaginationWindow(page, payload.pageCount);
   const category = localizeCategory(payload.category, locale)!;
   const quizzes = localizeQuizList(payload.quizzes, locale);
   const guide = getCategoryGuide(
@@ -200,6 +206,26 @@ export default async function LocalizedCategoryPage({ params, searchParams }: Ca
               ← {dictionary.arcade.previousPage}
             </Link>
           ) : null}
+          {paginationWindow.map((entry, index) =>
+            entry === 'ellipsis' ? (
+              <span key={`ellipsis-${index}`} aria-hidden="true">
+                …
+              </span>
+            ) : entry === page ? (
+              <span key={entry} aria-current="page" className="arcade-pagination-current">
+                {entry}
+              </span>
+            ) : (
+              <Link
+                key={entry}
+                prefetch={false}
+                href={categoryPageHref(locale, slug, entry)}
+                aria-label={`${dictionary.arcade.page} ${entry}`}
+              >
+                {entry}
+              </Link>
+            )
+          )}
           <span>
             {dictionary.arcade.page} {page} / {payload.pageCount}
           </span>
@@ -209,6 +235,28 @@ export default async function LocalizedCategoryPage({ params, searchParams }: Ca
             </Link>
           ) : null}
         </nav>
+      ) : null}
+      {fandomHubs.length > 0 ? (
+        <section className="arcade-related" aria-labelledby="category-fandoms">
+          <div className="arcade-section-head">
+            <h2 id="category-fandoms">
+              {locale === 'es'
+                ? `Fandoms destacados en ${category.name}`
+                : `Featured fandoms in ${category.name}`}
+            </h2>
+          </div>
+          <nav className="arcade-filters" aria-labelledby="category-fandoms">
+            {fandomHubs.map((hub) => (
+              <Link
+                key={hub.slug}
+                prefetch={false}
+                href={localizeHref(locale, `/fandom/${hub.slug}`)}
+              >
+                {hub.name}
+              </Link>
+            ))}
+          </nav>
+        </section>
       ) : null}
       <section
         className="arcade-related"

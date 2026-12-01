@@ -6,6 +6,7 @@ import { Breadcrumbs } from '@/components/seo/breadcrumbs';
 import { JsonLd } from '@/components/seo/json-ld';
 import { dominantCategory, shouldIndexFandomHub } from '@/lib/content/franchise';
 import { getFandomAlternateSlug, getFandomHub, type FandomQuizHub } from '@/lib/data/fandom';
+import { getSiblingFandomHubs } from '@/lib/data/internal-links';
 import { localizeCategory } from '@/lib/i18n/catalog';
 import { visibleGamesLabel } from '@/lib/i18n/counts';
 import { getDictionary, hasLocale, type Dictionary, type Locale } from '@/lib/i18n/dictionaries';
@@ -109,7 +110,11 @@ export default async function LocalizedFandomPage({ params }: FandomProps) {
   const hub = await getFandomHub(locale, slug);
   if (!hub) notFound();
 
-  const dictionary = await getDictionary(locale);
+  const category = dominantCategory(hub.quizzes);
+  const [dictionary, siblingFandoms] = await Promise.all([
+    getDictionary(locale),
+    getSiblingFandomHubs(locale, slug, category?.slug ?? null, 8),
+  ]);
   const quizzes = hub.quizzes.map((quiz) => ({
     ...quiz,
     category: localizeCategory(quiz.category ?? null, locale),
@@ -117,7 +122,6 @@ export default async function LocalizedFandomPage({ params }: FandomProps) {
   const title = fandomTitle(dictionary, hub.name);
   const intro = fandomIntro(hub, dictionary, locale);
   const path = fandomPath(locale, slug);
-  const category = dominantCategory(hub.quizzes);
   const categoryName = category
     ? (localizeCategory({ id: category.slug, ...category }, locale)?.name ?? category.name)
     : null;
@@ -133,7 +137,9 @@ export default async function LocalizedFandomPage({ params }: FandomProps) {
             { name: title, path },
           ]),
           itemListNode(
-            quizzes.map((quiz) => ({ name: quiz.title, path: quizPath(locale, quiz.slug) })),
+            quizzes
+              .slice(0, 24)
+              .map((quiz) => ({ name: quiz.title, path: quizPath(locale, quiz.slug) })),
             locale,
             title
           ),
@@ -178,6 +184,22 @@ export default async function LocalizedFandomPage({ params }: FandomProps) {
           />
         ))}
       </div>
+      {siblingFandoms.length > 0 ? (
+        <section className="arcade-related" aria-labelledby="related-fandoms">
+          <div className="arcade-section-head">
+            <h2 id="related-fandoms">
+              {locale === 'es' ? 'Más hubs de fandom' : 'More fandom hubs'}
+            </h2>
+          </div>
+          <nav className="arcade-filters" aria-labelledby="related-fandoms">
+            {siblingFandoms.map((item) => (
+              <Link key={item.slug} prefetch={false} href={fandomPath(locale, item.slug)}>
+                {item.name}
+              </Link>
+            ))}
+          </nav>
+        </section>
+      ) : null}
       {category ? (
         <section className="arcade-related">
           <Link

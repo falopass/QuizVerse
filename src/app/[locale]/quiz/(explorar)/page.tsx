@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ExploreEditorialPage } from '@/components/home/explore-editorial-page';
 import { JsonLd } from '@/components/seo/json-ld';
+import { buildFandomHubs } from '@/lib/content/franchise';
 import { getExplorePayload, getLaunchExplorePayload } from '@/lib/data/public';
 import { getDictionary, hasLocale } from '@/lib/i18n/dictionaries';
 import type { Locale } from '@/lib/i18n/dictionaries';
 import { localizeHref } from '@/lib/i18n/navigation';
 import { explorerVisibleQuizzes } from '@/lib/quiz/editorial-order';
 import { toExploreCard } from '@/lib/quiz/explore-card';
+import { selectRelatedFandoms } from '@/lib/seo/internal-links';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { absoluteUrl } from '@/lib/seo/site';
 import { buildGraph, itemListNode, quizPath, webPageNode } from '@/lib/seo/structured-data';
@@ -75,6 +77,9 @@ export default async function LocalizedQuizExplorerPage({
       : payload.quizzes;
   const quizzes = initialSelection.map(toExploreCard);
   const isFallback = 'isFallback' in payload && Boolean(payload.isFallback);
+  const featuredFandoms = selectRelatedFandoms(buildFandomHubs(payload.quizzes, locale).values(), {
+    limit: 12,
+  });
 
   return (
     <>
@@ -126,14 +131,49 @@ export default async function LocalizedQuizExplorerPage({
               : 'Showing the base selection while the connection recovers. Games that require saving scores or rankings will be available again shortly.',
         }}
       />
-      <p className="mx-auto max-w-5xl px-4 pb-10 sm:px-6 lg:px-8">
-        <Link
-          href={localizeHref(locale, '/indice')}
-          className="text-accent-primary underline underline-offset-4"
+      <section className="mx-auto max-w-5xl px-4 pb-10 sm:px-6 lg:px-8">
+        {featuredFandoms.length > 0 ? (
+          <div className="mb-6">
+            <h2 id="explore-fandoms" className="text-text-primary mb-3 text-base font-semibold">
+              {locale === 'es' ? 'Hubs de fandom populares' : 'Popular fandom hubs'}
+            </h2>
+            <nav className="arcade-filters" aria-labelledby="explore-fandoms">
+              {featuredFandoms.map((hub) => (
+                <Link
+                  key={hub.slug}
+                  prefetch={false}
+                  href={localizeHref(locale, `/fandom/${hub.slug}`)}
+                >
+                  {hub.name}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        ) : null}
+        <nav
+          className="flex flex-wrap items-center gap-4 text-sm"
+          aria-label={locale === 'es' ? 'Más rutas del catálogo' : 'More catalog hubs'}
         >
-          {locale === 'es' ? 'Ver el índice completo' : 'See the full index'}
-        </Link>
-      </p>
+          <Link
+            href={localizeHref(locale, '/category/trivia')}
+            className="text-accent-primary underline underline-offset-4"
+          >
+            {locale === 'es' ? 'Quizzes de trivia' : 'Trivia quizzes'}
+          </Link>
+          <Link
+            href={localizeHref(locale, '/category/personality')}
+            className="text-accent-primary underline underline-offset-4"
+          >
+            {locale === 'es' ? 'Tests de personalidad' : 'Personality tests'}
+          </Link>
+          <Link
+            href={localizeHref(locale, '/indice')}
+            className="text-accent-primary underline underline-offset-4"
+          >
+            {locale === 'es' ? 'Ver el índice completo' : 'See the full index'}
+          </Link>
+        </nav>
+      </section>
     </>
   );
 }
