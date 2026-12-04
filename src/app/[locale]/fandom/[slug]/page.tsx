@@ -88,6 +88,16 @@ const FANDOM_SPOTLIGHTS: Record<string, Record<Locale, { heading: string; body: 
       body: 'Haz el test de personalidad de El Señor de los Anillos para saber si eres Aragorn, Gandalf, Frodo, Sam, Legolas o Galadriel, o pon a prueba tu memoria de la trilogía.',
     },
   },
+  'el-senor-de-los-anillos': {
+    en: {
+      heading: 'Middle-earth personality and Tolkien trivia',
+      body: 'Take the Lord of the Rings personality quiz to see whether you walk like Aragorn, Gandalf, Frodo, Samwise, Legolas or Galadriel, or test your Middle-earth lore.',
+    },
+    es: {
+      heading: 'Personalidad en la Tierra Media y trivia de Tolkien',
+      body: 'Haz el test de personalidad de El Señor de los Anillos para saber si eres Aragorn, Gandalf, Frodo, Sam, Legolas o Galadriel, o pon a prueba tu memoria de la trilogía.',
+    },
+  },
   bleach: {
     en: {
       heading: 'Soul Society, Zanpakuto and Espada rounds',

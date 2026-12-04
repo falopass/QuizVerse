@@ -107,6 +107,50 @@ export function shouldIndexFandomHub<Q extends { quiz_type?: string | null }>(
 }
 
 /**
+ * Asociaciones explícitas de slug editorial a nombre de franquicia para quizzes
+ * curados cuyos títulos naturales no siguen las plantillas rígidas de arriba.
+ * Mantiene `extractFranchise` estricto para todo el resto del catálogo.
+ */
+const EXPLICIT_SLUG_FRANCHISES: Record<Locale, Record<string, string>> = {
+  en: {
+    'en-taylor-swift-lyrics-quiz': 'Taylor Swift',
+    'en-harry-potter-hard-trivia-quiz': 'Harry Potter',
+    'en-harry-potter-wand-quiz': 'Harry Potter',
+    'en-which-harry-potter-character-are-you': 'Harry Potter',
+    'en-which-marvel-character-are-you-quiz': 'Marvel',
+    'en-disney-classics-trivia': 'Disney',
+    'en-disney-renaissance-trivia': 'Disney',
+    'en-disney-villains-trivia': 'Disney',
+    'en-disney-songs-trivia': 'Disney',
+    'en-what-disney-character-are-you-quiz': 'Disney',
+    'en-lord-of-the-rings-trivia': 'Lord of the Rings',
+    'en-lord-of-the-rings-cast-trivia': 'Lord of the Rings',
+    'en-lord-of-the-rings-personality-quiz': 'Lord of the Rings',
+    'en-which-bleach-character-are-you': 'Bleach',
+    'en-bleach-anime-quiz': 'Bleach',
+    'en-bleach-trivia': 'Bleach',
+  },
+  es: {
+    'es-quiz-letras-de-taylor-swift': 'Taylor Swift',
+    'es-quiz-dificil-de-harry-potter': 'Harry Potter',
+    'es-que-varita-de-harry-potter-te-elige': 'Harry Potter',
+    'es-que-personaje-de-harry-potter-eres': 'Harry Potter',
+    'es-que-personaje-de-marvel-eres-test': 'Marvel',
+    'es-trivia-clasicos-disney': 'Disney',
+    'es-trivia-renacimiento-disney': 'Disney',
+    'es-trivia-villanos-disney': 'Disney',
+    'es-trivia-canciones-disney': 'Disney',
+    'es-que-personaje-de-disney-eres-test': 'Disney',
+    'es-trivia-el-senor-de-los-anillos': 'El Señor de los Anillos',
+    'es-trivia-reparto-el-senor-de-los-anillos': 'El Señor de los Anillos',
+    'es-test-de-personalidad-el-senor-de-los-anillos': 'El Señor de los Anillos',
+    'es-que-personaje-de-bleach-eres': 'Bleach',
+    'es-quiz-anime-bleach': 'Bleach',
+    'es-trivia-bleach': 'Bleach',
+  },
+};
+
+/**
  * Agrupa los quizzes de un idioma por franquicia y conserva solo los grupos
  * con `FANDOM_MIN_QUIZZES` o más miembros (el umbral con el que la página
  * existe; menos es una página fina). El orden de `quizzes` se conserva
@@ -120,8 +164,9 @@ export function buildFandomHubs<Q extends { slug: string; title: string }>(
   locale: Locale
 ): Map<string, FandomHub<Q>> {
   const hubs = new Map<string, FandomHub<Q>>();
+  const explicit = EXPLICIT_SLUG_FRANCHISES[locale];
   for (const quiz of quizzes) {
-    const name = extractFranchise(quiz.title, locale);
+    const name = explicit[quiz.slug] ?? extractFranchise(quiz.title, locale);
     if (!name) continue;
     const slug = franchiseSlug(name);
     if (!slug) continue;

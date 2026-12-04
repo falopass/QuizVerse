@@ -96,8 +96,8 @@ export default async function LocalizedCreateAIPage({
         </p>
         <h2 id="ai-quiz-uses" className="text-text-primary mt-3 text-2xl font-semibold">
           {es
-            ? 'Pensado para estudiantes, apuntes, PDF y noches de trivia'
-            : 'Built for students, study notes, PDF excerpts and pub quiz hosts'}
+            ? 'Pensado para estudiantes, temarios de estudio y noches de trivia'
+            : 'Built for students, study topics and pub quiz hosts'}
         </h2>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           <div>
@@ -112,12 +112,14 @@ export default async function LocalizedCreateAIPage({
           </div>
           <div>
             <h3 className="text-text-primary text-base font-semibold">
-              {es ? 'Desde apuntes o texto de PDF' : 'From notes or PDF text'}
+              {es
+                ? 'Resume tu tema en hasta 120 caracteres'
+                : 'Summarize your topic in up to 120 characters'}
             </h3>
             <p className="text-text-secondary mt-2 text-sm leading-6">
               {es
-                ? 'Pega el resumen de tus apuntes o de un PDF en el prompt para generar un borrador editable al instante.'
-                : 'Paste key paragraphs from your study notes or PDF into the topic prompt to draft a clean quiz in seconds.'}
+                ? 'Escribe el título o una frase breve (máximo 120 caracteres) basada en tus apuntes o PDF para generar un borrador editable al instante.'
+                : 'Enter a concise topic or one-line summary (up to 120 characters) from your study notes or PDF to draft a clean quiz in seconds.'}
             </p>
           </div>
           <div>
