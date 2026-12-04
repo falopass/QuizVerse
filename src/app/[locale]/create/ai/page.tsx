@@ -17,10 +17,12 @@ export async function generateMetadata({
   const lang = hasLocale(locale) ? locale : 'en';
   const es = lang === 'es';
   return buildMetadata({
-    title: es ? 'Crear un quiz con IA' : 'Create a quiz with AI',
+    title: es
+      ? 'Generador de quiz con IA gratis — Crea trivias desde apuntes o temas'
+      : 'Free AI Quiz Generator — Create Quizzes from Notes, Topics or Study Guides',
     description: es
-      ? 'Genera un borrador de quiz con IA y edítalo hasta publicarlo en QuizVerse.'
-      : 'Generate a quiz draft with AI, then edit it and publish it on QuizVerse.',
+      ? 'Generador de quiz con IA gratis para estudiantes, docentes y fans: pega tus apuntes o un tema, crea preguntas de opción múltiple y edítalas antes de publicar.'
+      : 'Free AI quiz generator for students, teachers and fandom creators: turn a topic, study notes or PDF text into an editable trivia or personality quiz.',
     path: `/${lang}/create/ai`,
     locale: lang,
     noindex: true,
@@ -88,6 +90,64 @@ export default async function LocalizedCreateAIPage({
         </div>
       </div>
       <AIQuizGenerator locale={locale} categories={categories || []} />
+      <section className="surface-panel mt-12 p-8" aria-labelledby="ai-quiz-uses">
+        <p className="eyebrow">
+          {es ? 'Generador de quiz con IA gratis' : 'Free AI quiz generator'}
+        </p>
+        <h2 id="ai-quiz-uses" className="text-text-primary mt-3 text-2xl font-semibold">
+          {es
+            ? 'Pensado para estudiantes, temarios de estudio y noches de trivia'
+            : 'Built for students, study topics and pub quiz hosts'}
+        </h2>
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          <div>
+            <h3 className="text-text-primary text-base font-semibold">
+              {es ? 'Para estudiantes y estudio' : 'For students and study prep'}
+            </h3>
+            <p className="text-text-secondary mt-2 text-sm leading-6">
+              {es
+                ? 'Convierte temarios de historia, geografía o ciencia en preguntas de opción múltiple con explicación para repasar más rápido.'
+                : 'Turn history, geography or science chapters into multiple-choice practice questions with clear explanations.'}
+            </p>
+          </div>
+          <div>
+            <h3 className="text-text-primary text-base font-semibold">
+              {es
+                ? 'Resume tu tema en hasta 120 caracteres'
+                : 'Summarize your topic in up to 120 characters'}
+            </h3>
+            <p className="text-text-secondary mt-2 text-sm leading-6">
+              {es
+                ? 'Escribe el título o una frase breve (máximo 120 caracteres) basada en tus apuntes o PDF para generar un borrador editable al instante.'
+                : 'Enter a concise topic or one-line summary (up to 120 characters) from your study notes or PDF to draft a clean quiz in seconds.'}
+            </p>
+          </div>
+          <div>
+            <h3 className="text-text-primary text-base font-semibold">
+              {es ? 'Pub quizzes y tests de fandom' : 'Pub quizzes and fandom tests'}
+            </h3>
+            <p className="text-text-secondary mt-2 text-sm leading-6">
+              {es
+                ? 'Crea trivias de cine, música o cultura general y tests de personalidad listos para compartir con tu grupo.'
+                : 'Draft trivia rounds for movie nights, UK pub quizzes or fandom personality tests ready to share with friends.'}
+            </p>
+          </div>
+        </div>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            href={localizeHref(locale, '/category/trivia')}
+            className="border-border-subtle bg-bg-tertiary text-text-primary hover:border-accent-primary inline-flex items-center rounded-full border px-4 py-2 text-xs font-semibold transition-colors"
+          >
+            {es ? 'Explorar trivias publicadas' : 'Browse published trivia'}
+          </Link>
+          <Link
+            href={localizeHref(locale, '/quiz')}
+            className="border-border-subtle bg-bg-tertiary text-text-primary hover:border-accent-primary inline-flex items-center rounded-full border px-4 py-2 text-xs font-semibold transition-colors"
+          >
+            {es ? 'Ver todo el catálogo' : 'Explore full catalog'}
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

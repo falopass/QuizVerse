@@ -37,6 +37,79 @@ type FandomProps = {
   params: Promise<{ locale: string; slug: string }>;
 };
 
+const FANDOM_SPOTLIGHTS: Record<string, Record<Locale, { heading: string; body: string }>> = {
+  'taylor-swift': {
+    en: {
+      heading: 'Lyrics, eras and fan trivia',
+      body: 'Match iconic lines in our Taylor Swift lyrics quiz, test your memory across album eras from Fearless to Midnights, or take a personality quiz to find which era matches your energy.',
+    },
+    es: {
+      heading: 'Letras, eras y trivia para fans',
+      body: 'Adivina la canción en el quiz de letras de Taylor Swift, repasa sus discos de Fearless a Midnights o descubre qué era y energía combinan mejor contigo.',
+    },
+  },
+  disney: {
+    en: {
+      heading: 'Characters, villains and Disney classics',
+      body: 'Find out what Disney character you are, test your memory in the Disney villains quiz, and replay rounds on the 90s Renaissance, classic animations and unforgettable songs.',
+    },
+    es: {
+      heading: 'Personajes, villanos y clásicos de Disney',
+      body: 'Descubre qué personaje de Disney eres, pon a prueba tu memoria en la trivia de villanos de Disney y repasa los clásicos, el Renacimiento de los 90 y sus canciones.',
+    },
+  },
+  'harry-potter': {
+    en: {
+      heading: 'Wands, characters and hard Hogwarts trivia',
+      body: 'See which Harry Potter wand chooses you at Ollivanders, find out which Harry Potter character matches your instincts, or challenge yourself with hard Harry Potter quiz questions.',
+    },
+    es: {
+      heading: 'Varitas, personajes y preguntas difíciles de Hogwarts',
+      body: 'Descubre qué varita de Harry Potter te elige en Ollivanders, qué personaje de la saga se parece más a ti o supera nuestro quiz difícil de Harry Potter.',
+    },
+  },
+  marvel: {
+    en: {
+      heading: 'Avengers personality and Marvel trivia',
+      body: 'Take the "which Marvel character are you?" personality quiz to see which Avenger fits your style, then test your MCU and comic knowledge with fan trivia.',
+    },
+    es: {
+      heading: 'Personalidad de Vengadores y trivia Marvel',
+      body: 'Juega el test «¿qué personaje de Marvel eres?» para descubrir qué Vengador va contigo y demuestra cuánto sabes del universo Marvel en nuestras trivias.',
+    },
+  },
+  'lord-of-the-rings': {
+    en: {
+      heading: 'Middle-earth personality and Tolkien trivia',
+      body: 'Take the Lord of the Rings personality quiz to see whether you walk like Aragorn, Gandalf, Frodo, Samwise, Legolas or Galadriel, or test your Middle-earth lore.',
+    },
+    es: {
+      heading: 'Personalidad en la Tierra Media y trivia de Tolkien',
+      body: 'Haz el test de personalidad de El Señor de los Anillos para saber si eres Aragorn, Gandalf, Frodo, Sam, Legolas o Galadriel, o pon a prueba tu memoria de la trilogía.',
+    },
+  },
+  'el-senor-de-los-anillos': {
+    en: {
+      heading: 'Middle-earth personality and Tolkien trivia',
+      body: 'Take the Lord of the Rings personality quiz to see whether you walk like Aragorn, Gandalf, Frodo, Samwise, Legolas or Galadriel, or test your Middle-earth lore.',
+    },
+    es: {
+      heading: 'Personalidad en la Tierra Media y trivia de Tolkien',
+      body: 'Haz el test de personalidad de El Señor de los Anillos para saber si eres Aragorn, Gandalf, Frodo, Sam, Legolas o Galadriel, o pon a prueba tu memoria de la trilogía.',
+    },
+  },
+  bleach: {
+    en: {
+      heading: 'Soul Society, Zanpakuto and Espada rounds',
+      body: 'Play the Bleach anime quiz covering Ichigo, the Gotei 13 captains, Bankai releases and the Espada, or match your personality to a Soul Reaper.',
+    },
+    es: {
+      heading: 'Sociedad de Almas, Zanpakuto y Espada',
+      body: 'Juega el quiz de anime Bleach sobre Ichigo, los capitanes del Gotei 13, los Bankai y los Espada, o descubre qué personaje de Bleach eres.',
+    },
+  },
+};
+
 function fandomPath(locale: Locale, slug: string): string {
   return `/${locale}/fandom/${slug}`;
 }
@@ -125,6 +198,7 @@ export default async function LocalizedFandomPage({ params }: FandomProps) {
   const categoryName = category
     ? (localizeCategory({ id: category.slug, ...category }, locale)?.name ?? category.name)
     : null;
+  const spotlight = FANDOM_SPOTLIGHTS[slug]?.[locale] ?? null;
 
   return (
     <div className="arcade-wrap arcade-page arcade-category">
@@ -162,10 +236,10 @@ export default async function LocalizedFandomPage({ params }: FandomProps) {
       </section>
       <section className="surface-panel mt-8 p-6" aria-labelledby="fandom-formats">
         <h2 id="fandom-formats" className="text-text-primary text-2xl font-semibold">
-          {dictionary.fandom.formatTitle}
+          {spotlight ? spotlight.heading : dictionary.fandom.formatTitle}
         </h2>
         <p className="text-text-secondary mt-3 max-w-3xl text-sm leading-6">
-          {dictionary.fandom.formatBody}
+          {spotlight ? spotlight.body : dictionary.fandom.formatBody}
         </p>
         <p className="text-text-muted mt-3 text-sm font-medium">{dictionary.fandom.trustLine}</p>
       </section>

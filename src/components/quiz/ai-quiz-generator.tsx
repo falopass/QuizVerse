@@ -442,9 +442,13 @@ export function AIQuizGenerator({
                 <Input
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
+                  maxLength={120}
                   placeholder={copy.topicPlaceholder}
                   aria-label={copy.topic}
                 />
+                <p className="text-text-muted mt-1.5 text-right text-xs">
+                  {topic.trim().length}/120
+                </p>
               </Block>
               <div className="flex flex-wrap gap-2">
                 {topics.map((item) => (

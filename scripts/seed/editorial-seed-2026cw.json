@@ -1,0 +1,1630 @@
+{
+  "$comment": "Editorial seed 2026cw (SEO/AEO Wave 2 — P0 Trivia): 8 EN/ES trivia pairs targeting KD 0-15 high-intent topics — UK Pub Quiz General Knowledge, Christmas Pub Quiz, Pub History Quiz, Sports Pub Quiz, Hard Harry Potter Quiz, Bleach Anime Quiz, Europe Physical Geography (Mapas Físicos de Europa), and Taylor Swift Lyrics Quiz. 8 verified questions per quiz. Emitted by scripts/seed/emit-editorial-seed.mjs.",
+  "quizzes": [
+    {
+      "slug": "en-uk-pub-quiz-general-knowledge",
+      "title": "UK Pub Quiz: General Knowledge Questions and Answers",
+      "description": "Eight classic British pub quiz general knowledge questions covering geography, culture, science and everyday facts. Play free with instant answers.",
+      "quiz_type": "trivia",
+      "difficulty": "medium",
+      "language": "en",
+      "category": "culture",
+      "tags": [
+        "pub quiz uk",
+        "general knowledge",
+        "trivia questions and answers",
+        "british trivia"
+      ],
+      "estimated_minutes": 4,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which river flows through the centre of Newcastle upon Tyne?",
+          "options": [
+            { "id": "a", "text": "River Mersey", "is_correct": false },
+            { "id": "b", "text": "River Tyne", "is_correct": true },
+            { "id": "c", "text": "River Severn", "is_correct": false },
+            { "id": "d", "text": "River Trent", "is_correct": false }
+          ],
+          "explanation": "The River Tyne separates Newcastle upon Tyne from Gateshead and flows into the North Sea."
+        },
+        {
+          "id": "q2",
+          "question": "What is the chemical symbol for the element potassium?",
+          "options": [
+            { "id": "a", "text": "P", "is_correct": false },
+            { "id": "b", "text": "Pt", "is_correct": false },
+            { "id": "c", "text": "K", "is_correct": true },
+            { "id": "d", "text": "Po", "is_correct": false }
+          ],
+          "explanation": "K comes from Neo-Latin kalium, derived from alkali."
+        },
+        {
+          "id": "q3",
+          "question": "Which UK motorway forms the orbital ring road around Greater London?",
+          "options": [
+            { "id": "a", "text": "M1", "is_correct": false },
+            { "id": "b", "text": "M6", "is_correct": false },
+            { "id": "c", "text": "M25", "is_correct": true },
+            { "id": "d", "text": "M40", "is_correct": false }
+          ],
+          "explanation": "The M25 encircles Greater London for roughly 117 miles."
+        },
+        {
+          "id": "q4",
+          "question": "In which year did the BBC begin its first regular high-definition television service from Alexandra Palace?",
+          "options": [
+            { "id": "a", "text": "1936", "is_correct": true },
+            { "id": "b", "text": "1946", "is_correct": false },
+            { "id": "c", "text": "1929", "is_correct": false },
+            { "id": "d", "text": "1953", "is_correct": false }
+          ],
+          "explanation": "The BBC Television Service launched from Alexandra Palace on 2 November 1936."
+        },
+        {
+          "id": "q5",
+          "question": "Which British author created the fictional detective Hercule Poirot?",
+          "options": [
+            { "id": "a", "text": "Arthur Conan Doyle", "is_correct": false },
+            { "id": "b", "text": "Dorothy L. Sayers", "is_correct": false },
+            { "id": "c", "text": "Agatha Christie", "is_correct": true },
+            { "id": "d", "text": "P. D. James", "is_correct": false }
+          ],
+          "explanation": "Agatha Christie introduced Poirot in The Mysterious Affair at Styles in 1920."
+        },
+        {
+          "id": "q6",
+          "question": "What is the highest mountain in the United Kingdom?",
+          "options": [
+            { "id": "a", "text": "Snowdon (Yr Wyddfa)", "is_correct": false },
+            { "id": "b", "text": "Scafell Pike", "is_correct": false },
+            { "id": "c", "text": "Ben Nevis", "is_correct": true },
+            { "id": "d", "text": "Slieve Donard", "is_correct": false }
+          ],
+          "explanation": "Ben Nevis in Scotland rises to 1,345 metres above sea level."
+        },
+        {
+          "id": "q7",
+          "question": "Which traditional British dish consists of sausages baked in Yorkshire pudding batter?",
+          "options": [
+            { "id": "a", "text": "Shepherd's pie", "is_correct": false },
+            { "id": "b", "text": "Toad in the hole", "is_correct": true },
+            { "id": "c", "text": "Bubble and squeak", "is_correct": false },
+            { "id": "d", "text": "Lancashire hotpot", "is_correct": false }
+          ],
+          "explanation": "Toad in the hole bakes sausages inside a crisp Yorkshire pudding batter, usually served with onion gravy."
+        },
+        {
+          "id": "q8",
+          "question": "How many points is the outer bull (green ring) worth on a standard dartboard?",
+          "options": [
+            { "id": "a", "text": "15", "is_correct": false },
+            { "id": "b", "text": "20", "is_correct": false },
+            { "id": "c", "text": "25", "is_correct": true },
+            { "id": "d", "text": "50", "is_correct": false }
+          ],
+          "explanation": "The outer bull scores 25 points, while the red inner bullseye scores 50."
+        }
+      ]
+    },
+    {
+      "slug": "es-pub-quiz-britanico-cultura-general",
+      "title": "Pub Quiz Británico: Preguntas y Respuestas de Cultura General",
+      "description": "Ocho preguntas clásicas de pub quiz al estilo del Reino Unido sobre geografía, ciencia, cultura y curiosidades. Juega gratis con respuestas al instante.",
+      "quiz_type": "trivia",
+      "difficulty": "medium",
+      "language": "es",
+      "category": "culture",
+      "tags": ["pub quiz", "cultura general", "preguntas y respuestas", "reino unido"],
+      "estimated_minutes": 4,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "¿Qué río atraviesa el centro de Newcastle upon Tyne?",
+          "options": [
+            { "id": "a", "text": "Río Mersey", "is_correct": false },
+            { "id": "b", "text": "Río Tyne", "is_correct": true },
+            { "id": "c", "text": "Río Severn", "is_correct": false },
+            { "id": "d", "text": "Río Trent", "is_correct": false }
+          ],
+          "explanation": "El río Tyne separa Newcastle upon Tyne de Gateshead y desemboca en el mar del Norte."
+        },
+        {
+          "id": "q2",
+          "question": "¿Cuál es el símbolo químico del potasio?",
+          "options": [
+            { "id": "a", "text": "P", "is_correct": false },
+            { "id": "b", "text": "Pt", "is_correct": false },
+            { "id": "c", "text": "K", "is_correct": true },
+            { "id": "d", "text": "Po", "is_correct": false }
+          ],
+          "explanation": "La K viene del latín moderno kalium, derivado de álcali."
+        },
+        {
+          "id": "q3",
+          "question": "¿Qué autopista británica forma el gran anillo orbital alrededor de Londres?",
+          "options": [
+            { "id": "a", "text": "M1", "is_correct": false },
+            { "id": "b", "text": "M6", "is_correct": false },
+            { "id": "c", "text": "M25", "is_correct": true },
+            { "id": "d", "text": "M40", "is_correct": false }
+          ],
+          "explanation": "La M25 rodea el Gran Londres con unos 188 kilómetros de recorrido."
+        },
+        {
+          "id": "q4",
+          "question": "¿En qué año inauguró la BBC su primer servicio regular de televisión desde Alexandra Palace?",
+          "options": [
+            { "id": "a", "text": "1936", "is_correct": true },
+            { "id": "b", "text": "1946", "is_correct": false },
+            { "id": "c", "text": "1929", "is_correct": false },
+            { "id": "d", "text": "1953", "is_correct": false }
+          ],
+          "explanation": "La BBC lanzó sus emisiones regulares el 2 de noviembre de 1936."
+        },
+        {
+          "id": "q5",
+          "question": "¿Qué escritora británica creó al detective Hércules Poirot?",
+          "options": [
+            { "id": "a", "text": "Arthur Conan Doyle", "is_correct": false },
+            { "id": "b", "text": "Dorothy L. Sayers", "is_correct": false },
+            { "id": "c", "text": "Agatha Christie", "is_correct": true },
+            { "id": "d", "text": "P. D. James", "is_correct": false }
+          ],
+          "explanation": "Agatha Christie presentó a Poirot en El misterioso caso de Styles en 1920."
+        },
+        {
+          "id": "q6",
+          "question": "¿Cuál es la montaña más alta del Reino Unido?",
+          "options": [
+            { "id": "a", "text": "Snowdon (Yr Wyddfa)", "is_correct": false },
+            { "id": "b", "text": "Scafell Pike", "is_correct": false },
+            { "id": "c", "text": "Ben Nevis", "is_correct": true },
+            { "id": "d", "text": "Slieve Donard", "is_correct": false }
+          ],
+          "explanation": "El Ben Nevis, en Escocia, alcanza los 1.345 metros sobre el nivel del mar."
+        },
+        {
+          "id": "q7",
+          "question": "¿Cómo se llama el plato tradicional británico de salchichas horneadas en masa de Yorkshire pudding?",
+          "options": [
+            { "id": "a", "text": "Shepherd's pie", "is_correct": false },
+            { "id": "b", "text": "Toad in the hole", "is_correct": true },
+            { "id": "c", "text": "Bubble and squeak", "is_correct": false },
+            { "id": "d", "text": "Lancashire hotpot", "is_correct": false }
+          ],
+          "explanation": "El toad in the hole hornea salchichas dentro de una masa crujiente y suele servirse con salsa de cebolla."
+        },
+        {
+          "id": "q8",
+          "question": "¿Cuántos puntos vale el anillo verde exterior del centro en una diana estándar de dardos?",
+          "options": [
+            { "id": "a", "text": "15", "is_correct": false },
+            { "id": "b", "text": "20", "is_correct": false },
+            { "id": "c", "text": "25", "is_correct": true },
+            { "id": "d", "text": "50", "is_correct": false }
+          ],
+          "explanation": "El anillo verde exterior vale 25 puntos y la diana roja central vale 50."
+        }
+      ]
+    },
+    {
+      "slug": "en-christmas-pub-quiz-questions",
+      "title": "Christmas Pub Quiz Questions and Answers",
+      "description": "Festive pub quiz round with eight Christmas trivia questions on movies, carols, traditions and holiday history. Free to play with instant answers.",
+      "quiz_type": "trivia",
+      "difficulty": "easy",
+      "language": "en",
+      "category": "culture",
+      "tags": ["christmas pub quiz", "pub quiz", "christmas trivia", "holiday quiz"],
+      "estimated_minutes": 3,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "In Charles Dickens's A Christmas Carol, what is the first name of Scrooge's deceased business partner?",
+          "options": [
+            { "id": "a", "text": "Bob", "is_correct": false },
+            { "id": "b", "text": "Jacob", "is_correct": true },
+            { "id": "c", "text": "Fred", "is_correct": false },
+            { "id": "d", "text": "Thomas", "is_correct": false }
+          ],
+          "explanation": "Jacob Marley appears in chains to warn Ebenezer Scrooge before the three spirits arrive."
+        },
+        {
+          "id": "q2",
+          "question": "Which country gifts the Trafalgar Square Christmas tree to London every year?",
+          "options": [
+            { "id": "a", "text": "Sweden", "is_correct": false },
+            { "id": "b", "text": "Finland", "is_correct": false },
+            { "id": "c", "text": "Norway", "is_correct": true },
+            { "id": "d", "text": "Denmark", "is_correct": false }
+          ],
+          "explanation": "Oslo has gifted a Norwegian spruce to London every year since 1947 in gratitude for Britain's support in World War II."
+        },
+        {
+          "id": "q3",
+          "question": "In the song 'The Twelve Days of Christmas', what gift is given on the fifth day?",
+          "options": [
+            { "id": "a", "text": "Five calling birds", "is_correct": false },
+            { "id": "b", "text": "Five gold rings", "is_correct": true },
+            { "id": "c", "text": "Five geese a-laying", "is_correct": false },
+            { "id": "d", "text": "Five French hens", "is_correct": false }
+          ],
+          "explanation": "Day five introduces the iconic 'five gold rings' refrain."
+        },
+        {
+          "id": "q4",
+          "question": "Which British monarch delivered the very first Royal Christmas Broadcast on radio in 1932?",
+          "options": [
+            { "id": "a", "text": "King George V", "is_correct": true },
+            { "id": "b", "text": "King George VI", "is_correct": false },
+            { "id": "c", "text": "Queen Victoria", "is_correct": false },
+            { "id": "d", "text": "King Edward VIII", "is_correct": false }
+          ],
+          "explanation": "King George V read a speech written by Rudyard Kipling from Sandringham on 25 December 1932."
+        },
+        {
+          "id": "q5",
+          "question": "What is the name of the main villain in the 1990 Christmas film Home Alone?",
+          "options": [
+            { "id": "a", "text": "The Wet Bandits (Harry and Marv)", "is_correct": true },
+            { "id": "b", "text": "The Sticky Twins", "is_correct": false },
+            { "id": "c", "text": "The Chimney Crew", "is_correct": false },
+            { "id": "d", "text": "The Snowstorm Gang", "is_correct": false }
+          ],
+          "explanation": "Harry Lime and Marv Murchins call themselves the Wet Bandits in the first film."
+        },
+        {
+          "id": "q6",
+          "question": "Which traditional Christmas plant has white berries and is hung in doorways for a kiss?",
+          "options": [
+            { "id": "a", "text": "Holly", "is_correct": false },
+            { "id": "b", "text": "Poinsettia", "is_correct": false },
+            { "id": "c", "text": "Mistletoe", "is_correct": true },
+            { "id": "d", "text": "Ivy", "is_correct": false }
+          ],
+          "explanation": "Mistletoe produces pale white berries, unlike holly which has bright red berries."
+        },
+        {
+          "id": "q7",
+          "question": "Which British confectionery maker invented the Christmas cracker in the 1840s?",
+          "options": [
+            { "id": "a", "text": "John Cadbury", "is_correct": false },
+            { "id": "b", "text": "Tom Smith", "is_correct": true },
+            { "id": "c", "text": "Joseph Fry", "is_correct": false },
+            { "id": "d", "text": "Henry Rowntree", "is_correct": false }
+          ],
+          "explanation": "London sweet maker Tom Smith added a snapping strip inspired by crackling logs in a fireplace."
+        },
+        {
+          "id": "q8",
+          "question": "Which ballet features the Sugar Plum Fairy and is performed worldwide every December?",
+          "options": [
+            { "id": "a", "text": "Swan Lake", "is_correct": false },
+            { "id": "b", "text": "The Nutcracker", "is_correct": true },
+            { "id": "c", "text": "Giselle", "is_correct": false },
+            { "id": "d", "text": "Coppélia", "is_correct": false }
+          ],
+          "explanation": "Tchaikovsky's The Nutcracker premiered in December 1892 and became a holiday staple."
+        }
+      ]
+    },
+    {
+      "slug": "es-pub-quiz-de-navidad-preguntas",
+      "title": "Pub Quiz de Navidad: Preguntas y Respuestas",
+      "description": "Ronda festiva de pub quiz con ocho preguntas de Navidad sobre cine, villancicos, tradiciones e historia. Juega gratis con respuestas inmediatas.",
+      "quiz_type": "trivia",
+      "difficulty": "easy",
+      "language": "es",
+      "category": "culture",
+      "tags": ["pub quiz navidad", "trivia navidad", "preguntas navideñas", "cultura"],
+      "estimated_minutes": 3,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "En Cuento de Navidad de Charles Dickens, ¿cómo se llama el socio fallecido de Ebenezer Scrooge?",
+          "options": [
+            { "id": "a", "text": "Bob", "is_correct": false },
+            { "id": "b", "text": "Jacob", "is_correct": true },
+            { "id": "c", "text": "Fred", "is_correct": false },
+            { "id": "d", "text": "Thomas", "is_correct": false }
+          ],
+          "explanation": "Jacob Marley se aparece encadenado para advertir a Scrooge antes de la llegada de los tres espíritus."
+        },
+        {
+          "id": "q2",
+          "question": "¿Qué país regala cada año el árbol de Navidad de Trafalgar Square en Londres?",
+          "options": [
+            { "id": "a", "text": "Suecia", "is_correct": false },
+            { "id": "b", "text": "Finlandia", "is_correct": false },
+            { "id": "c", "text": "Noruega", "is_correct": true },
+            { "id": "d", "text": "Dinamarca", "is_correct": false }
+          ],
+          "explanation": "Oslo envía un abeto noruego a Londres cada año desde 1947 en agradecimiento por el apoyo británico en la Segunda Guerra Mundial."
+        },
+        {
+          "id": "q3",
+          "question": "En el villancico inglés 'The Twelve Days of Christmas', ¿qué regalo corresponde al quinto día?",
+          "options": [
+            { "id": "a", "text": "Cinco pájaros cantores", "is_correct": false },
+            { "id": "b", "text": "Cinco anillos de oro", "is_correct": true },
+            { "id": "c", "text": "Cinco gansos", "is_correct": false },
+            { "id": "d", "text": "Cinco gallinas francesas", "is_correct": false }
+          ],
+          "explanation": "El quinto día introduce el famoso verso de los cinco anillos de oro."
+        },
+        {
+          "id": "q4",
+          "question": "¿Qué monarca británico pronunció el primer discurso real de Navidad por radio en 1932?",
+          "options": [
+            { "id": "a", "text": "El rey Jorge V", "is_correct": true },
+            { "id": "b", "text": "El rey Jorge VI", "is_correct": false },
+            { "id": "c", "text": "La reina Victoria", "is_correct": false },
+            { "id": "d", "text": "El rey Eduardo VIII", "is_correct": false }
+          ],
+          "explanation": "Jorge V leyó un texto escrito por Rudyard Kipling desde Sandringham el 25 de diciembre de 1932."
+        },
+        {
+          "id": "q5",
+          "question": "¿Cómo se hacen llamar los dos ladrones de la película Mi pobre angelito (Solo en casa, 1990)?",
+          "options": [
+            { "id": "a", "text": "Los Bandidos Mojados (Harry y Marv)", "is_correct": true },
+            { "id": "b", "text": "Los Gemelos de la Nieve", "is_correct": false },
+            { "id": "c", "text": "La Banda de la Chimenea", "is_correct": false },
+            { "id": "d", "text": "Los Ladrones del Polo", "is_correct": false }
+          ],
+          "explanation": "Harry y Marv dejan los grifos abiertos en las casas que roban y se autodenominan los Bandidos Mojados."
+        },
+        {
+          "id": "q6",
+          "question": "¿Qué planta navideña de bayas blancas se cuelga en los marcos de las puertas por la tradición del beso?",
+          "options": [
+            { "id": "a", "text": "Acebo", "is_correct": false },
+            { "id": "b", "text": "Flor de Nochebuena", "is_correct": false },
+            { "id": "c", "text": "Muérdago", "is_correct": true },
+            { "id": "d", "text": "Hiedra", "is_correct": false }
+          ],
+          "explanation": "El muérdago tiene bayas blancas, a diferencia del acebo que lleva bayas rojas."
+        },
+        {
+          "id": "q7",
+          "question": "¿Qué confitero londinense inventó los Christmas crackers en la década de 1840?",
+          "options": [
+            { "id": "a", "text": "John Cadbury", "is_correct": false },
+            { "id": "b", "text": "Tom Smith", "is_correct": true },
+            { "id": "c", "text": "Joseph Fry", "is_correct": false },
+            { "id": "d", "text": "Henry Rowntree", "is_correct": false }
+          ],
+          "explanation": "Tom Smith añadió una tira con chasquido inspirada en el crujido de los leños en la chimenea."
+        },
+        {
+          "id": "q8",
+          "question": "¿Qué ballet incluye al Hada de Azúcar y se representa en todo el mundo cada diciembre?",
+          "options": [
+            { "id": "a", "text": "El lago de los cisnes", "is_correct": false },
+            { "id": "b", "text": "El cascanueces", "is_correct": true },
+            { "id": "c", "text": "Giselle", "is_correct": false },
+            { "id": "d", "text": "Coppélia", "is_correct": false }
+          ],
+          "explanation": "El cascanueces de Chaikovski se estrenó en diciembre de 1892 y es un clásico navideño."
+        }
+      ]
+    },
+    {
+      "slug": "en-pub-history-quiz-questions",
+      "title": "Pub History Quiz: Questions and Answers",
+      "description": "Test your historical memory with eight pub history quiz questions covering ancient empires, British monarchs, world wars and turning-point dates.",
+      "quiz_type": "trivia",
+      "difficulty": "medium",
+      "language": "en",
+      "category": "history",
+      "tags": ["pub history quiz", "history trivia", "pub quiz", "history questions and answers"],
+      "estimated_minutes": 4,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "In what year was the Magna Carta sealed at Runnymede?",
+          "options": [
+            { "id": "a", "text": "1066", "is_correct": false },
+            { "id": "b", "text": "1215", "is_correct": true },
+            { "id": "c", "text": "1348", "is_correct": false },
+            { "id": "d", "text": "1415", "is_correct": false }
+          ],
+          "explanation": "King John sealed the Magna Carta in June 1215 under pressure from rebellious English barons."
+        },
+        {
+          "id": "q2",
+          "question": "Which ship sank on its maiden voyage in April 1912 after striking an iceberg?",
+          "options": [
+            { "id": "a", "text": "RMS Lusitania", "is_correct": false },
+            { "id": "b", "text": "RMS Titanic", "is_correct": true },
+            { "id": "c", "text": "HMHS Britannic", "is_correct": false },
+            { "id": "d", "text": "RMS Carpathia", "is_correct": false }
+          ],
+          "explanation": "RMS Titanic sank in the North Atlantic on 15 April 1912 while sailing from Southampton to New York."
+        },
+        {
+          "id": "q3",
+          "question": "Who was the Prime Minister of the United Kingdom for most of World War II?",
+          "options": [
+            { "id": "a", "text": "Neville Chamberlain", "is_correct": false },
+            { "id": "b", "text": "Clement Attlee", "is_correct": false },
+            { "id": "c", "text": "Winston Churchill", "is_correct": true },
+            { "id": "d", "text": "Anthony Eden", "is_correct": false }
+          ],
+          "explanation": "Winston Churchill served as Prime Minister from May 1940 to July 1945 (and again from 1951 to 1955)."
+        },
+        {
+          "id": "q4",
+          "question": "Which ancient wonder stood in the harbour of Alexandria in Egypt?",
+          "options": [
+            { "id": "a", "text": "The Colossus of Rhodes", "is_correct": false },
+            { "id": "b", "text": "The Lighthouse of Alexandria", "is_correct": true },
+            { "id": "c", "text": "The Temple of Artemis", "is_correct": false },
+            { "id": "d", "text": "The Hanging Gardens", "is_correct": false }
+          ],
+          "explanation": "Built on the island of Pharos in the 3rd century BCE, the Lighthouse guided ships into Alexandria."
+        },
+        {
+          "id": "q5",
+          "question": "In which year did the Great Fire of London destroy much of the medieval City?",
+          "options": [
+            { "id": "a", "text": "1605", "is_correct": false },
+            { "id": "b", "text": "1666", "is_correct": true },
+            { "id": "c", "text": "1707", "is_correct": false },
+            { "id": "d", "text": "1588", "is_correct": false }
+          ],
+          "explanation": "The Great Fire started in a bakery on Pudding Lane on 2 September 1666."
+        },
+        {
+          "id": "q6",
+          "question": "Which empire was ruled by Suleiman the Magnificent in the 16th century?",
+          "options": [
+            { "id": "a", "text": "Byzantine Empire", "is_correct": false },
+            { "id": "b", "text": "Ottoman Empire", "is_correct": true },
+            { "id": "c", "text": "Mughal Empire", "is_correct": false },
+            { "id": "d", "text": "Persian Empire", "is_correct": false }
+          ],
+          "explanation": "Suleiman I led the Ottoman Empire at its political and cultural peak from 1520 to 1566."
+        },
+        {
+          "id": "q7",
+          "question": "Who became the first woman to win a Nobel Prize, receiving the Physics prize in 1903?",
+          "options": [
+            { "id": "a", "text": "Rosalind Franklin", "is_correct": false },
+            { "id": "b", "text": "Ada Lovelace", "is_correct": false },
+            { "id": "c", "text": "Marie Curie", "is_correct": true },
+            { "id": "d", "text": "Dorothy Hodgkin", "is_correct": false }
+          ],
+          "explanation": "Marie Curie won the Nobel Prize in Physics in 1903 and Chemistry in 1911."
+        },
+        {
+          "id": "q8",
+          "question": "Which European explorer led the first expedition to successfully circumnavigate the Earth, completed by Juan Sebastián Elcano in 1522?",
+          "options": [
+            { "id": "a", "text": "Vasco da Gama", "is_correct": false },
+            { "id": "b", "text": "Ferdinand Magellan", "is_correct": true },
+            { "id": "c", "text": "Francis Drake", "is_correct": false },
+            { "id": "d", "text": "James Cook", "is_correct": false }
+          ],
+          "explanation": "Magellan launched the expedition in 1519; after his death in the Philippines, Elcano brought the Victoria back to Spain."
+        }
+      ]
+    },
+    {
+      "slug": "es-pub-quiz-de-historia-preguntas",
+      "title": "Pub Quiz de Historia: Preguntas y Respuestas",
+      "description": "Pon a prueba tu memoria histórica con ocho preguntas estilo pub quiz sobre imperios, monarcas, guerras mundiales y fechas clave.",
+      "quiz_type": "trivia",
+      "difficulty": "medium",
+      "language": "es",
+      "category": "history",
+      "tags": ["pub quiz historia", "trivia de historia", "preguntas de historia", "pub quiz"],
+      "estimated_minutes": 4,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "¿En qué año se selló la Carta Magna en Runnymede, Inglaterra?",
+          "options": [
+            { "id": "a", "text": "1066", "is_correct": false },
+            { "id": "b", "text": "1215", "is_correct": true },
+            { "id": "c", "text": "1348", "is_correct": false },
+            { "id": "d", "text": "1415", "is_correct": false }
+          ],
+          "explanation": "El rey Juan sin Tierra selló la Carta Magna en junio de 1215 ante la presión de los barones ingleses."
+        },
+        {
+          "id": "q2",
+          "question": "¿Qué transatlántico se hundió en su viaje inaugural en abril de 1912 tras chocar con un iceberg?",
+          "options": [
+            { "id": "a", "text": "RMS Lusitania", "is_correct": false },
+            { "id": "b", "text": "RMS Titanic", "is_correct": true },
+            { "id": "c", "text": "HMHS Britannic", "is_correct": false },
+            { "id": "d", "text": "RMS Carpathia", "is_correct": false }
+          ],
+          "explanation": "El RMS Titanic se hundió en el Atlántico Norte el 15 de abril de 1912 en su ruta de Southampton a Nueva York."
+        },
+        {
+          "id": "q3",
+          "question": "¿Quién fue el primer ministro del Reino Unido durante la mayor parte de la Segunda Guerra Mundial?",
+          "options": [
+            { "id": "a", "text": "Neville Chamberlain", "is_correct": false },
+            { "id": "b", "text": "Clement Attlee", "is_correct": false },
+            { "id": "c", "text": "Winston Churchill", "is_correct": true },
+            { "id": "d", "text": "Anthony Eden", "is_correct": false }
+          ],
+          "explanation": "Winston Churchill gobernó de mayo de 1940 a julio de 1945 (y volvió al cargo entre 1951 y 1955)."
+        },
+        {
+          "id": "q4",
+          "question": "¿Qué maravilla del mundo antiguo se alzaba en el puerto de Alejandría, en Egipto?",
+          "options": [
+            { "id": "a", "text": "El Coloso de Rodas", "is_correct": false },
+            { "id": "b", "text": "El Faro de Alejandría", "is_correct": true },
+            { "id": "c", "text": "El Templo de Artemisa", "is_correct": false },
+            { "id": "d", "text": "Los Jardines Colgantes", "is_correct": false }
+          ],
+          "explanation": "Construido en la isla de Faros en el siglo III a. C., el faro guiaba a los barcos hacia Alejandría."
+        },
+        {
+          "id": "q5",
+          "question": "¿En qué año ocurrió el Gran Incendio de Londres que arrasó gran parte de la ciudad medieval?",
+          "options": [
+            { "id": "a", "text": "1605", "is_correct": false },
+            { "id": "b", "text": "1666", "is_correct": true },
+            { "id": "c", "text": "1707", "is_correct": false },
+            { "id": "d", "text": "1588", "is_correct": false }
+          ],
+          "explanation": "El incendio comenzó en una panadería de Pudding Lane el 2 de septiembre de 1666."
+        },
+        {
+          "id": "q6",
+          "question": "¿Qué imperio gobernó Solimán el Magnífico en el siglo XVI?",
+          "options": [
+            { "id": "a", "text": "Imperio bizantino", "is_correct": false },
+            { "id": "b", "text": "Imperio otomano", "is_correct": true },
+            { "id": "c", "text": "Imperio mogol", "is_correct": false },
+            { "id": "d", "text": "Imperio persa", "is_correct": false }
+          ],
+          "explanation": "Solimán I encabezó el apogeo político y cultural del Imperio otomano entre 1520 y 1566."
+        },
+        {
+          "id": "q7",
+          "question": "¿Quién fue la primera mujer en ganar un Premio Nobel al recibir el de Física en 1903?",
+          "options": [
+            { "id": "a", "text": "Rosalind Franklin", "is_correct": false },
+            { "id": "b", "text": "Ada Lovelace", "is_correct": false },
+            { "id": "c", "text": "Marie Curie", "is_correct": true },
+            { "id": "d", "text": "Dorothy Hodgkin", "is_correct": false }
+          ],
+          "explanation": "Marie Curie recibió el Nobel de Física en 1903 y el de Química en 1911."
+        },
+        {
+          "id": "q8",
+          "question": "¿Qué navegante inició la primera expedición que dio la vuelta al mundo, completada por Juan Sebastián Elcano en 1522?",
+          "options": [
+            { "id": "a", "text": "Vasco da Gama", "is_correct": false },
+            { "id": "b", "text": "Fernando de Magallanes", "is_correct": true },
+            { "id": "c", "text": "Francis Drake", "is_correct": false },
+            { "id": "d", "text": "James Cook", "is_correct": false }
+          ],
+          "explanation": "Magallanes zarpó en 1519; tras su muerte en Filipinas, Elcano completó el viaje de regreso en la nao Victoria."
+        }
+      ]
+    },
+    {
+      "slug": "en-sports-pub-quiz-questions",
+      "title": "Sports Pub Quiz: Questions and Answers",
+      "description": "Eight classic sports pub quiz questions on football, tennis, Olympics, Formula 1, rugby and athletics. Play free with instant answers and score.",
+      "quiz_type": "trivia",
+      "difficulty": "medium",
+      "language": "en",
+      "category": "sports",
+      "tags": ["sports pub quiz", "pub quiz sport questions", "sports trivia", "pub quiz"],
+      "estimated_minutes": 4,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which country won the first-ever FIFA World Cup in 1930?",
+          "options": [
+            { "id": "a", "text": "Brazil", "is_correct": false },
+            { "id": "b", "text": "Uruguay", "is_correct": true },
+            { "id": "c", "text": "Argentina", "is_correct": false },
+            { "id": "d", "text": "Italy", "is_correct": false }
+          ],
+          "explanation": "Host nation Uruguay defeated Argentina 4–2 in the 1930 final in Montevideo."
+        },
+        {
+          "id": "q2",
+          "question": "How many players are on the pitch for one rugby union team at kick-off?",
+          "options": [
+            { "id": "a", "text": "11", "is_correct": false },
+            { "id": "b", "text": "13", "is_correct": false },
+            { "id": "c", "text": "15", "is_correct": true },
+            { "id": "d", "text": "16", "is_correct": false }
+          ],
+          "explanation": "Rugby union fields 15 players per side, whereas rugby league fields 13."
+        },
+        {
+          "id": "q3",
+          "question": "Which Grand Slam tennis tournament is played on grass courts?",
+          "options": [
+            { "id": "a", "text": "Roland-Garros", "is_correct": false },
+            { "id": "b", "text": "Australian Open", "is_correct": false },
+            { "id": "c", "text": "Wimbledon", "is_correct": true },
+            { "id": "d", "text": "US Open", "is_correct": false }
+          ],
+          "explanation": "Wimbledon has been played on grass at the All England Club since 1877."
+        },
+        {
+          "id": "q4",
+          "question": "What is the standard length of a marathon race?",
+          "options": [
+            { "id": "a", "text": "26.2 miles (42.195 km)", "is_correct": true },
+            { "id": "b", "text": "24.5 miles (39.4 km)", "is_correct": false },
+            { "id": "c", "text": "25.0 miles (40.2 km)", "is_correct": false },
+            { "id": "d", "text": "30.0 miles (48.3 km)", "is_correct": false }
+          ],
+          "explanation": "The 42.195 km distance was set at the 1908 London Olympics and standardized in 1921."
+        },
+        {
+          "id": "q5",
+          "question": "In snooker, how many points is the black ball worth?",
+          "options": [
+            { "id": "a", "text": "5", "is_correct": false },
+            { "id": "b", "text": "6", "is_correct": false },
+            { "id": "c", "text": "7", "is_correct": true },
+            { "id": "d", "text": "8", "is_correct": false }
+          ],
+          "explanation": "The black ball is the highest-value coloured ball in snooker at 7 points."
+        },
+        {
+          "id": "q6",
+          "question": "Which city hosted the 2012 Summer Olympic Games?",
+          "options": [
+            { "id": "a", "text": "Beijing", "is_correct": false },
+            { "id": "b", "text": "London", "is_correct": true },
+            { "id": "c", "text": "Rio de Janeiro", "is_correct": false },
+            { "id": "d", "text": "Athens", "is_correct": false }
+          ],
+          "explanation": "London became the first city to host the modern Summer Olympics three times (1908, 1948, 2012)."
+        },
+        {
+          "id": "q7",
+          "question": "In golf, what is the term for scoring three strokes under par on a single hole?",
+          "options": [
+            { "id": "a", "text": "Eagle", "is_correct": false },
+            { "id": "b", "text": "Birdie", "is_correct": false },
+            { "id": "c", "text": "Albatross", "is_correct": true },
+            { "id": "d", "text": "Bogey", "is_correct": false }
+          ],
+          "explanation": "Three under par on a hole is called an albatross (or double eagle)."
+        },
+        {
+          "id": "q8",
+          "question": "Which Formula 1 circuit hosts the British Grand Prix?",
+          "options": [
+            { "id": "a", "text": "Monza", "is_correct": false },
+            { "id": "b", "text": "Spa-Francorchamps", "is_correct": false },
+            { "id": "c", "text": "Silverstone", "is_correct": true },
+            { "id": "d", "text": "Suzuka", "is_correct": false }
+          ],
+          "explanation": "Silverstone hosted the very first Formula 1 World Championship race in 1950."
+        }
+      ]
+    },
+    {
+      "slug": "es-pub-quiz-de-deportes-preguntas",
+      "title": "Pub Quiz de Deportes: Preguntas y Respuestas",
+      "description": "Ocho preguntas clásicas de pub quiz deportivo sobre fútbol, tenis, Juegos Olímpicos, Fórmula 1, rugby y atletismo. Juega gratis con veredicto al instante.",
+      "quiz_type": "trivia",
+      "difficulty": "medium",
+      "language": "es",
+      "category": "sports",
+      "tags": ["pub quiz deportes", "trivia de deportes", "preguntas deportivas", "pub quiz"],
+      "estimated_minutes": 4,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "¿Qué selección ganó la primera Copa Mundial de la FIFA en 1930?",
+          "options": [
+            { "id": "a", "text": "Brasil", "is_correct": false },
+            { "id": "b", "text": "Uruguay", "is_correct": true },
+            { "id": "c", "text": "Argentina", "is_correct": false },
+            { "id": "d", "text": "Italia", "is_correct": false }
+          ],
+          "explanation": "Uruguay, anfitrión del torneo, venció 4-2 a Argentina en la final de Montevideo."
+        },
+        {
+          "id": "q2",
+          "question": "¿Cuántos jugadores titulares tiene cada equipo en el rugby union (rugby XV)?",
+          "options": [
+            { "id": "a", "text": "11", "is_correct": false },
+            { "id": "b", "text": "13", "is_correct": false },
+            { "id": "c", "text": "15", "is_correct": true },
+            { "id": "d", "text": "16", "is_correct": false }
+          ],
+          "explanation": "El rugby union se juega con 15 jugadores por equipo, mientras que el rugby league usa 13."
+        },
+        {
+          "id": "q3",
+          "question": "¿Qué torneo de Grand Slam de tenis se juega sobre césped?",
+          "options": [
+            { "id": "a", "text": "Roland Garros", "is_correct": false },
+            { "id": "b", "text": "Abierto de Australia", "is_correct": false },
+            { "id": "c", "text": "Wimbledon", "is_correct": true },
+            { "id": "d", "text": "Abierto de Estados Unidos", "is_correct": false }
+          ],
+          "explanation": "Wimbledon se disputa sobre hierba en el All England Club desde 1877."
+        },
+        {
+          "id": "q4",
+          "question": "¿Cuál es la distancia oficial de una maratón?",
+          "options": [
+            { "id": "a", "text": "42,195 kilómetros", "is_correct": true },
+            { "id": "b", "text": "39,4 kilómetros", "is_correct": false },
+            { "id": "c", "text": "40,2 kilómetros", "is_correct": false },
+            { "id": "d", "text": "48,3 kilómetros", "is_correct": false }
+          ],
+          "explanation": "La distancia de 42,195 km nació en los Juegos de Londres 1908 y se fijó como estándar en 1921."
+        },
+        {
+          "id": "q5",
+          "question": "En el snooker, ¿cuántos puntos vale la bola negra?",
+          "options": [
+            { "id": "a", "text": "5", "is_correct": false },
+            { "id": "b", "text": "6", "is_correct": false },
+            { "id": "c", "text": "7", "is_correct": true },
+            { "id": "d", "text": "8", "is_correct": false }
+          ],
+          "explanation": "La bola negra es la de mayor valor en el snooker con 7 puntos."
+        },
+        {
+          "id": "q6",
+          "question": "¿Qué ciudad fue sede de los Juegos Olímpicos de Verano de 2012?",
+          "options": [
+            { "id": "a", "text": "Pekín", "is_correct": false },
+            { "id": "b", "text": "Londres", "is_correct": true },
+            { "id": "c", "text": "Río de Janeiro", "is_correct": false },
+            { "id": "d", "text": "Atenas", "is_correct": false }
+          ],
+          "explanation": "Londres se convirtió en la primera ciudad en organizar tres Juegos Olímpicos modernos (1908, 1948 y 2012)."
+        },
+        {
+          "id": "q7",
+          "question": "En golf, ¿cómo se llama completar un hoyo con tres golpes bajo el par?",
+          "options": [
+            { "id": "a", "text": "Eagle", "is_correct": false },
+            { "id": "b", "text": "Birdie", "is_correct": false },
+            { "id": "c", "text": "Albatros", "is_correct": true },
+            { "id": "d", "text": "Bogey", "is_correct": false }
+          ],
+          "explanation": "Tres golpes bajo el par en un mismo hoyo se conoce como albatros o doble eagle."
+        },
+        {
+          "id": "q8",
+          "question": "¿Qué circuito alberga el Gran Premio de Gran Bretaña de Fórmula 1?",
+          "options": [
+            { "id": "a", "text": "Monza", "is_correct": false },
+            { "id": "b", "text": "Spa-Francorchamps", "is_correct": false },
+            { "id": "c", "text": "Silverstone", "is_correct": true },
+            { "id": "d", "text": "Suzuka", "is_correct": false }
+          ],
+          "explanation": "Silverstone fue sede de la primera carrera del Campeonato Mundial de Fórmula 1 en 1950."
+        }
+      ]
+    },
+    {
+      "slug": "en-harry-potter-hard-trivia-quiz",
+      "title": "Hard Harry Potter Quiz: Questions for True Fans",
+      "description": "Think you know Hogwarts inside out? Take this hard Harry Potter quiz with eight tough questions on spells, wandlore, potions and wizarding history.",
+      "quiz_type": "trivia",
+      "difficulty": "hard",
+      "language": "en",
+      "category": "movies-tv",
+      "tags": ["harry potter", "hard harry potter quiz", "hogwarts trivia", "wizarding world"],
+      "estimated_minutes": 4,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What is the exact core and wood of Harry Potter's original wand from Ollivanders?",
+          "options": [
+            { "id": "a", "text": "Yew and phoenix feather, 13.5 inches", "is_correct": false },
+            { "id": "b", "text": "Holly and phoenix feather, 11 inches", "is_correct": true },
+            { "id": "c", "text": "Vine and dragon heartstring, 10.75 inches", "is_correct": false },
+            { "id": "d", "text": "Willow and unicorn hair, 14 inches", "is_correct": false }
+          ],
+          "explanation": "Harry's wand is 11 inches of holly containing a phoenix tail feather from Fawkes, brother to Voldemort's yew wand."
+        },
+        {
+          "id": "q2",
+          "question": "What is the name of the goblin who escorts Harry to Vault 687 in Philosopher's Stone?",
+          "options": [
+            { "id": "a", "text": "Bogrod", "is_correct": false },
+            { "id": "b", "text": "Griphook", "is_correct": true },
+            { "id": "c", "text": "Gornuk", "is_correct": false },
+            { "id": "d", "text": "Ragnok", "is_correct": false }
+          ],
+          "explanation": "Griphook takes Harry and Hagrid down to Vault 687 and later to Vault 713."
+        },
+        {
+          "id": "q3",
+          "question": "Which potion is also known as 'Liquid Luck'?",
+          "options": [
+            { "id": "a", "text": "Amortentia", "is_correct": false },
+            { "id": "b", "text": "Veritaserum", "is_correct": false },
+            { "id": "c", "text": "Felix Felicis", "is_correct": true },
+            { "id": "d", "text": "Draught of Living Death", "is_correct": false }
+          ],
+          "explanation": "Harry wins a tiny phial of Felix Felicis from Professor Slughorn in his sixth year."
+        },
+        {
+          "id": "q4",
+          "question": "What is the full name of the Hogwarts Poltergeist who never appeared in the films?",
+          "options": [
+            { "id": "a", "text": "Peeves", "is_correct": true },
+            { "id": "b", "text": "Binns", "is_correct": false },
+            { "id": "c", "text": "Bloody Baron", "is_correct": false },
+            { "id": "d", "text": "Nearly Headless Nick", "is_correct": false }
+          ],
+          "explanation": "Peeves is a recurring menace in all seven books, though his filmed scenes were cut from the first movie."
+        },
+        {
+          "id": "q5",
+          "question": "Which spell does Hermione use to repair Harry's glasses on the Hogwarts Express?",
+          "options": [
+            { "id": "a", "text": "Oculus Reparo", "is_correct": true },
+            { "id": "b", "text": "Alohomora", "is_correct": false },
+            { "id": "c", "text": "Finite Incantatem", "is_correct": false },
+            { "id": "d", "text": "Wingardium Leviosa", "is_correct": false }
+          ],
+          "explanation": "Oculus Reparo is a specialized form of the Mending Charm specifically for spectacles."
+        },
+        {
+          "id": "q6",
+          "question": "Who was the original owner of the Invisibility Cloak before it passed down the Potter family?",
+          "options": [
+            { "id": "a", "text": "Antioch Peverell", "is_correct": false },
+            { "id": "b", "text": "Cadmus Peverell", "is_correct": false },
+            { "id": "c", "text": "Ignotus Peverell", "is_correct": true },
+            { "id": "d", "text": "Godric Gryffindor", "is_correct": false }
+          ],
+          "explanation": "Ignotus Peverell, the youngest of the three brothers, passed the cloak to his descendants."
+        },
+        {
+          "id": "q7",
+          "question": "What number is the Grimmauld Place headquarters of the Order of the Phoenix?",
+          "options": [
+            { "id": "a", "text": "Number 4", "is_correct": false },
+            { "id": "b", "text": "Number 9", "is_correct": false },
+            { "id": "c", "text": "Number 12", "is_correct": true },
+            { "id": "d", "text": "Number 13", "is_correct": false }
+          ],
+          "explanation": "12 Grimmauld Place is hidden between numbers 11 and 13 by the Fidelius Charm."
+        },
+        {
+          "id": "q8",
+          "question": "Which creature guards the entrance to the Gryffindor common room?",
+          "options": [
+            { "id": "a", "text": "A bronze eagle knocker", "is_correct": false },
+            { "id": "b", "text": "The Fat Lady portrait", "is_correct": true },
+            { "id": "c", "text": "A stone gargoyle", "is_correct": false },
+            { "id": "d", "text": "A knight in silver armour", "is_correct": false }
+          ],
+          "explanation": "Students must give the current password to the portrait of the Fat Lady to enter Gryffindor Tower."
+        }
+      ]
+    },
+    {
+      "slug": "es-quiz-dificil-de-harry-potter",
+      "title": "Quiz Difícil de Harry Potter: Preguntas para Verdaderos Fans",
+      "description": "¿Crees conocer Hogwarts de memoria? Supera este quiz difícil de Harry Potter con ocho preguntas exigentes sobre varitas, pociones, hechizos e historia mágica.",
+      "quiz_type": "trivia",
+      "difficulty": "hard",
+      "language": "es",
+      "category": "movies-tv",
+      "tags": ["harry potter", "quiz dificil harry potter", "trivia hogwarts", "mundo magico"],
+      "estimated_minutes": 4,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "¿Cuál es la madera y el núcleo exacto de la varita original de Harry Potter en Ollivanders?",
+          "options": [
+            { "id": "a", "text": "Tejo y pluma de fénix, 34 cm", "is_correct": false },
+            {
+              "id": "b",
+              "text": "Acebo y pluma de fénix, 28 cm (11 pulgadas)",
+              "is_correct": true
+            },
+            { "id": "c", "text": "Vid y fibra de corazón de dragón", "is_correct": false },
+            { "id": "d", "text": "Sauce y pelo de unicornio", "is_correct": false }
+          ],
+          "explanation": "La varita de Harry es de madera de acebo con una pluma de cola de Fawkes, gemela de la de Voldemort."
+        },
+        {
+          "id": "q2",
+          "question": "¿Cómo se llama el duende que acompaña a Harry a la cámara 687 en La piedra filosofal?",
+          "options": [
+            { "id": "a", "text": "Bogrod", "is_correct": false },
+            { "id": "b", "text": "Griphook", "is_correct": true },
+            { "id": "c", "text": "Gornuk", "is_correct": false },
+            { "id": "d", "text": "Ragnok", "is_correct": false }
+          ],
+          "explanation": "Griphook lleva a Harry y Hagrid a la cámara 687 y luego a la 713 en Gringotts."
+        },
+        {
+          "id": "q3",
+          "question": "¿Qué poción es conocida como 'Suerte Líquida'?",
+          "options": [
+            { "id": "a", "text": "Amortentia", "is_correct": false },
+            { "id": "b", "text": "Veritaserum", "is_correct": false },
+            { "id": "c", "text": "Felix Felicis", "is_correct": true },
+            { "id": "d", "text": "Filtro de Muertos en Vida", "is_correct": false }
+          ],
+          "explanation": "Harry gana un pequeño frasco de Felix Felicis en clase del profesor Slughorn en su sexto año."
+        },
+        {
+          "id": "q4",
+          "question": "¿Cómo se llama el poltergeist de Hogwarts que aparece en los libros pero fue eliminado de las películas?",
+          "options": [
+            { "id": "a", "text": "Peeves", "is_correct": true },
+            { "id": "b", "text": "Binns", "is_correct": false },
+            { "id": "c", "text": "El Barón Sanguinario", "is_correct": false },
+            { "id": "d", "text": "Nick Casi Decapitado", "is_correct": false }
+          ],
+          "explanation": "Peeves causa caos en los siete libros, aunque sus escenas filmadas no llegaron al corte final."
+        },
+        {
+          "id": "q5",
+          "question": "¿Qué hechizo usa Hermione para arreglar las gafas de Harry en el Expreso de Hogwarts?",
+          "options": [
+            { "id": "a", "text": "Oculus Reparo", "is_correct": true },
+            { "id": "b", "text": "Alohomora", "is_correct": false },
+            { "id": "c", "text": "Finite Incantatem", "is_correct": false },
+            { "id": "d", "text": "Wingardium Leviosa", "is_correct": false }
+          ],
+          "explanation": "Oculus Reparo es una variante del encantamiento reparador dedicada a lentes."
+        },
+        {
+          "id": "q6",
+          "question": "¿Quién fue el dueño original de la Capa de Invisibilidad antes de pasar a la familia Potter?",
+          "options": [
+            { "id": "a", "text": "Antioch Peverell", "is_correct": false },
+            { "id": "b", "text": "Cadmus Peverell", "is_correct": false },
+            { "id": "c", "text": "Ignotus Peverell", "is_correct": true },
+            { "id": "d", "text": "Godric Gryffindor", "is_correct": false }
+          ],
+          "explanation": "Ignotus Peverell, el menor de los tres hermanos, heredó la capa a su descendencia."
+        },
+        {
+          "id": "q7",
+          "question": "¿Qué número tiene la casa de Grimmauld Place que sirve de cuartel de la Orden del Fénix?",
+          "options": [
+            { "id": "a", "text": "Número 4", "is_correct": false },
+            { "id": "b", "text": "Número 9", "is_correct": false },
+            { "id": "c", "text": "Número 12", "is_correct": true },
+            { "id": "d", "text": "Número 13", "is_correct": false }
+          ],
+          "explanation": "El número 12 de Grimmauld Place permanece oculto entre el 11 y el 13 mediante el encantamiento Fidelio."
+        },
+        {
+          "id": "q8",
+          "question": "¿Qué custodia la entrada a la sala común de Gryffindor?",
+          "options": [
+            { "id": "a", "text": "Un aldabón de águila de bronce", "is_correct": false },
+            { "id": "b", "text": "El retrato de la Dama Gorda", "is_correct": true },
+            { "id": "c", "text": "Una gárgola de piedra", "is_correct": false },
+            { "id": "d", "text": "Un caballero de armadura plateada", "is_correct": false }
+          ],
+          "explanation": "Los estudiantes deben decir la contraseña vigente al retrato de la Dama Gorda."
+        }
+      ]
+    },
+    {
+      "slug": "en-bleach-anime-quiz",
+      "title": "Bleach Anime Quiz: Soul Society, Zanpakuto & Espada",
+      "description": "Test your Bleach anime knowledge with eight questions on Ichigo Kurosaki, Gotei 13 captains, Bankai releases, Arrancar Espada and Soul Society lore.",
+      "quiz_type": "trivia",
+      "difficulty": "medium",
+      "language": "en",
+      "category": "anime-manga",
+      "tags": ["bleach anime quiz", "bleach", "anime trivia", "shonen"],
+      "estimated_minutes": 4,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which Soul Reaper transfers her powers to Ichigo Kurosaki in the first episode of Bleach?",
+          "options": [
+            { "id": "a", "text": "Rangiku Matsumoto", "is_correct": false },
+            { "id": "b", "text": "Rukia Kuchiki", "is_correct": true },
+            { "id": "c", "text": "Yoruichi Shihouin", "is_correct": false },
+            { "id": "d", "text": "Soi Fon", "is_correct": false }
+          ],
+          "explanation": "Rukia Kuchiki passes her Soul Reaper powers to Ichigo to save his family from a Hollow."
+        },
+        {
+          "id": "q2",
+          "question": "What is the name of Ichigo Kurosaki's Zanpakuto?",
+          "options": [
+            { "id": "a", "text": "Senbonzakura", "is_correct": false },
+            { "id": "b", "text": "Zabimaru", "is_correct": false },
+            { "id": "c", "text": "Zangetsu", "is_correct": true },
+            { "id": "d", "text": "Hyorinmaru", "is_correct": false }
+          ],
+          "explanation": "Zangetsu means 'Slaying Moon' and releases into Tensa Zangetsu in Bankai."
+        },
+        {
+          "id": "q3",
+          "question": "Which division of the Gotei 13 is captained by Kenpachi Zaraki?",
+          "options": [
+            { "id": "a", "text": "Squad 6", "is_correct": false },
+            { "id": "b", "text": "Squad 10", "is_correct": false },
+            { "id": "c", "text": "Squad 11", "is_correct": true },
+            { "id": "d", "text": "Squad 13", "is_correct": false }
+          ],
+          "explanation": "Squad 11 is the combat-focused division led by Kenpachi Zaraki."
+        },
+        {
+          "id": "q4",
+          "question": "What rank does Ulquiorra Cifer hold among Sosuke Aizen's Espada?",
+          "options": [
+            { "id": "a", "text": "Primera Espada (1)", "is_correct": false },
+            { "id": "b", "text": "Cuarta Espada (4)", "is_correct": true },
+            { "id": "c", "text": "Sexta Espada (6)", "is_correct": false },
+            { "id": "d", "text": "Quinta Espada (5)", "is_correct": false }
+          ],
+          "explanation": "Ulquiorra is the 4th Espada and the only Arrancar known to achieve a Segunda Etapa release."
+        },
+        {
+          "id": "q5",
+          "question": "Whose Zanpakuto scatters into thousands of cherry-blossom-like blades under the name Senbonzakura?",
+          "options": [
+            { "id": "a", "text": "Byakuya Kuchiki", "is_correct": true },
+            { "id": "b", "text": "Toshiro Hitsugaya", "is_correct": false },
+            { "id": "c", "text": "Renji Abarai", "is_correct": false },
+            { "id": "d", "text": "Shunsui Kyoraku", "is_correct": false }
+          ],
+          "explanation": "Byakuya Kuchiki, Captain of Squad 6, wields Senbonzakura."
+        },
+        {
+          "id": "q6",
+          "question": "What is the name of the realm inhabited by Hollows and Arrancar?",
+          "options": [
+            { "id": "a", "text": "Seireitei", "is_correct": false },
+            { "id": "b", "text": "Hueco Mundo", "is_correct": true },
+            { "id": "c", "text": "Rukongai", "is_correct": false },
+            { "id": "d", "text": "Wandenreich", "is_correct": false }
+          ],
+          "explanation": "Hueco Mundo is the endless desert dimension between the Human World and Soul Society."
+        },
+        {
+          "id": "q7",
+          "question": "Who runs the candy shop in Karakura Town and trains Ichigo to unlock his Soul Reaper powers?",
+          "options": [
+            { "id": "a", "text": "Kisuke Urahara", "is_correct": true },
+            { "id": "b", "text": "Isshin Kurosaki", "is_correct": false },
+            { "id": "c", "text": "Ryuken Ishida", "is_correct": false },
+            { "id": "d", "text": "Shinji Hirako", "is_correct": false }
+          ],
+          "explanation": "Former Squad 12 Captain Kisuke Urahara owns Urahara Shop and invented the Hogyoku."
+        },
+        {
+          "id": "q8",
+          "question": "Who is the creator of the Bleach manga?",
+          "options": [
+            { "id": "a", "text": "Masashi Kishimoto", "is_correct": false },
+            { "id": "b", "text": "Eiichiro Oda", "is_correct": false },
+            { "id": "c", "text": "Tite Kubo", "is_correct": true },
+            { "id": "d", "text": "Kohei Horikoshi", "is_correct": false }
+          ],
+          "explanation": "Tite Kubo serialized Bleach in Weekly Shonen Jump from 2001 to 2016."
+        }
+      ]
+    },
+    {
+      "slug": "es-quiz-anime-bleach",
+      "title": "Quiz de Anime Bleach: Sociedad de Almas, Zanpakuto y Espada",
+      "description": "Pon a prueba lo que sabes del anime Bleach con ocho preguntas sobre Ichigo Kurosaki, los capitanes del Gotei 13, Bankai, los Espada y la Sociedad de Almas.",
+      "quiz_type": "trivia",
+      "difficulty": "medium",
+      "language": "es",
+      "category": "anime-manga",
+      "tags": ["bleach", "quiz anime bleach", "trivia anime", "shonen"],
+      "estimated_minutes": 4,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "¿Qué Shinigami transfiere sus poderes a Ichigo Kurosaki en el primer episodio de Bleach?",
+          "options": [
+            { "id": "a", "text": "Rangiku Matsumoto", "is_correct": false },
+            { "id": "b", "text": "Rukia Kuchiki", "is_correct": true },
+            { "id": "c", "text": "Yoruichi Shihouin", "is_correct": false },
+            { "id": "d", "text": "Soi Fon", "is_correct": false }
+          ],
+          "explanation": "Rukia Kuchiki cede sus poderes de Shinigami a Ichigo para salvar a su familia de un Hollow."
+        },
+        {
+          "id": "q2",
+          "question": "¿Cómo se llama la Zanpakuto de Ichigo Kurosaki?",
+          "options": [
+            { "id": "a", "text": "Senbonzakura", "is_correct": false },
+            { "id": "b", "text": "Zabimaru", "is_correct": false },
+            { "id": "c", "text": "Zangetsu", "is_correct": true },
+            { "id": "d", "text": "Hyorinmaru", "is_correct": false }
+          ],
+          "explanation": "Zangetsu significa 'Luna Cortante' y su Bankai se llama Tensa Zangetsu."
+        },
+        {
+          "id": "q3",
+          "question": "¿Qué división del Gotei 13 capitanea Kenpachi Zaraki?",
+          "options": [
+            { "id": "a", "text": "Sexta División", "is_correct": false },
+            { "id": "b", "text": "Décima División", "is_correct": false },
+            { "id": "c", "text": "Undécima División", "is_correct": true },
+            { "id": "d", "text": "Decimotercera División", "is_correct": false }
+          ],
+          "explanation": "La Undécima División está especializada en combate cuerpo a cuerpo bajo el mando de Kenpachi."
+        },
+        {
+          "id": "q4",
+          "question": "¿Qué número ocupa Ulquiorra Cifer entre los Espada de Sosuke Aizen?",
+          "options": [
+            { "id": "a", "text": "Primera Espada (1)", "is_correct": false },
+            { "id": "b", "text": "Cuarta Espada (4)", "is_correct": true },
+            { "id": "c", "text": "Sexta Espada (6)", "is_correct": false },
+            { "id": "d", "text": "Quinta Espada (5)", "is_correct": false }
+          ],
+          "explanation": "Ulquiorra es la Cuarta Espada y el único Arrancar conocido que alcanza una Segunda Etapa."
+        },
+        {
+          "id": "q5",
+          "question": "¿De quién es la Zanpakuto Senbonzakura, que se dispersa en miles de hojas como pétalos de cerezo?",
+          "options": [
+            { "id": "a", "text": "Byakuya Kuchiki", "is_correct": true },
+            { "id": "b", "text": "Toshiro Hitsugaya", "is_correct": false },
+            { "id": "c", "text": "Renji Abarai", "is_correct": false },
+            { "id": "d", "text": "Shunsui Kyoraku", "is_correct": false }
+          ],
+          "explanation": "Byakuya Kuchiki, capitán de la Sexta División, empuña Senbonzakura."
+        },
+        {
+          "id": "q6",
+          "question": "¿Cómo se llama la dimensión desértica habitada por los Hollows y los Arrancar?",
+          "options": [
+            { "id": "a", "text": "Seireitei", "is_correct": false },
+            { "id": "b", "text": "Hueco Mundo", "is_correct": true },
+            { "id": "c", "text": "Rukongai", "is_correct": false },
+            { "id": "d", "text": "Wandenreich", "is_correct": false }
+          ],
+          "explanation": "Hueco Mundo se encuentra entre el mundo humano y la Sociedad de Almas."
+        },
+        {
+          "id": "q7",
+          "question": "¿Quién dirige la tienda de dulces en Karakura y entrena a Ichigo para despertar sus poderes?",
+          "options": [
+            { "id": "a", "text": "Kisuke Urahara", "is_correct": true },
+            { "id": "b", "text": "Isshin Kurosaki", "is_correct": false },
+            { "id": "c", "text": "Ryuken Ishida", "is_correct": false },
+            { "id": "d", "text": "Shinji Hirako", "is_correct": false }
+          ],
+          "explanation": "El excapitán de la Duodécima División Kisuke Urahara regenta la Tienda Urahara y creó el Hogyoku."
+        },
+        {
+          "id": "q8",
+          "question": "¿Quién es el mangaka creador de Bleach?",
+          "options": [
+            { "id": "a", "text": "Masashi Kishimoto", "is_correct": false },
+            { "id": "b", "text": "Eiichiro Oda", "is_correct": false },
+            { "id": "c", "text": "Tite Kubo", "is_correct": true },
+            { "id": "d", "text": "Kohei Horikoshi", "is_correct": false }
+          ],
+          "explanation": "Tite Kubo publicó Bleach en Weekly Shonen Jump entre 2001 y 2016."
+        }
+      ]
+    },
+    {
+      "slug": "en-europe-physical-geography-quiz",
+      "title": "Europe Physical Geography Quiz: Rivers, Mountains and Seas",
+      "description": "Master the physical map of Europe with eight geography quiz questions on mountain ranges, longest rivers, peninsulas, straits and surrounding seas.",
+      "quiz_type": "trivia",
+      "difficulty": "medium",
+      "language": "en",
+      "category": "geography",
+      "tags": ["europe geography", "physical geography", "geography quiz", "european rivers"],
+      "estimated_minutes": 4,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which is the longest river entirely within Europe?",
+          "options": [
+            { "id": "a", "text": "Danube", "is_correct": false },
+            { "id": "b", "text": "Volga", "is_correct": true },
+            { "id": "c", "text": "Rhine", "is_correct": false },
+            { "id": "d", "text": "Dnieper", "is_correct": false }
+          ],
+          "explanation": "The Volga runs about 3,530 km through European Russia before emptying into the Caspian Sea."
+        },
+        {
+          "id": "q2",
+          "question": "Which mountain range forms the natural border between Spain and France?",
+          "options": [
+            { "id": "a", "text": "The Alps", "is_correct": false },
+            { "id": "b", "text": "The Apennines", "is_correct": false },
+            { "id": "c", "text": "The Pyrenees", "is_correct": true },
+            { "id": "d", "text": "The Carpathians", "is_correct": false }
+          ],
+          "explanation": "The Pyrenees stretch from the Bay of Biscay to the Mediterranean Sea, with Andorra nestled inside."
+        },
+        {
+          "id": "q3",
+          "question": "What is the highest peak in the Alps?",
+          "options": [
+            { "id": "a", "text": "Matterhorn", "is_correct": false },
+            { "id": "b", "text": "Mont Blanc", "is_correct": true },
+            { "id": "c", "text": "Monte Rosa", "is_correct": false },
+            { "id": "d", "text": "Grossglockner", "is_correct": false }
+          ],
+          "explanation": "Mont Blanc rises to roughly 4,806 metres on the French-Italian border."
+        },
+        {
+          "id": "q4",
+          "question": "Which sea lies directly between Italy and the Balkan Peninsula?",
+          "options": [
+            { "id": "a", "text": "Baltic Sea", "is_correct": false },
+            { "id": "b", "text": "Adriatic Sea", "is_correct": true },
+            { "id": "c", "text": "Aegean Sea", "is_correct": false },
+            { "id": "d", "text": "Tyrrhenian Sea", "is_correct": false }
+          ],
+          "explanation": "The Adriatic Sea separates the Italian Peninsula from Croatia, Slovenia, Bosnia and Herzegovina, Montenegro and Albania."
+        },
+        {
+          "id": "q5",
+          "question": "Which narrow strait separates southern Spain from northern Morocco?",
+          "options": [
+            { "id": "a", "text": "Strait of Dover", "is_correct": false },
+            { "id": "b", "text": "Bosphorus Strait", "is_correct": false },
+            { "id": "c", "text": "Strait of Gibraltar", "is_correct": true },
+            { "id": "d", "text": "Strait of Messina", "is_correct": false }
+          ],
+          "explanation": "The Strait of Gibraltar connects the Atlantic Ocean to the Mediterranean Sea and is only about 14 km wide at its narrowest point."
+        },
+        {
+          "id": "q6",
+          "question": "Which European river flows through ten countries, more than any other river in the world?",
+          "options": [
+            { "id": "a", "text": "Rhine", "is_correct": false },
+            { "id": "b", "text": "Danube", "is_correct": true },
+            { "id": "c", "text": "Elbe", "is_correct": false },
+            { "id": "d", "text": "Loire", "is_correct": false }
+          ],
+          "explanation": "The Danube rises in Germany's Black Forest and crosses or borders ten nations before reaching the Black Sea."
+        },
+        {
+          "id": "q7",
+          "question": "Which mountain range runs north to south along the traditional boundary between Europe and Asia in Russia?",
+          "options": [
+            { "id": "a", "text": "Caucasus Mountains", "is_correct": false },
+            { "id": "b", "text": "Ural Mountains", "is_correct": true },
+            { "id": "c", "text": "Scandinavian Mountains", "is_correct": false },
+            { "id": "d", "text": "Balkan Mountains", "is_correct": false }
+          ],
+          "explanation": "The Urals extend roughly 2,500 km from the Arctic coast to the Ural River and northwestern Kazakhstan."
+        },
+        {
+          "id": "q8",
+          "question": "Which is the largest island in the Mediterranean Sea?",
+          "options": [
+            { "id": "a", "text": "Sardinia", "is_correct": false },
+            { "id": "b", "text": "Cyprus", "is_correct": false },
+            { "id": "c", "text": "Sicily", "is_correct": true },
+            { "id": "d", "text": "Crete", "is_correct": false }
+          ],
+          "explanation": "Sicily covers roughly 25,711 square kilometres, slightly larger than Sardinia."
+        }
+      ]
+    },
+    {
+      "slug": "es-mapa-fisico-de-europa-geografia-quiz",
+      "title": "Mapa Físico de Europa: Quiz de Ríos, Cordilleras y Mares",
+      "description": "Repasa el mapa físico de Europa con ocho preguntas interactivas de geografía sobre cordilleras, ríos largos, estrechos, islas y mares europeos.",
+      "quiz_type": "trivia",
+      "difficulty": "medium",
+      "language": "es",
+      "category": "geography",
+      "tags": ["mapa fisico de europa", "geografia de europa", "mapas interactivos", "geografia"],
+      "estimated_minutes": 4,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "¿Cuál es el río más largo de Europa?",
+          "options": [
+            { "id": "a", "text": "Danubio", "is_correct": false },
+            { "id": "b", "text": "Volga", "is_correct": true },
+            { "id": "c", "text": "Rin", "is_correct": false },
+            { "id": "d", "text": "Dniéper", "is_correct": false }
+          ],
+          "explanation": "El Volga recorre unos 3.530 km por la Rusia europea hasta desembocar en el mar Caspio."
+        },
+        {
+          "id": "q2",
+          "question": "¿Qué cordillera forma la frontera natural entre España y Francia?",
+          "options": [
+            { "id": "a", "text": "Los Alpes", "is_correct": false },
+            { "id": "b", "text": "Los Apeninos", "is_correct": false },
+            { "id": "c", "text": "Los Pirineos", "is_correct": true },
+            { "id": "d", "text": "Los Cárpatos", "is_correct": false }
+          ],
+          "explanation": "Los Pirineos se extienden desde el mar Cantábrico hasta el Mediterráneo, con Andorra en su interior."
+        },
+        {
+          "id": "q3",
+          "question": "¿Cuál es la cima más alta de los Alpes?",
+          "options": [
+            { "id": "a", "text": "Cervino (Matterhorn)", "is_correct": false },
+            { "id": "b", "text": "Mont Blanc", "is_correct": true },
+            { "id": "c", "text": "Monte Rosa", "is_correct": false },
+            { "id": "d", "text": "Grossglockner", "is_correct": false }
+          ],
+          "explanation": "El Mont Blanc alcanza unos 4.806 metros de altitud en la frontera entre Francia e Italia."
+        },
+        {
+          "id": "q4",
+          "question": "¿Qué mar separa la península itálica de la península balcánica?",
+          "options": [
+            { "id": "a", "text": "Mar Báltico", "is_correct": false },
+            { "id": "b", "text": "Mar Adriático", "is_correct": true },
+            { "id": "c", "text": "Mar Egeo", "is_correct": false },
+            { "id": "d", "text": "Mar Tirreno", "is_correct": false }
+          ],
+          "explanation": "El mar Adriático baña la costa oriental de Italia y las costas de Croacia, Eslovenia, Montenegro y Albania."
+        },
+        {
+          "id": "q5",
+          "question": "¿Qué estrecho separa el sur de España del norte de Marruecos?",
+          "options": [
+            { "id": "a", "text": "Estrecho de Dover", "is_correct": false },
+            { "id": "b", "text": "Estrecho del Bósforo", "is_correct": false },
+            { "id": "c", "text": "Estrecho de Gibraltar", "is_correct": true },
+            { "id": "d", "text": "Estrecho de Mesina", "is_correct": false }
+          ],
+          "explanation": "El estrecho de Gibraltar une el océano Atlántico con el mar Mediterráneo y mide unos 14 km en su punto más estrecho."
+        },
+        {
+          "id": "q6",
+          "question": "¿Qué río europeo atraviesa o bordea diez países, más que ningún otro río del mundo?",
+          "options": [
+            { "id": "a", "text": "Rin", "is_correct": false },
+            { "id": "b", "text": "Danubio", "is_correct": true },
+            { "id": "c", "text": "Elba", "is_correct": false },
+            { "id": "d", "text": "Loira", "is_correct": false }
+          ],
+          "explanation": "El Danubio nace en la Selva Negra alemana y desemboca en el mar Negro tras pasar por diez países."
+        },
+        {
+          "id": "q7",
+          "question": "¿Qué cordillera marca de norte a sur el límite geográfico tradicional entre Europa y Asia en Rusia?",
+          "options": [
+            { "id": "a", "text": "Montes del Cáucaso", "is_correct": false },
+            { "id": "b", "text": "Montes Urales", "is_correct": true },
+            { "id": "c", "text": "Montes Escandinavos", "is_correct": false },
+            { "id": "d", "text": "Montes Balcanes", "is_correct": false }
+          ],
+          "explanation": "Los Montes Urales se extienden unos 2.500 km desde el Ártico hasta el río Ural."
+        },
+        {
+          "id": "q8",
+          "question": "¿Cuál es la isla más grande del mar Mediterráneo?",
+          "options": [
+            { "id": "a", "text": "Cerdeña", "is_correct": false },
+            { "id": "b", "text": "Chipre", "is_correct": false },
+            { "id": "c", "text": "Sicilia", "is_correct": true },
+            { "id": "d", "text": "Creta", "is_correct": false }
+          ],
+          "explanation": "Sicilia abarca unos 25.711 km², ligeramente por encima de Cerdeña."
+        }
+      ]
+    },
+    {
+      "slug": "en-taylor-swift-lyrics-quiz",
+      "title": "Taylor Swift Lyrics Quiz: Name the Song and Era",
+      "description": "Can you match the lyric to the right Taylor Swift song and album era? Play this eight-question Taylor Swift lyrics quiz covering Fearless to Midnights.",
+      "quiz_type": "trivia",
+      "difficulty": "medium",
+      "language": "en",
+      "category": "music",
+      "tags": ["taylor swift lyrics quiz", "taylor swift", "music trivia", "pop lyrics"],
+      "estimated_minutes": 4,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Which song features the famous bridge line 'And you call me up again just to break me like a promise'?",
+          "options": [
+            { "id": "a", "text": "Dear John", "is_correct": false },
+            { "id": "b", "text": "All Too Well", "is_correct": true },
+            { "id": "c", "text": "Back to December", "is_correct": false },
+            { "id": "d", "text": "Last Kiss", "is_correct": false }
+          ],
+          "explanation": "All Too Well, track 5 on Red (2012), is celebrated for that bridge."
+        },
+        {
+          "id": "q2",
+          "question": "Which 1989 hit contains the line 'Got a long list of ex-lovers, they'll tell you I'm insane'?",
+          "options": [
+            { "id": "a", "text": "Style", "is_correct": false },
+            { "id": "b", "text": "Bad Blood", "is_correct": false },
+            { "id": "c", "text": "Blank Space", "is_correct": true },
+            { "id": "d", "text": "Wildest Dreams", "is_correct": false }
+          ],
+          "explanation": "Blank Space topped the Billboard Hot 100 for seven weeks in 2014–2015."
+        },
+        {
+          "id": "q3",
+          "question": "Which Lover-era track opens its bridge with 'I'm drunk in the back of the car and I cried like a baby coming home from the bar'?",
+          "options": [
+            { "id": "a", "text": "Cruel Summer", "is_correct": true },
+            { "id": "b", "text": "Cornelia Street", "is_correct": false },
+            { "id": "c", "text": "Paper Rings", "is_correct": false },
+            { "id": "d", "text": "Death by a Thousand Cuts", "is_correct": false }
+          ],
+          "explanation": "Cruel Summer became a chart-topping fan favourite years after Lover's 2019 release."
+        },
+        {
+          "id": "q4",
+          "question": "Which Folklore song includes the lyric 'You drew stars around my scars, but now I'm bleedin''?",
+          "options": [
+            { "id": "a", "text": "August", "is_correct": false },
+            { "id": "b", "text": "Exile", "is_correct": false },
+            { "id": "c", "text": "Cardigan", "is_correct": true },
+            { "id": "d", "text": "Betty", "is_correct": false }
+          ],
+          "explanation": "Cardigan was the lead single from Folklore (2020) and part of the teenage love triangle."
+        },
+        {
+          "id": "q5",
+          "question": "Which Midnights single gives us the line 'It's me, hi, I'm the problem, it's me'?",
+          "options": [
+            { "id": "a", "text": "Karma", "is_correct": false },
+            { "id": "b", "text": "Bejeweled", "is_correct": false },
+            { "id": "c", "text": "Anti-Hero", "is_correct": true },
+            { "id": "d", "text": "Lavender Haze", "is_correct": false }
+          ],
+          "explanation": "Anti-Hero became Taylor Swift's longest-running No. 1 hit on the Billboard Hot 100."
+        },
+        {
+          "id": "q6",
+          "question": "Which Fearless classic tells the story with 'Romeo, take me somewhere we can be alone'?",
+          "options": [
+            { "id": "a", "text": "You Belong with Me", "is_correct": false },
+            { "id": "b", "text": "Love Story", "is_correct": true },
+            { "id": "c", "text": "White Horse", "is_correct": false },
+            { "id": "d", "text": "Fifteen", "is_correct": false }
+          ],
+          "explanation": "Love Story rewrote Shakespeare's tragedy with a happy ending on Fearless (2008)."
+        },
+        {
+          "id": "q7",
+          "question": "Which Reputation track declares 'I'm sorry, the old Taylor can't come to the phone right now'?",
+          "options": [
+            { "id": "a", "text": "Delicate", "is_correct": false },
+            { "id": "b", "text": "Getaway Car", "is_correct": false },
+            { "id": "c", "text": "Look What You Made Me Do", "is_correct": true },
+            { "id": "d", "text": "Don't Blame Me", "is_correct": false }
+          ],
+          "explanation": "Look What You Made Me Do launched the Reputation era in August 2017."
+        },
+        {
+          "id": "q8",
+          "question": "Which Speak Now song features the lyric 'This night is sparkling, don't you let it go'?",
+          "options": [
+            { "id": "a", "text": "Enchanted", "is_correct": true },
+            { "id": "b", "text": "Long Live", "is_correct": false },
+            { "id": "c", "text": "Mine", "is_correct": false },
+            { "id": "d", "text": "Sparks Fly", "is_correct": false }
+          ],
+          "explanation": "Enchanted is one of the standout self-written tracks on Speak Now (2010)."
+        }
+      ]
+    },
+    {
+      "slug": "es-quiz-letras-de-taylor-swift",
+      "title": "Quiz de Letras de Taylor Swift: Adivina la Canción y la Era",
+      "description": "¿Reconoces cada verso de Taylor Swift y su álbum? Juega este quiz de letras de Taylor Swift con ocho preguntas desde Fearless hasta Midnights.",
+      "quiz_type": "trivia",
+      "difficulty": "medium",
+      "language": "es",
+      "category": "music",
+      "tags": ["taylor swift", "letras de taylor swift", "trivia de musica", "pop"],
+      "estimated_minutes": 4,
+      "questions": [
+        {
+          "id": "q1",
+          "question": "¿A qué canción pertenece el famoso puente 'And you call me up again just to break me like a promise'?",
+          "options": [
+            { "id": "a", "text": "Dear John", "is_correct": false },
+            { "id": "b", "text": "All Too Well", "is_correct": true },
+            { "id": "c", "text": "Back to December", "is_correct": false },
+            { "id": "d", "text": "Last Kiss", "is_correct": false }
+          ],
+          "explanation": "All Too Well, pista 5 de Red (2012), es célebre por la intensidad de su puente."
+        },
+        {
+          "id": "q2",
+          "question": "¿Qué éxito del álbum 1989 incluye la frase 'Got a long list of ex-lovers, they'll tell you I'm insane'?",
+          "options": [
+            { "id": "a", "text": "Style", "is_correct": false },
+            { "id": "b", "text": "Bad Blood", "is_correct": false },
+            { "id": "c", "text": "Blank Space", "is_correct": true },
+            { "id": "d", "text": "Wildest Dreams", "is_correct": false }
+          ],
+          "explanation": "Blank Space encabezó el Billboard Hot 100 durante siete semanas entre 2014 y 2015."
+        },
+        {
+          "id": "q3",
+          "question": "¿Qué canción de la era Lover arranca su puente con 'I'm drunk in the back of the car and I cried like a baby coming home from the bar'?",
+          "options": [
+            { "id": "a", "text": "Cruel Summer", "is_correct": true },
+            { "id": "b", "text": "Cornelia Street", "is_correct": false },
+            { "id": "c", "text": "Paper Rings", "is_correct": false },
+            { "id": "d", "text": "Death by a Thousand Cuts", "is_correct": false }
+          ],
+          "explanation": "Cruel Summer se volvió número uno años después del lanzamiento de Lover en 2019."
+        },
+        {
+          "id": "q4",
+          "question": "¿Qué canción de Folklore canta 'You drew stars around my scars, but now I'm bleedin''?",
+          "options": [
+            { "id": "a", "text": "August", "is_correct": false },
+            { "id": "b", "text": "Exile", "is_correct": false },
+            { "id": "c", "text": "Cardigan", "is_correct": true },
+            { "id": "d", "text": "Betty", "is_correct": false }
+          ],
+          "explanation": "Cardigan fue el primer sencillo de Folklore (2020) y parte del triángulo amoroso del disco."
+        },
+        {
+          "id": "q5",
+          "question": "¿Qué sencillo de Midnights popularizó el verso 'It's me, hi, I'm the problem, it's me'?",
+          "options": [
+            { "id": "a", "text": "Karma", "is_correct": false },
+            { "id": "b", "text": "Bejeweled", "is_correct": false },
+            { "id": "c", "text": "Anti-Hero", "is_correct": true },
+            { "id": "d", "text": "Lavender Haze", "is_correct": false }
+          ],
+          "explanation": "Anti-Hero se convirtió en el número uno más duradero de Taylor Swift en Estados Unidos."
+        },
+        {
+          "id": "q6",
+          "question": "¿Qué clásico de Fearless canta 'Romeo, take me somewhere we can be alone'?",
+          "options": [
+            { "id": "a", "text": "You Belong with Me", "is_correct": false },
+            { "id": "b", "text": "Love Story", "is_correct": true },
+            { "id": "c", "text": "White Horse", "is_correct": false },
+            { "id": "d", "text": "Fifteen", "is_correct": false }
+          ],
+          "explanation": "Love Story reimaginó la historia de Shakespeare con un final feliz en Fearless (2008)."
+        },
+        {
+          "id": "q7",
+          "question": "¿Qué tema de Reputation incluye la frase 'I'm sorry, the old Taylor can't come to the phone right now'?",
+          "options": [
+            { "id": "a", "text": "Delicate", "is_correct": false },
+            { "id": "b", "text": "Getaway Car", "is_correct": false },
+            { "id": "c", "text": "Look What You Made Me Do", "is_correct": true },
+            { "id": "d", "text": "Don't Blame Me", "is_correct": false }
+          ],
+          "explanation": "Look What You Made Me Do inauguró la era Reputation en agosto de 2017."
+        },
+        {
+          "id": "q8",
+          "question": "¿Qué canción de Speak Now incluye la línea 'This night is sparkling, don't you let it go'?",
+          "options": [
+            { "id": "a", "text": "Enchanted", "is_correct": true },
+            { "id": "b", "text": "Long Live", "is_correct": false },
+            { "id": "c", "text": "Mine", "is_correct": false },
+            { "id": "d", "text": "Sparks Fly", "is_correct": false }
+          ],
+          "explanation": "Enchanted es uno de los temas más queridos de Speak Now (2010), escrito íntegramente por ella."
+        }
+      ]
+    }
+  ]
+}

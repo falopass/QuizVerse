@@ -10,10 +10,10 @@ export interface HubGuide {
 export const HUB_GUIDES: Record<string, Record<Locale, HubGuide>> = {
   trivia: {
     es: {
-      title: 'Trivia: preguntas directas, respuestas claras',
+      title: 'Trivias: preguntas directas, respuestas claras',
       intro: [
-        'La trivia es el formato más viejo y más honesto del sitio: una pregunta, varias opciones y una sola respuesta correcta. Aquí no hay perfiles psicológicos ni lecturas de tu personalidad; hay datos, referencias y memoria. Cada ronda junta preguntas de un mismo tema —cine, música, videojuegos, anime, historia— y las ordena para que el ritmo no decaiga: las primeras entran fácil y las últimas exigen un poco más.',
-        'Jugar es gratis y no pide registro: el puntaje llega al instante, con la corrección de cada pregunta para que veas dónde te equivocaste. Sirve para matar diez minutos, para discutir con amigos quién sabe más de una saga o para descubrir que llevas años repitiendo un dato que era falso. Si un tema te engancha, las categorías relacionadas llevan a rondas más específicas.',
+        'Las trivias son el formato más directo y honesto del sitio: una pregunta, varias opciones y una sola respuesta correcta. Aquí no hay perfiles psicológicos; hay datos, memoria y rondas temáticas de trivias de cine, historia, música, deportes, videojuegos, anime y pub quiz de cultura general —desde preguntas clásicas británicas hasta especiales de Navidad— ordenadas para que el ritmo no decaiga.',
+        'Jugar trivias online es gratis y no pide registro: el puntaje llega al instante, con la corrección de cada pregunta y explicaciones para ver dónde fallaste. Sirve para pasar diez minutos, preparar una noche de pub quiz con amigos o demostrar quién sabe más de una saga. Si un tema te engancha, las categorías relacionadas llevan a rondas más específicas.',
       ],
       howTo: [
         'Elige un quiz y responde pregunta por pregunta, sin vuelta atrás.',
@@ -25,8 +25,8 @@ export const HUB_GUIDES: Record<string, Record<Locale, HubGuide>> = {
     en: {
       title: 'Trivia: straight questions, clean answers',
       intro: [
-        'Trivia is the oldest and most honest format on the site: one question, a few options and a single correct answer. There are no personality reads here, just facts, references and memory. Each round gathers questions on one theme — film, music, gaming, anime, history — and orders them so the pace never dips: the first ones go down easy and the last few ask a little more of you.',
-        'Playing is free and needs no signup: your score lands instantly, with a review of every question so you can see where you slipped. It works for killing ten minutes, for settling which friend knows the most about a franchise or for discovering you have been repeating a fact that was never true. If a theme hooks you, the related categories lead to more specific rounds.',
+        'Trivia is the oldest and most honest format on the site: one question, a few options and a single correct answer. There are no personality reads here, just facts, references and memory across movie trivia quiz games, history trivia questions and answers, UK pub quiz rounds (general knowledge, Christmas, history and sports), music lyrics and deep fandom challenges.',
+        'Playing is completely free and needs no signup: your score lands instantly, with a full review of every question so you can see where you slipped. It works for killing ten minutes, warming up for a weekly pub quiz night or settling which friend knows the most about a franchise. If a theme hooks you, the related categories lead to more specific rounds.',
       ],
       howTo: [
         'Pick a quiz and answer question by question — no going back.',
@@ -38,10 +38,10 @@ export const HUB_GUIDES: Record<string, Record<Locale, HubGuide>> = {
   },
   personality: {
     es: {
-      title: 'Personalidad: tests que se leen como un espejo',
+      title: 'Personalidad: tests de qué personaje eres y arquetipos',
       intro: [
-        'Los tests de personalidad funcionan distinto: ninguna opción es correcta o incorrecta, porque lo que se mide no es lo que sabes sino cómo eres. Cada respuesta suma hacia un tipo de resultado —un arquetipo, un personaje, una forma de querer o de trabajar— y el test lee el patrón completo, no preguntas sueltas. Por eso conviene responder con la primera opción que se te ocurre, no con la que te haría quedar mejor.',
-        'El resultado llega al terminar: un nombre, una descripción corta y una lectura escrita para compartirse. Están pensados para compararse —«¿a ti cuál te salió?» es la mitad de la gracia— y para repetirse cuando cambia el humor o la compañía. Al final de la página hay categorías afines para seguir por ese camino: relaciones, estilo de vida, cultura.',
+        'Los tests de personalidad funcionan distinto: ninguna opción es correcta o incorrecta, porque lo que se mide no es lo que sabes sino cómo eres. Aquí conviven los clásicos tests de qué personaje eres —Harry Potter, Disney, Marvel, El Señor de los Anillos, Los Juegos del Hambre— con perfiles de dios griego, animal mitológico, raza de perro y hábitos diarios. Cada respuesta suma hacia un patrón completo, no preguntas sueltas.',
+        'El resultado llega al terminar: un nombre, una descripción corta y una lectura escrita para compartirse. Están pensados para compararse —«¿a ti cuál te salió?» es la mitad de la gracia— y para repetirse cuando cambia el humor o la compañía. Al final de la página hay categorías afines para seguir por ese camino: relaciones, estilo de vida y cultura.',
       ],
       howTo: [
         'Responde cada pregunta con tu primera opción, sin pensarla demasiado.',
@@ -51,10 +51,10 @@ export const HUB_GUIDES: Record<string, Record<Locale, HubGuide>> = {
       closing: 'El único resultado malo es el que no se comparte.',
     },
     en: {
-      title: 'Personality: tests that read like a mirror',
+      title: 'Personality: character tests and archetypes that read like a mirror',
       intro: [
-        'Personality tests work differently: no option is right or wrong, because what gets measured is not what you know but who you are. Every answer scores toward a type of result — an archetype, a character, a way of loving or of working — and the test reads the full pattern rather than any single question. That is why it pays to answer with the first option that comes to mind, not the one that would make you look better.',
-        'The result lands the moment you finish: a name, a short description and a reading written to be shared. They are built to be compared — "which one did you get?" is half the fun — and to be retaken when your mood or your company changes. At the bottom of the page you will find kindred categories to keep going down that road: relationships, lifestyle, culture.',
+        'Personality tests work differently: no option is right or wrong, because what gets measured is not what you know but who you are. Alongside everyday archetypes, this hub gathers character personality quizzes — which Disney, Marvel, Harry Potter, Lord of the Rings or Hunger Games character you are, plus Greek god, mythical animal, Harry Potter wand and dog breed personality quizzes — reading the full pattern rather than any single answer.',
+        'The result lands the moment you finish: a name, a short description and a reading written to be shared. They are built to be compared — "which one did you get?" is half the fun — and to be retaken when your mood or your company changes. At the bottom of the page you will find kindred categories to keep going down that road: relationships, lifestyle and culture.',
       ],
       howTo: [
         "Answer each question with your first instinct — don't overthink it.",
@@ -66,10 +66,10 @@ export const HUB_GUIDES: Record<string, Record<Locale, HubGuide>> = {
   },
   'movies-tv': {
     es: {
-      title: 'Cine y TV: toda una videoteca en preguntas',
+      title: 'Cine y TV: toda una videoteca en preguntas y tests',
       intro: [
-        'Es la categoría más poblada del sitio y se nota: hay rondas de Disney —los clásicos, el Renacimiento de los 90, Pixar, villanos y canciones—, del universo DC de Batman a la Liga de la Justicia y de la Tierra Media de El Señor de los Anillos. A eso se suman los Óscar, el cine de los 80 y los 90, el terror clásico, las telenovelas como Betty la fea, el doblaje latino y series que van de Friends y Los Simpson a Breaking Bad y Game of Thrones.',
-        'Las preguntas van de lo general a lo que solo recuerda un fan: adivinar la película detrás de una frase, repartos, récords de la Academia y lugares de cada historia. Muchas franquicias tienen varias rondas, así que se puede empezar por la general y bajar hasta el detalle. Cada respuesta trae su veredicto al instante y jugar no pide registro: llegas, eliges una saga y compruebas si de verdad la conoces.',
+        'Es la categoría más poblada del sitio y se nota: hay trivias y tests de Disney —qué personaje de Disney eres, clásicos, el Renacimiento de los 90, Pixar, villanos y canciones—, del mundo de Harry Potter (varitas, personajes y preguntas difíciles), Marvel, Los Juegos del Hambre, DC y la Tierra Media de El Señor de los Anillos. A eso se suman los Óscar, el cine de los 80 y los 90, el terror clásico y series de Friends a Breaking Bad.',
+        'Las preguntas van de lo general a lo que solo recuerda un fan: trivia de películas, citas, repartos, récords de la Academia y lugares de cada historia. Muchas franquicias tienen varias rondas, así que se puede empezar por la general y bajar hasta el detalle. Cada respuesta trae su veredicto al instante y jugar no pide registro.',
       ],
       howTo: [
         'Elige una franquicia o una época y responde la ronda completa.',
@@ -79,10 +79,10 @@ export const HUB_GUIDES: Record<string, Record<Locale, HubGuide>> = {
       closing: 'La discusión sobre cuál película es mejor aquí se resuelve a preguntas.',
     },
     en: {
-      title: 'Movies & TV: a whole video store in questions',
+      title: 'Movies & TV: movie trivia quiz games and character tests',
       intro: [
-        'This is the most crowded shelf on the site, and it shows: rounds on Disney — the classics, the 90s Renaissance, Pixar, villains and songs — the DC universe from Batman to the Justice League, and Middle-earth from The Lord of the Rings. On top of that: the Oscars, 80s and 90s film, classic horror, telenovelas like Betty la Fea, Latin American dubbing and series running from Friends and The Simpsons to Breaking Bad and Game of Thrones.',
-        'Questions range from the general to what only a real fan remembers: naming the film behind a line, casts, Academy records and locations in each story. Many franchises get several rounds, so you can start broad and drill down into the details. Every answer gets an instant verdict and playing needs no signup: arrive, pick a saga and find out whether you actually know it.',
+        'This is the most crowded shelf on the site, and it shows: rounds on Disney — what Disney character are you, Disney villains quiz, the classics, the 90s Renaissance, Pixar and songs — Harry Potter (wand quiz, character match and hard trivia), Marvel, The Hunger Games, DC and Middle-earth from The Lord of the Rings. On top of that: movie trivia quiz games on the Oscars, 80s and 90s film, classic horror and hit TV series.',
+        'Questions range from the general to what only a real fan remembers: naming the film behind a line, casts, Academy records and locations in each story. Many franchises get several rounds, so you can start broad and drill down into the details. Every answer gets an instant verdict and playing needs no signup.',
       ],
       howTo: [
         'Pick a franchise or an era and play the whole round.',
@@ -96,7 +96,7 @@ export const HUB_GUIDES: Record<string, Record<Locale, HubGuide>> = {
     es: {
       title: 'Anime y manga: del VHS al último estreno',
       intro: [
-        'La parrilla junta generaciones: Dragon Ball, Sailor Moon, Evangelion y Fullmetal Alchemist conviven con My Hero Academia, Jujutsu Kaisen, Solo Leveling, Haikyuu, Blue Lock, Tokyo Revengers y Dandadan, además de Studio Ghibli, Death Note y Bleach. Cada serie tiene su propia ronda, con preguntas sobre arcos, personajes, técnicas y los momentos que su fandom repite hasta el cansancio.',
+        'La parrilla junta generaciones: Dragon Ball, Sailor Moon, Evangelion y Fullmetal Alchemist conviven con My Hero Academia, Jujutsu Kaisen, Solo Leveling, Haikyuu, Blue Lock, Tokyo Revengers y Dandadan, además de Studio Ghibli, Death Note y rondas dedicadas al anime Bleach. También incluye tests como «¿qué anime debería ver?» para elegir tu próxima serie según tu estado de ánimo.',
         'La gracia es que solo enfrentas lo que conoces: entra por tu serie y nadie te pregunta por un anime que no viste. Las rondas corren de lo evidente al detalle de temporada, y en el modo Supervivencia un solo error termina la partida, así que un puntaje perfecto en tu serie favorita es un logro que se puede presumir con pruebas.',
       ],
       howTo: [
@@ -109,7 +109,7 @@ export const HUB_GUIDES: Record<string, Record<Locale, HubGuide>> = {
     en: {
       title: 'Anime & manga: from VHS classics to this season',
       intro: [
-        'The lineup crosses generations: Dragon Ball, Sailor Moon, Evangelion and Fullmetal Alchemist sit next to My Hero Academia, Jujutsu Kaisen, Solo Leveling, Haikyuu, Blue Lock, Tokyo Revengers and Dandadan, plus Studio Ghibli, Death Note and Bleach. Every series gets its own round, with questions on arcs, characters, techniques and the moments its fandom never stops quoting.',
+        'The lineup crosses generations: Dragon Ball, Sailor Moon, Evangelion and Fullmetal Alchemist sit next to My Hero Academia, Jujutsu Kaisen, Solo Leveling, Haikyuu, Blue Lock, Tokyo Revengers and Dandadan, plus Studio Ghibli, Death Note and dedicated Bleach anime quizzes. If you are looking for your next series, the "what anime should I watch?" personality quiz matches your mood to a show.',
         'The appeal is that you only face what you know: go in through your series and nobody quizzes you on an anime you never watched. Rounds run from the obvious to per-season detail, and in Survival mode one wrong answer ends the run, so a perfect score on your favorite show is bragging you can actually back up with a shared link.',
       ],
       howTo: [
@@ -150,27 +150,27 @@ export const HUB_GUIDES: Record<string, Record<Locale, HubGuide>> = {
   },
   music: {
     es: {
-      title: 'Música: por artista, escena y época',
+      title: 'Música: por artista, letras, escena y época',
       intro: [
-        'El catálogo se ordena por artistas y escenas, no por décadas cerradas. Están los íconos latinos —Luis Miguel, Juan Gabriel, Selena, Shakira, Karol G, J Balvin, Peso Pluma, Rosalía—, la estantería del rock con Queen, The Beatles, The Rolling Stones, Nirvana, Metallica y Elvis, el pop de Michael Jackson, Madonna, ABBA y Coldplay, el K-pop de BTS y BLACKPINK y paradas en la música clásica y los 90.',
-        'Todo se pregunta por escrito: discos, eras, giras, récords y momentos de carrera, así que se puede jugar en silencio donde sea. Como cada artista tiene su propia ronda, el terreno es fértil para la pelea de siempre —quién es más fan— y el enlace de reto de la pantalla de resultado la resuelve mostrando tu puntaje antes de que el otro juegue.',
+        'El catálogo se ordena por artistas y escenas, no por décadas cerradas. Están los íconos latinos —Luis Miguel, Juan Gabriel, Selena, Shakira, Karol G, J Balvin, Peso Pluma, Rosalía—, el pop global con Taylor Swift y sus letras por era, Michael Jackson, Madonna, ABBA y Coldplay, la estantería del rock con Queen, The Beatles, Nirvana y Metallica, el K-pop de BTS y BLACKPINK y paradas en la música clásica y los 90.',
+        'Todo se pregunta por escrito: letras de canciones, discos, eras, giras y récords, así que se puede jugar en silencio donde sea. Como cada artista tiene su propia ronda, el terreno es fértil para la pelea de siempre —quién es más fan— y el enlace de reto de la pantalla de resultado la resuelve mostrando tu puntaje antes de que el otro juegue.',
       ],
       howTo: [
         'Elige a tu artista o tu escena y juega su ronda completa.',
-        'Responde sobre discos y momentos; cada acierto se confirma al instante.',
+        'Responde sobre letras, discos y momentos; cada acierto se confirma al instante.',
         'Manda el enlace de reto a quien dice saber más que tú.',
       ],
       closing: 'Ser el mayor fan ya no se declara: se demuestra.',
     },
     en: {
-      title: 'Music: by artist, scene and era',
+      title: 'Music: by artist, lyrics, scene and era',
       intro: [
-        'The catalog is organized by artists and scenes rather than closed decades. There are Latin icons — Luis Miguel, Juan Gabriel, Selena, Shakira, Karol G, J Balvin, Peso Pluma, Rosalía — a rock shelf with Queen, The Beatles, The Rolling Stones, Nirvana, Metallica and Elvis, the pop of Michael Jackson, Madonna, ABBA and Coldplay, K-pop with BTS and BLACKPINK, and stops at classical music and the 90s.',
-        'Everything is asked in writing: albums, eras, tours, records and career moments, so you can play silently anywhere. Since each artist has their own round, this is fertile ground for the usual fight over who is the bigger fan, and the challenge link on the result screen settles it by showing your score before the other person plays.',
+        'The catalog is organized by artists and scenes rather than closed decades. There are pop giants led by Taylor Swift — including a Taylor Swift lyrics quiz across eras — Michael Jackson, Madonna, ABBA and Coldplay, Latin icons like Selena, Shakira, Karol G and Rosalía, a rock shelf with Queen, The Beatles, Nirvana and Metallica, K-pop with BTS and BLACKPINK, and stops at classical music and the 90s.',
+        'Everything is asked in writing: song lyrics, albums, eras, tours, records and career moments, so you can play silently anywhere. Since each artist has their own round, this is fertile ground for the usual fight over who is the bigger fan, and the challenge link on the result screen settles it by showing your score before the other person plays.',
       ],
       howTo: [
         'Choose your artist or your scene and play its full round.',
-        'Answer about albums and milestones; each hit is confirmed instantly.',
+        'Answer about lyrics, albums and milestones; each hit is confirmed instantly.',
         'Send the challenge link to whoever claims to know more than you.',
       ],
       closing: 'Being the biggest fan is no longer declared: it is proven.',
@@ -206,26 +206,26 @@ export const HUB_GUIDES: Record<string, Record<Locale, HubGuide>> = {
   },
   sports: {
     es: {
-      title: 'Deportes: récords, rivalidades y leyendas',
+      title: 'Deportes: récords, pub quiz deportivo y leyendas',
       intro: [
-        'El tenis domina la sección —Grand Slams, superficies, la rivalidad de Federer y Nadal, Djokovic y Serena Williams—, pero le hacen compañía las tres caras del debate futbolero sin fin (Messi, Cristiano, Maradona), las dinastías de la NBA, los Juegos Olímpicos, la Fórmula 1, el boxeo, la UFC, las artes marciales y hasta el ajedrez. También hay rondas de récords, de Bolt a Beamon, y de las mujeres que cambiaron el deporte.',
+        'El tenis domina la sección —Grand Slams, superficies, la rivalidad de Federer y Nadal, Djokovic y Serena Williams—, pero le hacen compañía el fútbol mundial (Messi, Cristiano, Maradona y Copas del Mundo), las dinastías de la NBA, los Juegos Olímpicos, la Fórmula 1, el rugby, el boxeo, la UFC y rondas estilo pub quiz de deportes listas para jugar en grupo. También hay trivias de récords y de las mujeres que cambiaron el deporte.',
         'Es la categoría donde las discusiones de sobremesa se saldan con hechos: fechas, marcas, marcadores y momentos que todo el mundo cree recordar. La corrección llega de inmediato tras cada respuesta, así que el puntaje final queda claro y se puede compartir como prueba. Sirve de maravilla para decidir quién de la mesa de verdad vio esos partidos.',
       ],
       howTo: [
-        'Elige tu deporte o tu leyenda y completa la ronda.',
+        'Elige tu deporte, una leyenda o la ronda de pub quiz deportivo.',
         'Responde sobre marcas, fechas y momentos con veredicto inmediato.',
         'Publica tu puntaje para cerrar la discusión pendiente.',
       ],
       closing: 'Los argumentos deportivos eternos aquí tienen respuesta oficial.',
     },
     en: {
-      title: 'Sports: records, rivalries and legends',
+      title: 'Sports: records, sports pub quiz rounds and legends',
       intro: [
-        'Tennis dominates the section — Grand Slams, surfaces, the Federer and Nadal rivalry, Djokovic and Serena Williams — but it shares space with the three faces of the never-ending football debate (Messi, Cristiano, Maradona), NBA dynasties, the Olympic Games, Formula 1, boxing, the UFC, martial arts and even chess. There are also rounds on records, from Bolt to Beamon, and on the women who changed sport.',
-        'This is the category where table arguments get settled with facts: dates, marks, scorelines and moments everyone swears they remember. The verdict arrives right after each answer, so the final score is unambiguous and can be shared as evidence. It works wonders for deciding who at the table actually watched those games.',
+        'Tennis, football, rugby, Formula 1, snooker, golf, the Olympic Games and NBA dynasties share this shelf — including dedicated sports pub quiz questions and answers built for weekly quiz nights, plus focused rounds on Grand Slams, World Cups, Messi, Cristiano, Maradona, boxing, UFC, athletics records, chess and the women who changed sport.',
+        'This is the category where table arguments get settled with verifiable facts: dates, marks, scorelines and iconic moments everyone swears they remember. The verdict arrives right after each answer, so the final score is unambiguous and can be shared as evidence. It works wonders for deciding who at the table actually watched those historic games and finals.',
       ],
       howTo: [
-        'Pick your sport or your legend and finish the round.',
+        'Pick a sport, a legend or the sports pub quiz round.',
         'Answer on marks, dates and moments with an immediate verdict.',
         'Post your score to close the pending argument.',
       ],
@@ -458,27 +458,27 @@ export const HUB_GUIDES: Record<string, Record<Locale, HubGuide>> = {
   },
   geography: {
     es: {
-      title: 'Geografía: capitales, océanos y extremos',
+      title: 'Geografía: mapa físico de Europa, capitales, ríos y océanos',
       intro: [
-        'La sección del mapa: el territorio de países, capitales, océanos y los extremos del planeta, medido en preguntas de una sola respuesta correcta. Su ronda publicada es la trivia de geografía mundial —capitales, océanos y extremos—, una vuelta rápida por lo que el mapa debería dejar en la cabeza de quien lo recorre.',
-        'Es trivia de memoria pura, de las que más se discuten en grupo: todo el mundo cree ubicar bien un país hasta que la octava pregunta dice otra cosa. El veredicto llega tras cada respuesta, jugar es gratis y no pide registro, y el resultado se comparte como prueba antes de que el otro intente superarlo. La sección va sumando rondas por tema igual que el resto del catálogo: el mapa castiga la confianza, y eso es lo que entretiene.',
+        'La sección del mapa: el territorio de países, capitales, ríos, cordilleras, océanos y los extremos del planeta, medido en preguntas interactivas de una sola respuesta correcta. Incluye trivias de geografía mundial y el quiz del mapa físico de Europa —Volga, Danubio, Pirineos, Alpes, mares y estrechos— pensadas tanto para estudiar como para desafiarse en grupo.',
+        'Es trivia de memoria pura, de las que más se discuten en clase o en sobremesa: todo el mundo cree ubicar bien un país o una cordillera hasta que la octava pregunta dice otra cosa. El veredicto llega tras cada respuesta con explicación en modo Práctica, jugar es gratis y no pide registro, y el resultado se comparte como prueba antes de que el otro intente superarlo.',
       ],
       howTo: [
-        'Entra a la ronda de geografía mundial.',
-        'Responde país por país; el veredicto llega al instante.',
+        'Elige geografía mundial o el quiz de mapa físico de Europa.',
+        'Responde país, río o cordillera; el veredicto llega al instante.',
         'Reta al viajero del grupo a superar tu puntaje.',
       ],
       closing: 'Viajar está bien; ubicar cada país sin mapa está mejor.',
     },
     en: {
-      title: 'Geography: capitals, oceans and extremes',
+      title: 'Geography: quiz questions on capitals, rivers, Europe and world maps',
       intro: [
-        "The map section: the territory of countries, capitals, oceans and the planet's extremes, measured in single-answer questions. Its published round is the world-geography trivia — capitals, oceans and extremes — a quick pass over what the map should leave in the head of whoever travels it.",
-        'This is pure memory trivia, the kind most argued in a group: everyone believes they can place a country until question eight says otherwise. The verdict lands after each answer, playing is free with no signup, and the result is shared as proof before the other person tries to beat it. The section keeps adding themed rounds like the rest of the catalog: the map punishes confidence, which is exactly what makes it fun.',
+        "The map section: take a quiz in geography covering countries, capitals, oceans, islands, Europe's physical geography (major rivers like the Volga and Danube, mountain ranges, straits and seas) and the planet's extremes, measured in verified single-answer questions with concise explanations.",
+        'This is pure memory trivia, the kind most argued in a group: everyone believes they can place a country, capital or mountain range until question eight says otherwise. The verdict lands immediately after each answer, playing is completely free with no signup, and the result is shared as proof before the other person tries to beat it. The map punishes confidence, which is exactly what makes geography quiz questions fun.',
       ],
       howTo: [
-        'Enter the world-geography round.',
-        'Answer country by country; the verdict lands instantly.',
+        'Pick world geography or Europe physical geography.',
+        'Answer country, river or range; the verdict lands instantly.',
         'Challenge the traveller of the group to beat your score.',
       ],
       closing: 'Travelling is fine; placing every country without a map is better.',
@@ -486,27 +486,27 @@ export const HUB_GUIDES: Record<string, Record<Locale, HubGuide>> = {
   },
   history: {
     es: {
-      title: 'Historia: las fechas que ordenan el mundo',
+      title: 'Historia: pub quiz de historia y las fechas que ordenaron el mundo',
       intro: [
-        'La sección del pasado: el territorio de civilizaciones, batallas, imperios y fechas que ordenaron el mundo, medido en preguntas de una sola respuesta correcta. Su ronda publicada es la trivia de historia universal —ocho fechas que cambiaron todo—, un repaso directo por los giros que cualquier conversación histórica termina tocando. Fechas, nombres y lugares: la materia de la que está hecho el debate de sobremesa.',
-        'Es la trivia clásica en su forma más pura: memoria, una correcta por pregunta y corrección al instante. Jugar no pide registro ni pago y el resultado se manda como enlace que muestra el puntaje antes de que el otro juegue, así que el debate de fechas queda cerrado con evidencia. Cada ronda nueva que se suma hace más completo el repaso del pasado.',
+        'La sección del pasado: el territorio de civilizaciones, batallas, imperios, monarcas y fechas que ordenaron el mundo, medido en preguntas verificadas de una sola respuesta correcta. Reúne trivias de historia universal, historia moderna y rondas estilo pub quiz de historia con respuestas y explicaciones breves para repasar los giros que cualquier conversación histórica termina tocando.',
+        'Es la trivia clásica en su forma más pura: memoria, una correcta por pregunta y corrección al instante en cada turno. Jugar no pide registro ni pago y el resultado se manda como enlace que muestra el puntaje antes de que el otro juegue, así que el debate de fechas queda cerrado con evidencia y ganas de revancha.',
       ],
       howTo: [
-        'Entra a la ronda de historia universal.',
-        'Responde las ocho fechas con veredicto inmediato.',
+        'Elige una ronda de historia universal o el pub quiz de historia.',
+        'Responde cada fecha o hito con veredicto inmediato.',
         'Comparte tu puntaje: el debate de fechas queda cerrado.',
       ],
       closing: 'La historia no se repite, pero las preguntas sí conviene repetirlas.',
     },
     en: {
-      title: 'History: the dates that ordered the world',
+      title: 'History: pub history quiz questions and dates that shaped the world',
       intro: [
-        'The past section: the territory of civilizations, battles, empires and the dates that ordered the world, measured in single-answer questions. Its published round is the world-history trivia — eight dates that changed everything — a straight run through the turns every historical conversation ends up touching. Dates, names and places: the raw material of every table argument about the past.',
-        'This is classic trivia in its purest form: memory, one correct answer per question and an instant verdict. Playing needs no signup or payment and the result travels as a link showing the score before the other person plays, so the argument over dates closes with evidence. Like every section on the site, this one keeps adding themed rounds.',
+        'The past section: ancient civilizations, famous battles, monarchs, empires and turning-point dates measured in verified single-answer history trivia questions and answers. Alongside world-history rounds, you will find dedicated pub history quiz questions covering everything from the Magna Carta and the Great Fire of London to World War II, explorers and scientific milestones.',
+        'This is classic trivia in its purest form: memory, one correct answer per question and an instant verdict with short explanations in Practice mode. Playing needs no signup or payment and the result travels as a link showing the score before the other person plays, so the argument over historical dates closes with clear evidence.',
       ],
       howTo: [
-        'Enter the world-history round.',
-        'Answer the eight dates with an immediate verdict.',
+        'Pick a world-history round or the pub history quiz.',
+        'Answer each date or milestone with an immediate verdict.',
         'Share your score: the date debate ends there.',
       ],
       closing: 'History may not repeat itself, but these questions are worth retaking.',

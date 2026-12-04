@@ -18,27 +18,27 @@ export const CATEGORY_GUIDES: Record<string, Record<Locale, CategoryGuide>> = {
   'movies-tv': {
     en: {
       intro: [
-        'Movies & TV is the biggest shelf on QuizVerse. It follows what people are watching and arguing about right now: Marvel, Star Wars, The Bear, Squid Game and the latest streaming finales. Many shows appear twice, once as a fan trivia round and once as a personality quiz.',
-        'Trivia checks plot points, characters and memorable scenes, with a verdict after every answer. Personality quizzes place you as a character or a role in the story, and the quiz page previews the possible results before you press play.',
+        'Movies & TV is the biggest shelf on QuizVerse, combining movie trivia quiz games with character personality quizzes. Play Disney villains and character tests, Harry Potter wand and hard trivia rounds, Lord of the Rings, Marvel, Hunger Games and Star Wars.',
+        'Trivia checks plot points, casts and memorable scenes with an instant verdict. Personality quizzes match you with a character or role, and every quiz page previews the possible outcomes before you start.',
       ],
       faq: [
         {
-          question: 'Do I need to have watched the whole show to play?',
+          question: 'Which franchises have both trivia and character personality quizzes?',
           answer:
-            'For trivia, it helps: questions draw on the main plot and characters. Personality quizzes need no viewing history at all.',
+            'Disney, Harry Potter, Marvel, Lord of the Rings and Hunger Games all pair movie trivia rounds with "which character are you?" personality tests.',
         },
         {
-          question: 'Can a TV trivia quiz spoil the series for me?',
+          question: 'Can a TV or movie trivia quiz spoil the story for me?',
           answer:
             'Trivia rounds can mention key plot events. If you are mid-season, start with the personality quiz for that show instead.',
         },
         {
-          question: 'How long does a movie or TV quiz take?',
+          question: 'How long does a movie trivia quiz take?',
           answer:
-            'Each quiz has around eight questions and takes three or four minutes in Classic mode, where there is no clock.',
+            'Each quiz has around seven or eight questions and takes three or four minutes in Classic mode, where there is no clock.',
         },
         {
-          question: 'Can I share which character I got?',
+          question: 'Can I share which Disney, Marvel or Harry Potter character I got?',
           answer:
             'Yes. The result screen gives you a link whose preview card shows your character, so it reads well in any chat.',
         },
@@ -46,14 +46,14 @@ export const CATEGORY_GUIDES: Record<string, Record<Locale, CategoryGuide>> = {
     },
     es: {
       intro: [
-        'Cine y televisión es la sección más grande de QuizVerse. Sigue lo que la gente está viendo y comentando ahora: Marvel, Star Wars, The Boys y los últimos finales de temporada del streaming. Muchas series aparecen dos veces: como trivia para fans y como quiz de personalidad.',
-        'La trivia pregunta por tramas, personajes y escenas recordadas, y te dice si acertaste después de cada respuesta. Los quizzes de personalidad te asignan un personaje o un papel en la historia, y la página del quiz adelanta los resultados posibles antes de jugar.',
+        'Cine y televisión es la sección más grande de QuizVerse, combinando trivias de cine con tests de qué personaje eres. Incluye Disney (villanos, clásicos y personalidad), Harry Potter (varita y preguntas difíciles), Marvel, El Señor de los Anillos y Los Juegos del Hambre.',
+        'La trivia pregunta por tramas, repartos y escenas recordadas con veredicto al instante. Los quizzes de personalidad te asignan un personaje o un papel en la historia, adelantando los resultados posibles.',
       ],
       faq: [
         {
-          question: '¿Tengo que haber visto toda la serie para jugar?',
+          question: '¿Qué sagas tienen trivia y test de qué personaje eres?',
           answer:
-            'Para la trivia ayuda, porque las preguntas salen de la trama y los personajes. Los quizzes de personalidad no exigen haberla visto.',
+            'Disney, Harry Potter, Marvel, El Señor de los Anillos y Los Juegos del Hambre combinan trivias de películas con tests de personalidad.',
         },
         {
           question: '¿Un quiz de trivia puede hacerme spoiler?',
@@ -63,10 +63,10 @@ export const CATEGORY_GUIDES: Record<string, Record<Locale, CategoryGuide>> = {
         {
           question: '¿Cuánto dura un quiz de cine o series?',
           answer:
-            'Cada quiz tiene unas ocho preguntas y se juega en tres o cuatro minutos en el modo Clásico, que no tiene reloj.',
+            'Cada quiz tiene siete u ocho preguntas y se juega en tres o cuatro minutos en el modo Clásico, sin reloj.',
         },
         {
-          question: '¿Puedo compartir qué personaje me tocó?',
+          question: '¿Puedo compartir qué personaje de Disney, Marvel o Harry Potter me tocó?',
           answer:
             'Sí. La pantalla de resultado te da un enlace cuya vista previa muestra tu personaje, así se entiende en cualquier chat.',
         },
@@ -76,14 +76,14 @@ export const CATEGORY_GUIDES: Record<string, Record<Locale, CategoryGuide>> = {
   'anime-manga': {
     en: {
       intro: [
-        'The anime and manga section is built around series with active fandoms: Attack on Titan, Jujutsu Kaisen, Solo Leveling, Witch Hat Atelier and more. Each one usually gets a knowledge test on its story and characters, plus a quiz that matches you with the energy or role of its cast.',
+        'The anime and manga section is built around series with active fandoms: Bleach, Attack on Titan, Jujutsu Kaisen, Solo Leveling, Frieren and more. Play character and lore trivia, or take the "what anime should I watch?" quiz to pick your next series.',
         'It is the second largest category on the site, and the Spanish catalog at /es has its own anime quizzes written in Spanish. If you know a series well, Survival mode ends the run at the first wrong answer.',
       ],
       faq: [
         {
           question: 'Which anime and manga series have quizzes?',
           answer:
-            'Attack on Titan, Jujutsu Kaisen, Solo Leveling and Witch Hat Atelier, among others. The grid above shows every quiz currently live.',
+            'Bleach, Attack on Titan, Jujutsu Kaisen, Solo Leveling, Dragon Ball and Studio Ghibli, plus a "what anime should I watch?" recommendation quiz.',
         },
         {
           question: 'Is there a hard mode for anime trivia?',
@@ -98,20 +98,20 @@ export const CATEGORY_GUIDES: Record<string, Record<Locale, CategoryGuide>> = {
         {
           question: 'What do I get at the end of an anime personality quiz?',
           answer:
-            'One of several written profiles tied to the series. The quiz page previews them before you start.',
+            'One of several written profiles — either a character match or a tailored anime recommendation — previewed before you start.',
         },
       ],
     },
     es: {
       intro: [
-        'La sección de anime y manga gira en torno a series con fandoms activos: Attack on Titan, Jujutsu Kaisen, Solo Leveling, Witch Hat Atelier y otras. Cada una suele tener una prueba de conocimiento sobre su historia y sus personajes, y un quiz que te empareja con la energía o el rol de su elenco.',
-        'Es la segunda categoría más grande del sitio, y todos sus quizzes en /es están escritos en español, con títulos, preguntas y resultados propios. Si dominas una serie, el modo Supervivencia termina la partida en el primer error.',
+        'La sección de anime y manga gira en torno a series con fandoms activos: Bleach, Attack on Titan, Jujutsu Kaisen, Solo Leveling, Frieren y más. Incluye trivias de historia y personajes, además del quiz «¿qué anime debería ver?» para elegir tu próxima serie.',
+        'Es la segunda categoría más grande del sitio, y todos sus quizzes en /es están escritos en español. Si dominas una serie, el modo Supervivencia termina la partida en el primer error.',
       ],
       faq: [
         {
           question: '¿Qué series de anime y manga tienen quiz?',
           answer:
-            'Attack on Titan, Jujutsu Kaisen, Solo Leveling y Witch Hat Atelier, entre otras. El listado de arriba muestra todos los quizzes publicados.',
+            'Bleach, Attack on Titan, Jujutsu Kaisen, Solo Leveling, Dragon Ball y Studio Ghibli, además del test «¿qué anime debería ver?».',
         },
         {
           question: '¿Hay un modo difícil para la trivia de anime?',
@@ -126,7 +126,7 @@ export const CATEGORY_GUIDES: Record<string, Record<Locale, CategoryGuide>> = {
         {
           question: '¿Qué obtengo al final de un quiz de personalidad de anime?',
           answer:
-            'Uno de varios perfiles escritos para esa serie. La página del quiz los adelanta antes de empezar.',
+            'Un perfil escrito con tu personaje o una serie recomendada según tu ritmo, adelantado antes de empezar.',
         },
       ],
     },
@@ -192,14 +192,14 @@ export const CATEGORY_GUIDES: Record<string, Record<Locale, CategoryGuide>> = {
   music: {
     en: {
       intro: [
-        'The music section is organized by artist and scene rather than by decade. Taylor Swift, Sabrina Carpenter and K-pop each have several quizzes: fan trivia about eras, albums and career moments, and personality quizzes that match you with an era, a role or the energy of the act.',
-        'There are no song clips. Every question is written, so you can play on mute on the bus. Once you finish a trivia round you can send a challenge link to the friend who claims to be the bigger fan and see who wins.',
+        'The music section is organized by artist and scene rather than by decade. Taylor Swift (including a Taylor Swift lyrics quiz across eras), Sabrina Carpenter, classic rock and K-pop each have fan trivia and personality rounds.',
+        'There are no song clips. Every question is written — from lyrics to album milestones — so you can play on mute anywhere and send a challenge link to settle who is the bigger fan.',
       ],
       faq: [
         {
-          question: 'Which artists have music quizzes?',
+          question: 'Is there a Taylor Swift lyrics quiz?',
           answer:
-            'Taylor Swift, Sabrina Carpenter and K-pop have the most, each with trivia and personality formats. The grid shows the full list.',
+            'Yes. Alongside era and fan trivia, you can play the Taylor Swift lyrics quiz to match famous lines to the right song and album.',
         },
         {
           question: 'Do the music quizzes play audio clips?',
@@ -220,14 +220,14 @@ export const CATEGORY_GUIDES: Record<string, Record<Locale, CategoryGuide>> = {
     },
     es: {
       intro: [
-        'La sección de música está organizada por artista y escena, no por década. Taylor Swift, Sabrina Carpenter y el K-pop tienen varios quizzes cada uno: trivia para fans sobre eras, discos y momentos de su carrera, y quizzes de personalidad que te asignan una era, un rol o la energía del artista.',
-        'No hay fragmentos de canciones. Todas las preguntas son de texto, así que puedes jugar en silencio en el transporte. Al terminar una trivia puedes mandar un enlace de reto a quien dice ser más fan que tú y ver quién gana.',
+        'La sección de música está organizada por artista y escena, no por década. Taylor Swift (incluido un quiz de letras por era), Sabrina Carpenter, rock clásico, pop latino y K-pop tienen trivias y tests de personalidad.',
+        'No hay fragmentos de audio. Todas las preguntas son de texto —letras, discos y giras—, así que puedes jugar en silencio donde sea y retar a quien dice ser más fan.',
       ],
       faq: [
         {
-          question: '¿Qué artistas tienen quizzes de música?',
+          question: '¿Hay un quiz de letras de Taylor Swift?',
           answer:
-            'Taylor Swift, Sabrina Carpenter y el K-pop son los que más tienen, con trivia y personalidad. El listado muestra todos.',
+            'Sí. Además de las trivias por era, puedes jugar el quiz de letras de Taylor Swift para relacionar versos famosos con su canción y álbum.',
         },
         {
           question: '¿Los quizzes de música tienen audio?',
@@ -591,6 +591,347 @@ export const CATEGORY_GUIDES: Record<string, Record<Locale, CategoryGuide>> = {
           question: '¿Puedo ver los resultados posibles antes de jugar?',
           answer:
             'Sí. La página del quiz adelanta los perfiles posibles, así sabes qué te puede tocar antes de la primera pregunta.',
+        },
+      ],
+    },
+  },
+  trivia: {
+    en: {
+      intro: [
+        'Free online trivia rounds with instant answers and clear explanations. Browse UK pub quiz questions (general knowledge, Christmas, history and sports), movie trivia quiz games, geography maps, music lyrics and deep fandom challenges.',
+        'Every round has one verified correct answer per question and runs in Classic, Time Attack, Practice or Survival mode — no account or payment required.',
+      ],
+      faq: [
+        {
+          question: 'Are there UK pub quiz questions and answers?',
+          answer:
+            'Yes. You can play dedicated UK general knowledge, Christmas, pub history and sports pub quiz rounds with instant answers and explanations.',
+        },
+        {
+          question: 'Can I play movie and history trivia quizzes for free?',
+          answer:
+            'Yes. Every movie trivia quiz and history trivia round on QuizVerse is completely free to play as a guest with no signup.',
+        },
+        {
+          question: 'How do I see the answers and explanations after playing?',
+          answer:
+            'Practice mode shows the explanation right after each question, and the result screen lists every question with your verdict at the end.',
+        },
+        {
+          question: 'Can I challenge friends to beat my trivia score?',
+          answer:
+            'Yes. Share the challenge link from your result screen so friends see your score before playing the exact same round.',
+        },
+      ],
+    },
+    es: {
+      intro: [
+        'Trivias gratis online con respuestas al instante y explicaciones claras. Explora rondas estilo pub quiz (cultura general, Navidad, historia y deportes), trivias de cine, mapa físico de Europa, letras de canciones y retos de fandom.',
+        'Cada pregunta tiene una única respuesta correcta verificada y se juega en modo Clásico, Contrarreloj, Práctica o Supervivencia, sin registro.',
+      ],
+      faq: [
+        {
+          question: '¿Qué temas incluyen las trivias de QuizVerse?',
+          answer:
+            'Cine y TV, historia, geografía, música, deportes, anime, ciencia y cultura general, incluidas rondas estilo pub quiz listas para jugar.',
+        },
+        {
+          question: '¿Las trivias muestran las respuestas correctas?',
+          answer:
+            'Sí. Recibes veredicto tras cada pregunta y, en modo Práctica o al final de la ronda, puedes revisar la corrección y explicación.',
+        },
+        {
+          question: '¿Necesito registrarme para jugar trivias online?',
+          answer:
+            'No. Todas las trivias son gratis y se juegan como invitado desde el celular o el computador.',
+        },
+        {
+          question: '¿Puedo retar a un amigo con mi puntaje?',
+          answer:
+            'Sí. Al terminar obtienes un enlace de reto para que otra persona juegue exactamente la misma ronda y compare su puntaje.',
+        },
+      ],
+    },
+  },
+  personality: {
+    en: {
+      intro: [
+        'Personality quizzes where there are no wrong answers — only patterns. Discover which Harry Potter, Disney, Marvel, Lord of the Rings or Hunger Games character you are, plus Greek god, mythical animal, wand and dog breed personality quizzes.',
+        'Each quiz takes three minutes, previews the possible outcomes before you start and gives you a shareable result card built for group chats.',
+      ],
+      faq: [
+        {
+          question: 'Which character personality quizzes are most popular?',
+          answer:
+            'Which Harry Potter character or wand matches you, what Disney or Marvel character you are, Lord of the Rings, Hunger Games and Greek god quizzes.',
+        },
+        {
+          question: 'Are there mythical animal and dog breed personality quizzes?',
+          answer:
+            'Yes. You can take both the "what mythical animal am I?" quiz and the dog breed personality quiz right from this hub.',
+        },
+        {
+          question: 'How is my personality quiz result calculated?',
+          answer:
+            'Every option scores toward a specific archetype or character, and the server tallies the dominant pattern across all your answers.',
+        },
+        {
+          question: 'Can I retake a personality quiz and share my result?',
+          answer:
+            'Yes. You can replay as many times as you want and share your result link with a custom preview card.',
+        },
+      ],
+    },
+    es: {
+      intro: [
+        'Tests de personalidad sin respuestas incorrectas. Descubre qué personaje de Harry Potter, Disney, Marvel, El Señor de los Anillos o Los Juegos del Hambre eres, además de tests de dios griego, animal mitológico, varita y raza de perro.',
+        'Cada test dura unos tres minutos, adelanta los perfiles posibles antes de empezar y genera una tarjeta compartible ideal para chats.',
+      ],
+      faq: [
+        {
+          question: '¿Qué tests de qué personaje eres puedo jugar?',
+          answer:
+            'Tenemos tests de Harry Potter (personaje y varita), Disney, Marvel, El Señor de los Anillos, Los Juegos del Hambre y anime.',
+        },
+        {
+          question: '¿Hay tests de animal mitológico, dios griego o raza de perro?',
+          answer:
+            'Sí. Puedes jugar «¿qué animal mitológico soy?», «¿qué dios griego eres?» y «¿qué raza de perro eres?» gratis y sin registro.',
+        },
+        {
+          question: '¿Cómo se calcula el resultado de un test de personalidad?',
+          answer:
+            'Cada opción suma hacia un perfil concreto y el servidor calcula qué arquetipo o personaje dominó a lo largo de tus respuestas.',
+        },
+        {
+          question: '¿Puedo compartir mi resultado en redes o WhatsApp?',
+          answer:
+            'Sí. La pantalla final crea un enlace con vista previa del personaje o perfil que te tocó.',
+        },
+      ],
+    },
+  },
+  geography: {
+    en: {
+      intro: [
+        'Take a quiz in geography covering world capitals, flags, oceans, countries and the physical geography of Europe — from the Volga and Danube rivers to the Pyrenees, Alps, straits and Mediterranean seas.',
+        'Each geography quiz has eight verified questions with instant verdicts and clear explanations in Practice mode, completely free and playable in your browser without an account.',
+      ],
+      faq: [
+        {
+          question: 'What topics do the geography quiz questions cover?',
+          answer:
+            'World capitals, countries, oceans, landmarks and Europe physical geography including major rivers, mountain ranges, straits and islands.',
+        },
+        {
+          question: 'Are these geography quizzes good for students?',
+          answer:
+            'Yes. Practice mode reveals a concise explanation after every question, making it easy to study maps, rivers and capitals.',
+        },
+        {
+          question: 'Do I need to sign up to take a quiz in geography?',
+          answer:
+            'No. Every geography quiz runs directly in your browser as a guest with no login or paywall.',
+        },
+        {
+          question: 'Can I play timed geography trivia?',
+          answer:
+            'Yes. Switch to Time Attack for a countdown across the round, or Survival if you want one mistake to end the run.',
+        },
+      ],
+    },
+    es: {
+      intro: [
+        'Quizzes de geografía sobre capitales, países, océanos y el mapa físico de Europa: ríos como el Volga y el Danubio, cordilleras como los Pirineos y los Alpes, estrechos, islas y mares europeos.',
+        'Cada ronda trae ocho preguntas verificadas con veredicto al instante y explicaciones claras en modo Práctica, gratis desde el navegador y sin necesidad de crear cuenta.',
+      ],
+      faq: [
+        {
+          question: '¿Hay un quiz del mapa físico de Europa?',
+          answer:
+            'Sí. El quiz del mapa físico de Europa repasa ríos, cordilleras, estrechos, mares e islas europeas con explicación tras cada pregunta.',
+        },
+        {
+          question: '¿Sirven estos quizzes de geografía para estudiar?',
+          answer:
+            'Sí. El modo Práctica muestra la explicación después de cada respuesta y no tiene reloj, ideal para repasar antes de un examen.',
+        },
+        {
+          question: '¿Son gratis los quizzes de geografía?',
+          answer:
+            'Sí. Todos se juegan gratis directamente en el navegador, sin registro ni descarga.',
+        },
+        {
+          question: '¿Puedo competir contra alguien en geografía?',
+          answer:
+            'Sí. Al terminar recibes un enlace de reto que muestra tu puntaje para ver si otra persona logra superarlo.',
+        },
+      ],
+    },
+  },
+  history: {
+    en: {
+      intro: [
+        'History trivia questions and answers spanning ancient civilizations, turning-point dates, world wars and dedicated pub history quiz rounds. Test your memory on everything from the Magna Carta to modern milestones.',
+        'Play at your own pace in Classic mode, learn from concise explanations in Practice mode or challenge friends to beat your score with a shareable link.',
+      ],
+      faq: [
+        {
+          question: 'Are there pub history quiz questions here?',
+          answer:
+            'Yes. The Pub History Quiz covers classic British and world history questions with instant answers and short explanations.',
+        },
+        {
+          question: 'Do history trivia quizzes show the correct answer?',
+          answer:
+            'Yes. You get an immediate verdict on every question and a full review of all answers at the end of the round.',
+        },
+        {
+          question: 'How hard are the history quizzes?',
+          answer:
+            'Most rounds start accessible and ramp up to tougher dates and figures. Difficulty is tagged on every quiz card.',
+        },
+        {
+          question: 'Can I play history trivia without an account?',
+          answer: 'Yes. Every quiz on QuizVerse works as a guest with zero signup required.',
+        },
+      ],
+    },
+    es: {
+      intro: [
+        'Preguntas y respuestas de historia universal, civilizaciones antiguas, imperios, guerras mundiales y rondas estilo pub quiz de historia. Pon a prueba tu memoria desde la Carta Magna hasta hitos del siglo XX.',
+        'Juega sin reloj en modo Clásico, repasa con explicaciones breves en modo Práctica o comparte tu puntaje como reto con tus amigos y familiares.',
+      ],
+      faq: [
+        {
+          question: '¿Incluye preguntas estilo pub quiz de historia?',
+          answer:
+            'Sí. El Pub Quiz de Historia reúne ocho preguntas clásicas de historia mundial y británica con respuestas y explicaciones breves.',
+        },
+        {
+          question: '¿Se muestran las respuestas correctas al terminar?',
+          answer:
+            'Sí. Recibes veredicto en cada pregunta y un resumen completo al final de la partida.',
+        },
+        {
+          question: '¿Qué nivel de dificultad tienen las trivias de historia?',
+          answer:
+            'La mayoría combina preguntas accesibles con fechas más exigentes; cada tarjeta indica su dificultad.',
+        },
+        {
+          question: '¿Hace falta cuenta para jugar?',
+          answer: 'No. Puedes jugar como invitado gratis desde cualquier dispositivo.',
+        },
+      ],
+    },
+  },
+  sports: {
+    en: {
+      intro: [
+        'Sports pub quiz questions and focused rounds on football, tennis, the Olympics, Formula 1, rugby, snooker, golf, boxing and NBA dynasties. Every question tests verifiable records, rules, venues and historic scorelines.',
+        'Settle table debates with instant verdicts after every answer, Survival mode for perfectionists and shareable challenge links for friends.',
+      ],
+      faq: [
+        {
+          question: 'Is there a sports pub quiz round?',
+          answer:
+            'Yes. The Sports Pub Quiz mixes football, rugby, Wimbledon, Olympics, snooker, golf and Formula 1 into one brisk eight-question round.',
+        },
+        {
+          question: 'Which sports have dedicated trivia quizzes?',
+          answer:
+            'Tennis, football (World Cups, Messi, Cristiano), basketball, Formula 1, boxing, UFC and Olympic records all have rounds here.',
+        },
+        {
+          question: 'Can I play sports trivia with a timer?',
+          answer:
+            'Yes. Pick Time Attack before pressing play to race a single clock across all questions.',
+        },
+        {
+          question: 'Are the sports quizzes free?',
+          answer: 'Yes. Every sports quiz is free to play in the browser with no registration.',
+        },
+      ],
+    },
+    es: {
+      intro: [
+        'Preguntas estilo pub quiz de deportes y trivias dedicadas a fútbol, tenis, Juegos Olímpicos, Fórmula 1, rugby, snooker, golf, boxeo y NBA. Cada pregunta mide récords, reglas, sedes y finales históricas verificables.',
+        'Cierra debates deportivos con veredicto al instante tras cada respuesta, modo Supervivencia y enlaces de reto compartibles con tu grupo.',
+      ],
+      faq: [
+        {
+          question: '¿Hay una ronda de pub quiz de deportes?',
+          answer:
+            'Sí. El Pub Quiz de Deportes mezcla fútbol, rugby, Wimbledon, Juegos Olímpicos, snooker, golf y Fórmula 1 en ocho preguntas.',
+        },
+        {
+          question: '¿Qué deportes tienen trivia propia?',
+          answer:
+            'Tenis, fútbol, baloncesto, Fórmula 1, boxeo, UFC y récords olímpicos cuentan con rondas dedicadas.',
+        },
+        {
+          question: '¿Puedo jugar trivia deportiva contrarreloj?',
+          answer:
+            'Sí. Elige el modo Contrarreloj antes de iniciar para responder toda la ronda contra un solo reloj.',
+        },
+        {
+          question: '¿Los quizzes de deportes son gratis?',
+          answer: 'Sí. Se juegan gratis directamente en el navegador sin registro.',
+        },
+      ],
+    },
+  },
+  animals: {
+    en: {
+      intro: [
+        'Explore the animal kingdom through both trivia and personality tests — from the dog breed personality quiz ("what dog breed are you?") to pet owner profiles, cat breeds, birds and apex predator facts.',
+        'Every quiz has seven or eight questions, takes three to four minutes in the browser, plays completely free without signup and ends with a shareable result card.',
+      ],
+      faq: [
+        {
+          question: 'Is there a dog breed personality quiz?',
+          answer:
+            'Yes. Answer seven quick questions in the Dog Breed Personality Quiz to see whether you match a Golden Retriever, Husky, Shiba Inu, Border Collie, Frenchie or German Shepherd.',
+        },
+        {
+          question: 'Are there animal trivia quizzes too?',
+          answer:
+            'Yes. Alongside personality tests, the Animals shelf includes trivia rounds on dog breeds, cat breeds, birds and apex predators.',
+        },
+        {
+          question: 'Do I need an account to play?',
+          answer: 'No. Play as a guest for free on phone or desktop.',
+        },
+        {
+          question: 'Can I share which dog breed or animal I got?',
+          answer: 'Yes. Your result screen creates a link with a preview card ready for any chat.',
+        },
+      ],
+    },
+    es: {
+      intro: [
+        'Explora el reino animal con trivias y tests de personalidad: desde el test «¿qué raza de perro eres?» hasta perfiles de dueños de mascotas, razas de gatos, aves y curiosidades de fauna salvaje.',
+        'Cada quiz tiene siete u ocho preguntas, dura tres o cuatro minutos en el navegador, es gratis sin registro y termina con una tarjeta lista para compartir en chat.',
+      ],
+      faq: [
+        {
+          question: '¿Hay un test de personalidad de qué raza de perro eres?',
+          answer:
+            'Sí. Responde siete preguntas para descubrir si te pareces más a un Golden Retriever, Husky, Shiba Inu, Border Collie, Bulldog Francés o Pastor Alemán.',
+        },
+        {
+          question: '¿También hay trivias sobre animales?',
+          answer:
+            'Sí. La sección incluye trivias de razas de perros, gatos, aves y superdepredadores.',
+        },
+        {
+          question: '¿Necesito cuenta para jugar?',
+          answer: 'No. Puedes jugar gratis como invitado desde el celular o el computador.',
+        },
+        {
+          question: '¿Puedo compartir qué raza de perro me tocó?',
+          answer:
+            'Sí. Al terminar recibes un enlace con tarjeta de vista previa para compartirlo donde quieras.',
         },
       ],
     },

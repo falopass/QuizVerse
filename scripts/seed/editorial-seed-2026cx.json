@@ -1,0 +1,4589 @@
+{
+  "$comment": "Editorial seed 2026cx (SEO/AEO Wave 2 — P0 Personality): 9 EN/ES personality pairs targeting KD 6-23 high-intent queries — Harry Potter Wand, Mythical Animal, Greek God, Lord of the Rings, Hunger Games, Marvel Character, Dog Breed, What Anime Should I Watch, and What Disney Character Are You. 7 questions x 4 options, 6 reachable results each. Emitted by scripts/seed/emit-editorial-seed.mjs.",
+  "quizzes": [
+    {
+      "slug": "en-harry-potter-wand-quiz",
+      "title": "Which Harry Potter Wand Chooses You?",
+      "description": "The wand chooses the wizard. Answer seven questions at Ollivanders to discover your Harry Potter wand wood, core and magical temperament.",
+      "quiz_type": "personality",
+      "difficulty": "easy",
+      "language": "en",
+      "category": "movies-tv",
+      "tags": ["harry potter wand quiz", "harry potter", "personality quiz", "wizarding world"],
+      "estimated_minutes": 3,
+      "results": [
+        {
+          "id": "r1",
+          "title": "Holly & Phoenix Feather",
+          "description": "Rare, protective and fiercely loyal. Like Harry Potter’s wand, yours pairs courage with an instinct to stand up when it matters most.",
+          "personality_tag": "holly-phoenix",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r2",
+          "title": "Vine & Dragon Heartstring",
+          "description": "Sharp, ambitious and deeply curious. Vine wands seek minds that look beyond the obvious and learn spells faster than anyone expects.",
+          "personality_tag": "vine-dragon",
+          "background_theme": "forest"
+        },
+        {
+          "id": "r3",
+          "title": "Elder & Thestral Tail Hair",
+          "description": "Unusual and destined for big turns. Elder wands only stay with witches and wizards who carry quiet authority and clear judgment.",
+          "personality_tag": "elder-thestral",
+          "background_theme": "stars"
+        },
+        {
+          "id": "r4",
+          "title": "Hawthorn & Unicorn Hair",
+          "description": "Complex, contradictory and full of hidden layers. Hawthorn suits wizards who thrive in tension and master both healing and sharp duels.",
+          "personality_tag": "hawthorn-unicorn",
+          "background_theme": "ice"
+        },
+        {
+          "id": "r5",
+          "title": "Willow & Unicorn Hair",
+          "description": "Warm, intuitive and underestimated. Willow chooses people with quiet strength who shine brightest when protecting their friends.",
+          "personality_tag": "willow-unicorn",
+          "background_theme": "ocean"
+        },
+        {
+          "id": "r6",
+          "title": "Yew & Phoenix Feather",
+          "description": "Intense, fearless and built for transformation. Yew never settles for ordinary owners and commands fierce respect in every duel.",
+          "personality_tag": "yew-phoenix",
+          "background_theme": "mystic"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "You step into Ollivanders. What catches your eye first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A box pulsing with warm golden sparks.",
+              "personality_tags": ["holly-phoenix"]
+            },
+            {
+              "id": "b",
+              "text": "A shelf of antique wandlore notebooks.",
+              "personality_tags": ["vine-dragon"]
+            },
+            {
+              "id": "c",
+              "text": "A tall, silent case tucked in the shadows.",
+              "personality_tags": ["elder-thestral"]
+            },
+            {
+              "id": "d",
+              "text": "A smooth wooden case near the rainy window.",
+              "personality_tags": ["willow-unicorn"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q2",
+          "question": "Which Hogwarts subject would you master first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Defence Against the Dark Arts.",
+              "personality_tags": ["holly-phoenix"]
+            },
+            {
+              "id": "b",
+              "text": "Charms and Ancient Runes.",
+              "personality_tags": ["vine-dragon"]
+            },
+            {
+              "id": "c",
+              "text": "Potions — exact timing changes everything.",
+              "personality_tags": ["hawthorn-unicorn"]
+            },
+            {
+              "id": "d",
+              "text": "Transfiguration — bending reality itself.",
+              "personality_tags": ["yew-phoenix"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q3",
+          "question": "A rival challenges you to a duel in the Great Hall. You…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Disarm them cleanly with Expelliarmus.",
+              "personality_tags": ["holly-phoenix"]
+            },
+            {
+              "id": "b",
+              "text": "Feint first and counter their favorite spell.",
+              "personality_tags": ["hawthorn-unicorn"]
+            },
+            {
+              "id": "c",
+              "text": "End the duel in one calm, decisive move.",
+              "personality_tags": ["elder-thestral"]
+            },
+            {
+              "id": "d",
+              "text": "Unleash a spell nobody in the room expected.",
+              "personality_tags": ["yew-phoenix"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q4",
+          "question": "What do you value most in a magical companion?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Steady loyalty when things get rough.",
+              "personality_tags": ["willow-unicorn"]
+            },
+            {
+              "id": "b",
+              "text": "A sharp mind that spots clues fast.",
+              "personality_tags": ["vine-dragon"]
+            },
+            {
+              "id": "c",
+              "text": "Wisdom earned through hard experience.",
+              "personality_tags": ["elder-thestral"]
+            },
+            {
+              "id": "d",
+              "text": "Clever instincts under pressure.",
+              "personality_tags": ["hawthorn-unicorn"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q5",
+          "question": "Pick a magical place to spend a quiet afternoon.",
+          "options": [
+            {
+              "id": "a",
+              "text": "The Restricted Section of the Hogwarts Library.",
+              "personality_tags": ["vine-dragon"]
+            },
+            {
+              "id": "b",
+              "text": "By the Black Lake watching the water.",
+              "personality_tags": ["willow-unicorn"]
+            },
+            {
+              "id": "c",
+              "text": "High in the Astronomy Tower during a storm.",
+              "personality_tags": ["yew-phoenix"]
+            },
+            {
+              "id": "d",
+              "text": "Flying laps around the Quidditch pitch.",
+              "personality_tags": ["holly-phoenix"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q6",
+          "question": "Which magical core draws you in?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Phoenix feather — independent and brave.",
+              "personality_tags": ["holly-phoenix"]
+            },
+            {
+              "id": "b",
+              "text": "Dragon heartstring — bold and fiery.",
+              "personality_tags": ["vine-dragon"]
+            },
+            {
+              "id": "c",
+              "text": "Unicorn hair — faithful and consistent.",
+              "personality_tags": ["willow-unicorn"]
+            },
+            {
+              "id": "d",
+              "text": "Thestral hair — rare and deeply perceptive.",
+              "personality_tags": ["elder-thestral"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q7",
+          "question": "What would your Patronus protect you from?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Losing my independence.",
+              "personality_tags": ["yew-phoenix"]
+            },
+            {
+              "id": "b",
+              "text": "Being underestimated or cornered.",
+              "personality_tags": ["hawthorn-unicorn"]
+            },
+            {
+              "id": "c",
+              "text": "Seeing the people I love get hurt.",
+              "personality_tags": ["willow-unicorn"]
+            },
+            {
+              "id": "d",
+              "text": "Making the wrong choice when history hinges on it.",
+              "personality_tags": ["elder-thestral"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        }
+      ]
+    },
+    {
+      "slug": "es-que-varita-de-harry-potter-te-elige",
+      "title": "¿Qué Varita de Harry Potter Te Elige?",
+      "description": "La varita elige al mago. Responde siete preguntas en Ollivanders para descubrir la madera, el núcleo y el carácter mágico de tu varita de Harry Potter.",
+      "quiz_type": "personality",
+      "difficulty": "easy",
+      "language": "es",
+      "category": "movies-tv",
+      "tags": ["varita harry potter", "harry potter", "test de personalidad", "hogwarts"],
+      "estimated_minutes": 3,
+      "results": [
+        {
+          "id": "r1",
+          "title": "Acebo y Pluma de Fénix",
+          "description": "Rara, protectora y ferozmente leal. Como la varita de Harry Potter, combina coraje con el instinto de dar un paso al frente cuando más importa.",
+          "personality_tag": "holly-phoenix",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r2",
+          "title": "Vid y Fibra de Corazón de Dragón",
+          "description": "Aguda, ambiciosa y muy curiosa. Las varitas de vid buscan mentes que miran más allá de lo evidente y dominan cualquier arte con rapidez.",
+          "personality_tag": "vine-dragon",
+          "background_theme": "forest"
+        },
+        {
+          "id": "r3",
+          "title": "Saúco y Pelo de Cola de Thestral",
+          "description": "Inusual y hecha para grandes giros. La madera de saúco solo responde a quienes combinan autoridad serena con criterio propio.",
+          "personality_tag": "elder-thestral",
+          "background_theme": "stars"
+        },
+        {
+          "id": "r4",
+          "title": "Espino y Pelo de Unicornio",
+          "description": "Compleja y llena de matices. El espino encaja con magos capaces de moverse en la tensión y sorprender con su precisión.",
+          "personality_tag": "hawthorn-unicorn",
+          "background_theme": "ice"
+        },
+        {
+          "id": "r5",
+          "title": "Sauce y Pelo de Unicornio",
+          "description": "Cálida, intuitiva y subestimada. El sauce elige a personas de fuerza tranquila que brillan cuando protegen a los suyos.",
+          "personality_tag": "willow-unicorn",
+          "background_theme": "ocean"
+        },
+        {
+          "id": "r6",
+          "title": "Tejo y Pluma de Fénix",
+          "description": "Intensa, audaz y hecha para transformar. El tejo nunca elige a cualquiera y despierta respeto en cada duelo.",
+          "personality_tag": "yew-phoenix",
+          "background_theme": "mystic"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Entras a Ollivanders. ¿Qué te llama la atención primero?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Una caja que vibra con chispas doradas y cálidas.",
+              "personality_tags": ["holly-phoenix"]
+            },
+            {
+              "id": "b",
+              "text": "Un estante con cuadernos antiguos de varitas.",
+              "personality_tags": ["vine-dragon"]
+            },
+            {
+              "id": "c",
+              "text": "Un estuche alto y silencioso guardado en la sombra.",
+              "personality_tags": ["elder-thestral"]
+            },
+            {
+              "id": "d",
+              "text": "Una caja de madera suave junto a la ventana lluviosa.",
+              "personality_tags": ["willow-unicorn"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q2",
+          "question": "¿Qué asignatura de Hogwarts dominarías primero?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Defensa Contra las Artes Oscuras.",
+              "personality_tags": ["holly-phoenix"]
+            },
+            {
+              "id": "b",
+              "text": "Encantamientos y Runas Antiguas.",
+              "personality_tags": ["vine-dragon"]
+            },
+            {
+              "id": "c",
+              "text": "Pociones: la precisión lo cambia todo.",
+              "personality_tags": ["hawthorn-unicorn"]
+            },
+            {
+              "id": "d",
+              "text": "Transformaciones: moldear la realidad misma.",
+              "personality_tags": ["yew-phoenix"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q3",
+          "question": "Un rival te reta a un duelo en el Gran Comedor. Tú…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Lo desarmas limpiamente con Expelliarmus.",
+              "personality_tags": ["holly-phoenix"]
+            },
+            {
+              "id": "b",
+              "text": "Haces una finta y respondes a su hechizo favorito.",
+              "personality_tags": ["hawthorn-unicorn"]
+            },
+            {
+              "id": "c",
+              "text": "Terminas el duelo con un solo movimiento sereno.",
+              "personality_tags": ["elder-thestral"]
+            },
+            {
+              "id": "d",
+              "text": "Lanzas un hechizo que nadie en la sala esperaba.",
+              "personality_tags": ["yew-phoenix"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q4",
+          "question": "¿Qué valoras más en un aliado mágico?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Lealtad constante cuando todo se complica.",
+              "personality_tags": ["willow-unicorn"]
+            },
+            {
+              "id": "b",
+              "text": "Una mente rápida que detecta pistas.",
+              "personality_tags": ["vine-dragon"]
+            },
+            {
+              "id": "c",
+              "text": "Sabiduría ganada con experiencia real.",
+              "personality_tags": ["elder-thestral"]
+            },
+            {
+              "id": "d",
+              "text": "Astucia cuando sube la presión.",
+              "personality_tags": ["hawthorn-unicorn"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q5",
+          "question": "Elige un lugar mágico para pasar una tarde tranquila.",
+          "options": [
+            {
+              "id": "a",
+              "text": "La Sección Prohibida de la biblioteca de Hogwarts.",
+              "personality_tags": ["vine-dragon"]
+            },
+            {
+              "id": "b",
+              "text": "Junto al Lago Negro mirando el agua.",
+              "personality_tags": ["willow-unicorn"]
+            },
+            {
+              "id": "c",
+              "text": "En lo alto de la Torre de Astronomía durante una tormenta.",
+              "personality_tags": ["yew-phoenix"]
+            },
+            {
+              "id": "d",
+              "text": "Dando vueltas en escoba por el campo de Quidditch.",
+              "personality_tags": ["holly-phoenix"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q6",
+          "question": "¿Qué núcleo mágico te atrae más?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Pluma de fénix: independiente y valiente.",
+              "personality_tags": ["holly-phoenix"]
+            },
+            {
+              "id": "b",
+              "text": "Fibra de corazón de dragón: intensa y poderosa.",
+              "personality_tags": ["vine-dragon"]
+            },
+            {
+              "id": "c",
+              "text": "Pelo de unicornio: fiel y constante.",
+              "personality_tags": ["willow-unicorn"]
+            },
+            {
+              "id": "d",
+              "text": "Pelo de thestral: raro y perceptivo.",
+              "personality_tags": ["elder-thestral"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q7",
+          "question": "¿Qué protegería sobre todo tu Patronus?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Perder mi independencia.",
+              "personality_tags": ["yew-phoenix"]
+            },
+            {
+              "id": "b",
+              "text": "Ser subestimado o acorralado.",
+              "personality_tags": ["hawthorn-unicorn"]
+            },
+            {
+              "id": "c",
+              "text": "Ver sufrir a la gente que quiero.",
+              "personality_tags": ["willow-unicorn"]
+            },
+            {
+              "id": "d",
+              "text": "Equivocarme en una decisión decisiva.",
+              "personality_tags": ["elder-thestral"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        }
+      ]
+    },
+    {
+      "slug": "en-what-mythical-animal-am-i-quiz",
+      "title": "What Mythical Animal Am I? Personality Quiz",
+      "description": "Phoenix, dragon, griffin, kitsune, pegasus or kraken? Answer seven quick personality questions to discover which mythical creature matches your spirit.",
+      "quiz_type": "personality",
+      "difficulty": "easy",
+      "language": "en",
+      "category": "culture",
+      "tags": [
+        "what mythical animal am i quiz",
+        "mythical creature quiz",
+        "personality quiz",
+        "mythology"
+      ],
+      "estimated_minutes": 3,
+      "results": [
+        {
+          "id": "r1",
+          "title": "Phoenix",
+          "description": "Resilient, radiant and impossible to keep down. Every setback turns into your next reinvention.",
+          "personality_tag": "phoenix",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r2",
+          "title": "Dragon",
+          "description": "Commanding, fiercely protective and deeply wise. You guard what you love and never think small.",
+          "personality_tag": "dragon",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r3",
+          "title": "Griffin",
+          "description": "Sharp-eyed, noble and balanced. You combine courage with clear vision and keep your word.",
+          "personality_tag": "griffin",
+          "background_theme": "stars"
+        },
+        {
+          "id": "r4",
+          "title": "Kitsune",
+          "description": "Clever, playful and hard to predict. You solve problems with wit and always keep a secret card.",
+          "personality_tag": "kitsune",
+          "background_theme": "mystic"
+        },
+        {
+          "id": "r5",
+          "title": "Pegasus",
+          "description": "Free-spirited, creative and fast on your feet. Routine drains you; open horizons bring you alive.",
+          "personality_tag": "pegasus",
+          "background_theme": "ice"
+        },
+        {
+          "id": "r6",
+          "title": "Kraken",
+          "description": "Calm on the surface, unstoppable underneath. You prefer quiet depths until something truly wakes you up.",
+          "personality_tag": "kraken",
+          "background_theme": "ocean"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Pick the landscape where you feel most powerful.",
+          "options": [
+            {
+              "id": "a",
+              "text": "A sunlit volcano ridge at dawn.",
+              "personality_tags": ["phoenix"]
+            },
+            {
+              "id": "b",
+              "text": "A high mountain peak above the clouds.",
+              "personality_tags": ["dragon"]
+            },
+            {
+              "id": "c",
+              "text": "A misty lantern-lit forest at dusk.",
+              "personality_tags": ["kitsune"]
+            },
+            {
+              "id": "d",
+              "text": "The deep, quiet floor of the open ocean.",
+              "personality_tags": ["kraken"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q2",
+          "question": "How do you react after a major setback?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Burn the old plan and come back stronger.",
+              "personality_tags": ["phoenix"]
+            },
+            {
+              "id": "b",
+              "text": "Step back, study the field and try again.",
+              "personality_tags": ["griffin"]
+            },
+            {
+              "id": "c",
+              "text": "Change direction and chase a new horizon.",
+              "personality_tags": ["pegasus"]
+            },
+            {
+              "id": "d",
+              "text": "Go quiet, recharge and wait for the right wave.",
+              "personality_tags": ["kraken"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q3",
+          "question": "Your friends would call your biggest strength…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Fierce loyalty and bold ambition.",
+              "personality_tags": ["dragon"]
+            },
+            {
+              "id": "b",
+              "text": "Quick humor and clever problem-solving.",
+              "personality_tags": ["kitsune"]
+            },
+            {
+              "id": "c",
+              "text": "Fair judgment and steady leadership.",
+              "personality_tags": ["griffin"]
+            },
+            {
+              "id": "d",
+              "text": "Imagination and contagious optimism.",
+              "personality_tags": ["pegasus"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q4",
+          "question": "Choose a legendary treasure to guard.",
+          "options": [
+            {
+              "id": "a",
+              "text": "A vault of ancient crowns and relics.",
+              "personality_tags": ["dragon"]
+            },
+            {
+              "id": "b",
+              "text": "A compass that always points to truth.",
+              "personality_tags": ["griffin"]
+            },
+            {
+              "id": "c",
+              "text": "A mirror that reveals hidden motives.",
+              "personality_tags": ["kitsune"]
+            },
+            {
+              "id": "d",
+              "text": "An ember that never goes out.",
+              "personality_tags": ["phoenix"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q5",
+          "question": "What drains your energy the fastest?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Being boxed into rigid rules.",
+              "personality_tags": ["pegasus"]
+            },
+            {
+              "id": "b",
+              "text": "Constant noise and small talk.",
+              "personality_tags": ["kraken"]
+            },
+            {
+              "id": "c",
+              "text": "Dishonesty and broken promises.",
+              "personality_tags": ["griffin"]
+            },
+            {
+              "id": "d",
+              "text": "People who settle for mediocrity.",
+              "personality_tags": ["dragon"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q6",
+          "question": "Pick a mythical element.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Rebirth fire.",
+              "personality_tags": ["phoenix"]
+            },
+            {
+              "id": "b",
+              "text": "High-altitude wind.",
+              "personality_tags": ["pegasus"]
+            },
+            {
+              "id": "c",
+              "text": "Deep ocean tide.",
+              "personality_tags": ["kraken"]
+            },
+            {
+              "id": "d",
+              "text": "Twilight illusion.",
+              "personality_tags": ["kitsune"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q7",
+          "question": "How do you enter a room full of strangers?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Naturally drawing attention without trying.",
+              "personality_tags": ["dragon"]
+            },
+            {
+              "id": "b",
+              "text": "With a witty remark that breaks the ice.",
+              "personality_tags": ["kitsune"]
+            },
+            {
+              "id": "c",
+              "text": "Observing quietly from the edge first.",
+              "personality_tags": ["kraken"]
+            },
+            {
+              "id": "d",
+              "text": "Moving freely from group to group.",
+              "personality_tags": ["pegasus"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        }
+      ]
+    },
+    {
+      "slug": "es-que-animal-mitologico-soy-quiz",
+      "title": "¿Qué Animal Mitológico Soy? Test de Personalidad",
+      "description": "¿Fénix, dragón, grifo, kitsune, pegaso o kraken? Responde siete preguntas rápidas para descubrir qué criatura mitológica refleja tu personalidad.",
+      "quiz_type": "personality",
+      "difficulty": "easy",
+      "language": "es",
+      "category": "culture",
+      "tags": ["animal mitologico", "test de personalidad", "criaturas mitologicas", "mitologia"],
+      "estimated_minutes": 3,
+      "results": [
+        {
+          "id": "r1",
+          "title": "Fénix",
+          "description": "Resiliente, luminoso e imposible de derribar. Cada tropiezo se convierte en el punto de partida de tu próxima reinvención.",
+          "personality_tag": "phoenix",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r2",
+          "title": "Dragón",
+          "description": "Imponente, protector y sabio. Cuidas con celo lo que valoras y rara vez piensas en pequeño.",
+          "personality_tag": "dragon",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r3",
+          "title": "Grifo",
+          "description": "Noble, atento y equilibrado. Combinas coraje con visión clara y siempre cumples tu palabra.",
+          "personality_tag": "griffin",
+          "background_theme": "stars"
+        },
+        {
+          "id": "r4",
+          "title": "Kitsune",
+          "description": "Astuto, ingenioso y difícil de predecir. Resuelves problemas con ingenio y siempre guardas un as bajo la manga.",
+          "personality_tag": "kitsune",
+          "background_theme": "mystic"
+        },
+        {
+          "id": "r5",
+          "title": "Pegaso",
+          "description": "Libre, creativo y ágil. La rutina te apaga y los horizontes abiertos te devuelven la energía.",
+          "personality_tag": "pegasus",
+          "background_theme": "ice"
+        },
+        {
+          "id": "r6",
+          "title": "Kraken",
+          "description": "Sereno en la superficie e imparable en el fondo. Prefieres la calma hasta que algo de verdad te despierta.",
+          "personality_tag": "kraken",
+          "background_theme": "ocean"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Elige el paisaje donde te sientes más fuerte.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Una cresta volcánica al amanecer.",
+              "personality_tags": ["phoenix"]
+            },
+            {
+              "id": "b",
+              "text": "Una cumbre alta por encima de las nubes.",
+              "personality_tags": ["dragon"]
+            },
+            {
+              "id": "c",
+              "text": "Un bosque con niebla iluminado por faroles.",
+              "personality_tags": ["kitsune"]
+            },
+            {
+              "id": "d",
+              "text": "Las profundidades tranquilas del océano.",
+              "personality_tags": ["kraken"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q2",
+          "question": "¿Cómo reaccionas después de un revés importante?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Dejo atrás el plan viejo y vuelvo más fuerte.",
+              "personality_tags": ["phoenix"]
+            },
+            {
+              "id": "b",
+              "text": "Tomo perspectiva, analizo y vuelvo a intentarlo.",
+              "personality_tags": ["griffin"]
+            },
+            {
+              "id": "c",
+              "text": "Cambio de rumbo y busco un horizonte nuevo.",
+              "personality_tags": ["pegasus"]
+            },
+            {
+              "id": "d",
+              "text": "Guardo silencio, recargo fuerzas y espero el momento.",
+              "personality_tags": ["kraken"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q3",
+          "question": "Tus amigos dirían que tu mayor virtud es…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Lealtad firme y ambición sin miedo.",
+              "personality_tags": ["dragon"]
+            },
+            {
+              "id": "b",
+              "text": "Humor rápido e ingenio para resolver líos.",
+              "personality_tags": ["kitsune"]
+            },
+            {
+              "id": "c",
+              "text": "Criterio justo y liderazgo sereno.",
+              "personality_tags": ["griffin"]
+            },
+            {
+              "id": "d",
+              "text": "Imaginación y optimismo contagioso.",
+              "personality_tags": ["pegasus"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q4",
+          "question": "Elige un tesoro legendario para custodiar.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Una cámara de coronas y reliquias antiguas.",
+              "personality_tags": ["dragon"]
+            },
+            {
+              "id": "b",
+              "text": "Una brújula que siempre señala la verdad.",
+              "personality_tags": ["griffin"]
+            },
+            {
+              "id": "c",
+              "text": "Un espejo que muestra intenciones ocultas.",
+              "personality_tags": ["kitsune"]
+            },
+            {
+              "id": "d",
+              "text": "Una brasa que jamás se apaga.",
+              "personality_tags": ["phoenix"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q5",
+          "question": "¿Qué te agota la energía más rápido?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sentirme encerrado en reglas rígidas.",
+              "personality_tags": ["pegasus"]
+            },
+            {
+              "id": "b",
+              "text": "El ruido constante y las charlas vacías.",
+              "personality_tags": ["kraken"]
+            },
+            {
+              "id": "c",
+              "text": "La deshonestidad y las promesas rotas.",
+              "personality_tags": ["griffin"]
+            },
+            {
+              "id": "d",
+              "text": "Conformarse con menos de lo posible.",
+              "personality_tags": ["dragon"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q6",
+          "question": "Elige un elemento mítico.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Fuego renovador.",
+              "personality_tags": ["phoenix"]
+            },
+            {
+              "id": "b",
+              "text": "Viento de altura.",
+              "personality_tags": ["pegasus"]
+            },
+            {
+              "id": "c",
+              "text": "Marea profunda.",
+              "personality_tags": ["kraken"]
+            },
+            {
+              "id": "d",
+              "text": "Ilusión del crepúsculo.",
+              "personality_tags": ["kitsune"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q7",
+          "question": "¿Cómo entras a una sala llena de desconocidos?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Atrayendo miradas sin esforzarme.",
+              "personality_tags": ["dragon"]
+            },
+            {
+              "id": "b",
+              "text": "Con un comentario ingenioso que rompe el hielo.",
+              "personality_tags": ["kitsune"]
+            },
+            {
+              "id": "c",
+              "text": "Observando en silencio antes de hablar.",
+              "personality_tags": ["kraken"]
+            },
+            {
+              "id": "d",
+              "text": "Moviéndome con soltura de un grupo a otro.",
+              "personality_tags": ["pegasus"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        }
+      ]
+    },
+    {
+      "slug": "en-greek-god-personality-quiz",
+      "title": "Which Greek God Are You? Personality Quiz",
+      "description": "Athena, Apollo, Artemis, Poseidon, Hermes or Hades? Take this Greek god personality quiz to find out which Olympian rules your instincts.",
+      "quiz_type": "personality",
+      "difficulty": "easy",
+      "language": "en",
+      "category": "culture",
+      "tags": ["greek god personality quiz", "greek mythology", "personality quiz", "olympians"],
+      "estimated_minutes": 3,
+      "results": [
+        {
+          "id": "r1",
+          "title": "Athena",
+          "description": "Strategic, sharp and calm under fire. You win arguments — and games — three moves before anyone else notices.",
+          "personality_tag": "athena",
+          "background_theme": "stars"
+        },
+        {
+          "id": "r2",
+          "title": "Apollo",
+          "description": "Creative, radiant and driven by beauty and truth. You bring music, warmth and high standards to every room.",
+          "personality_tag": "apollo",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r3",
+          "title": "Artemis",
+          "description": "Independent, focused and fiercely protective of your circle. You trust your own aim and never follow the crowd.",
+          "personality_tag": "artemis",
+          "background_theme": "forest"
+        },
+        {
+          "id": "r4",
+          "title": "Poseidon",
+          "description": "Passionate, restless and magnetic. Like the sea, you can be calm company or an unstoppable storm.",
+          "personality_tag": "poseidon",
+          "background_theme": "ocean"
+        },
+        {
+          "id": "r5",
+          "title": "Hermes",
+          "description": "Fast-talking, curious and endlessly adaptable. You connect people, spot shortcuts and turn travel into a lifestyle.",
+          "personality_tag": "hermes",
+          "background_theme": "ice"
+        },
+        {
+          "id": "r6",
+          "title": "Hades",
+          "description": "Private, deeply loyal and quietly powerful. You dislike drama, value fairness and keep your own counsel.",
+          "personality_tag": "hades",
+          "background_theme": "mystic"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "A crisis hits Mount Olympus. What is your first instinct?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Map out the smartest strategy before acting.",
+              "personality_tags": ["athena"]
+            },
+            {
+              "id": "b",
+              "text": "Meet the challenge head-on with full force.",
+              "personality_tags": ["poseidon"]
+            },
+            {
+              "id": "c",
+              "text": "Gather intel fast and negotiate a clever way out.",
+              "personality_tags": ["hermes"]
+            },
+            {
+              "id": "d",
+              "text": "Protect my own domain and wait for the dust to settle.",
+              "personality_tags": ["hades"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q2",
+          "question": "Choose your ideal weekend.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Live music, sunny patios and creative projects.",
+              "personality_tags": ["apollo"]
+            },
+            {
+              "id": "b",
+              "text": "A solo trail hike under clear stars.",
+              "personality_tags": ["artemis"]
+            },
+            {
+              "id": "c",
+              "text": "By the coast where the waves are loud.",
+              "personality_tags": ["poseidon"]
+            },
+            {
+              "id": "d",
+              "text": "A good book, chess or learning something new.",
+              "personality_tags": ["athena"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q3",
+          "question": "Pick a mythic symbol.",
+          "options": [
+            {
+              "id": "a",
+              "text": "The owl of wisdom.",
+              "personality_tags": ["athena"]
+            },
+            {
+              "id": "b",
+              "text": "The golden lyre.",
+              "personality_tags": ["apollo"]
+            },
+            {
+              "id": "c",
+              "text": "The silver bow.",
+              "personality_tags": ["artemis"]
+            },
+            {
+              "id": "d",
+              "text": "The winged sandals.",
+              "personality_tags": ["hermes"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q4",
+          "question": "What annoys you most in other people?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Broken oaths and loud arrogance.",
+              "personality_tags": ["hades"]
+            },
+            {
+              "id": "b",
+              "text": "Reckless decisions made without thinking.",
+              "personality_tags": ["athena"]
+            },
+            {
+              "id": "c",
+              "text": "People trying to control my freedom.",
+              "personality_tags": ["artemis"]
+            },
+            {
+              "id": "d",
+              "text": "Endless hesitation and boring routines.",
+              "personality_tags": ["hermes"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q5",
+          "question": "What role do you naturally play in a friend group?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The mood-lifter with the best playlist.",
+              "personality_tags": ["apollo"]
+            },
+            {
+              "id": "b",
+              "text": "The connector who knows everyone in town.",
+              "personality_tags": ["hermes"]
+            },
+            {
+              "id": "c",
+              "text": "The quiet confidant who gives honest advice.",
+              "personality_tags": ["hades"]
+            },
+            {
+              "id": "d",
+              "text": "The bold one who turns a small plan into an adventure.",
+              "personality_tags": ["poseidon"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q6",
+          "question": "Which time of day feels most like you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Bright midday sun.",
+              "personality_tags": ["apollo"]
+            },
+            {
+              "id": "b",
+              "text": "Crisp moonlight.",
+              "personality_tags": ["artemis"]
+            },
+            {
+              "id": "c",
+              "text": "Quiet midnight.",
+              "personality_tags": ["hades"]
+            },
+            {
+              "id": "d",
+              "text": "Golden hour before a storm.",
+              "personality_tags": ["poseidon"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q7",
+          "question": "What gift would you grant a mortal hero?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Unshakable clarity of mind.",
+              "personality_tags": ["athena"]
+            },
+            {
+              "id": "b",
+              "text": "Luck, speed and silver-tongued charm.",
+              "personality_tags": ["hermes"]
+            },
+            {
+              "id": "c",
+              "text": "Fearless independence and sharp instincts.",
+              "personality_tags": ["artemis"]
+            },
+            {
+              "id": "d",
+              "text": "Patience and command over hidden riches.",
+              "personality_tags": ["hades"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        }
+      ]
+    },
+    {
+      "slug": "es-que-dios-griego-eres-test",
+      "title": "¿Qué Dios Griego Eres? Test de Personalidad",
+      "description": "¿Atenea, Apolo, Artemisa, Poseidón, Hermes o Hades? Haz este test de personalidad de dioses griegos y descubre qué deidad del Olimpo guía tu carácter.",
+      "quiz_type": "personality",
+      "difficulty": "easy",
+      "language": "es",
+      "category": "culture",
+      "tags": ["dios griego", "mitologia griega", "test de personalidad", "olimpo"],
+      "estimated_minutes": 3,
+      "results": [
+        {
+          "id": "r1",
+          "title": "Atenea",
+          "description": "Estratégica, lúcida y serena bajo presión. Ganas partidas y debates tres jugadas antes que el resto.",
+          "personality_tag": "athena",
+          "background_theme": "stars"
+        },
+        {
+          "id": "r2",
+          "title": "Apolo",
+          "description": "Creativo, luminoso y guiado por la belleza y la verdad. Llevas música, calidez y exigencia a donde vas.",
+          "personality_tag": "apollo",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r3",
+          "title": "Artemisa",
+          "description": "Independiente, enfocada y protectora con los tuyos. Confías en tu propio pulso y nunca sigues a la multitud.",
+          "personality_tag": "artemis",
+          "background_theme": "forest"
+        },
+        {
+          "id": "r4",
+          "title": "Poseidón",
+          "description": "Apasionado, inquieto y magnético. Como el mar, puedes ser calma absoluta o una tormenta imparable.",
+          "personality_tag": "poseidon",
+          "background_theme": "ocean"
+        },
+        {
+          "id": "r5",
+          "title": "Hermes",
+          "description": "Ágil, curioso e infinitamente adaptable. Conectas personas, encuentras atajos y disfrutas cada viaje.",
+          "personality_tag": "hermes",
+          "background_theme": "ice"
+        },
+        {
+          "id": "r6",
+          "title": "Hades",
+          "description": "Reservado, leal y de poder silencioso. Evitas el drama, valoras la justicia y confías en tu propio criterio.",
+          "personality_tag": "hades",
+          "background_theme": "mystic"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Estalla una crisis en el Olimpo. ¿Cuál es tu primer instinto?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Trazar la estrategia más inteligente antes de actuar.",
+              "personality_tags": ["athena"]
+            },
+            {
+              "id": "b",
+              "text": "Enfrentar el problema de frente con toda mi fuerza.",
+              "personality_tags": ["poseidon"]
+            },
+            {
+              "id": "c",
+              "text": "Reunir información rápido y negociar una salida astuta.",
+              "personality_tags": ["hermes"]
+            },
+            {
+              "id": "d",
+              "text": "Proteger mi territorio y esperar a que pase el ruido.",
+              "personality_tags": ["hades"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q2",
+          "question": "Elige tu fin de semana ideal.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Música en vivo, sol y proyectos creativos.",
+              "personality_tags": ["apollo"]
+            },
+            {
+              "id": "b",
+              "text": "Una caminata por el bosque bajo las estrellas.",
+              "personality_tags": ["artemis"]
+            },
+            {
+              "id": "c",
+              "text": "En la costa escuchando romper las olas.",
+              "personality_tags": ["poseidon"]
+            },
+            {
+              "id": "d",
+              "text": "Un buen libro, ajedrez o aprender algo nuevo.",
+              "personality_tags": ["athena"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q3",
+          "question": "Elige un símbolo mítico.",
+          "options": [
+            {
+              "id": "a",
+              "text": "La lechuza de la sabiduría.",
+              "personality_tags": ["athena"]
+            },
+            {
+              "id": "b",
+              "text": "La lira dorada.",
+              "personality_tags": ["apollo"]
+            },
+            {
+              "id": "c",
+              "text": "El arco de plata.",
+              "personality_tags": ["artemis"]
+            },
+            {
+              "id": "d",
+              "text": "Las sandalias aladas.",
+              "personality_tags": ["hermes"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q4",
+          "question": "¿Qué te molesta más de los demás?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Promesas rotas y arrogancia ruidosa.",
+              "personality_tags": ["hades"]
+            },
+            {
+              "id": "b",
+              "text": "Decisiones impulsivas sin pensar.",
+              "personality_tags": ["athena"]
+            },
+            {
+              "id": "c",
+              "text": "Que intenten controlar mi libertad.",
+              "personality_tags": ["artemis"]
+            },
+            {
+              "id": "d",
+              "text": "Dudar eternamente y caer en la rutina.",
+              "personality_tags": ["hermes"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q5",
+          "question": "¿Qué papel cumples de forma natural en tu grupo de amigos?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Quien anima el ambiente con la mejor música.",
+              "personality_tags": ["apollo"]
+            },
+            {
+              "id": "b",
+              "text": "Quien conecta a todos y conoce cada plan.",
+              "personality_tags": ["hermes"]
+            },
+            {
+              "id": "c",
+              "text": "El confidente sereno que da consejos honestos.",
+              "personality_tags": ["hades"]
+            },
+            {
+              "id": "d",
+              "text": "Quien convierte un plan sencillo en aventura.",
+              "personality_tags": ["poseidon"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q6",
+          "question": "¿Qué momento del día se parece más a ti?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mediodía soleado.",
+              "personality_tags": ["apollo"]
+            },
+            {
+              "id": "b",
+              "text": "Noche clara de luna.",
+              "personality_tags": ["artemis"]
+            },
+            {
+              "id": "c",
+              "text": "Medianoche tranquila.",
+              "personality_tags": ["hades"]
+            },
+            {
+              "id": "d",
+              "text": "Atardecer antes de una tormenta.",
+              "personality_tags": ["poseidon"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q7",
+          "question": "¿Qué don le darías a un héroe mortal?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Claridad mental inquebrantable.",
+              "personality_tags": ["athena"]
+            },
+            {
+              "id": "b",
+              "text": "Suerte, velocidad e ingenio al hablar.",
+              "personality_tags": ["hermes"]
+            },
+            {
+              "id": "c",
+              "text": "Independencia valiente e instinto certero.",
+              "personality_tags": ["artemis"]
+            },
+            {
+              "id": "d",
+              "text": "Paciencia y dominio de tesoros ocultos.",
+              "personality_tags": ["hades"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        }
+      ]
+    },
+    {
+      "slug": "en-lord-of-the-rings-personality-quiz",
+      "title": "Lord of the Rings Personality Quiz: Which Character Are You?",
+      "description": "Aragorn, Gandalf, Frodo, Samwise, Legolas or Galadriel? Answer seven Middle-earth questions to find your Lord of the Rings personality match.",
+      "quiz_type": "personality",
+      "difficulty": "easy",
+      "language": "en",
+      "category": "movies-tv",
+      "tags": [
+        "lord of the rings personality quiz",
+        "lotr personality quiz",
+        "tolkien",
+        "personality quiz"
+      ],
+      "estimated_minutes": 3,
+      "results": [
+        {
+          "id": "r1",
+          "title": "Aragorn",
+          "description": "Humble, courageous and ready to carry responsibility when nobody else will. You lead by example, not ego.",
+          "personality_tag": "aragorn",
+          "background_theme": "forest"
+        },
+        {
+          "id": "r2",
+          "title": "Gandalf",
+          "description": "Wise, patient and always arriving right on time. You see potential in small acts of kindness that others miss.",
+          "personality_tag": "gandalf",
+          "background_theme": "stars"
+        },
+        {
+          "id": "r3",
+          "title": "Frodo Baggins",
+          "description": "Thoughtful, empathetic and quietly brave. You would rather enjoy peace, yet you step up when duty calls.",
+          "personality_tag": "frodo",
+          "background_theme": "mystic"
+        },
+        {
+          "id": "r4",
+          "title": "Samwise Gamgee",
+          "description": "The heart of the Fellowship. Steadfast, warm and fiercely loyal — nobody gets left behind on your watch.",
+          "personality_tag": "samwise",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r5",
+          "title": "Legolas",
+          "description": "Keen-eyed, composed and agile. You spot trouble from afar and stay cool when the battle turns chaotic.",
+          "personality_tag": "legolas",
+          "background_theme": "ice"
+        },
+        {
+          "id": "r6",
+          "title": "Galadriel",
+          "description": "Perceptive, regal and strong-willed. You read people effortlessly and hold firm against temptation.",
+          "personality_tag": "galadriel",
+          "background_theme": "ocean"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Where in Middle-earth would you feel most at home?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A cozy garden in the Shire.",
+              "personality_tags": ["samwise"]
+            },
+            {
+              "id": "b",
+              "text": "The golden woods of Lothlórien.",
+              "personality_tags": ["galadriel"]
+            },
+            {
+              "id": "c",
+              "text": "The wild trails of the North.",
+              "personality_tags": ["aragorn"]
+            },
+            {
+              "id": "d",
+              "text": "On the open road between kingdoms.",
+              "personality_tags": ["gandalf"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q2",
+          "question": "The Council of Elrond falls into argument. You…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Step forward quietly and volunteer to carry the burden.",
+              "personality_tags": ["frodo"]
+            },
+            {
+              "id": "b",
+              "text": "Pledge your sword to protect whoever takes the mission.",
+              "personality_tags": ["aragorn"]
+            },
+            {
+              "id": "c",
+              "text": "Remind everyone of the bigger picture.",
+              "personality_tags": ["gandalf"]
+            },
+            {
+              "id": "d",
+              "text": "Stay watchful and ready to move as soon as a plan is set.",
+              "personality_tags": ["legolas"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q3",
+          "question": "What keeps you going on the hardest days?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Loyalty to the people walking beside me.",
+              "personality_tags": ["samwise"]
+            },
+            {
+              "id": "b",
+              "text": "Knowing that finishing the task protects home.",
+              "personality_tags": ["frodo"]
+            },
+            {
+              "id": "c",
+              "text": "Clarity of purpose and inner discipline.",
+              "personality_tags": ["galadriel"]
+            },
+            {
+              "id": "d",
+              "text": "Trust in my skills and a light step.",
+              "personality_tags": ["legolas"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q4",
+          "question": "Pick a gift from Lothlórien.",
+          "options": [
+            {
+              "id": "a",
+              "text": "The Phial of Galadriel — light in dark places.",
+              "personality_tags": ["frodo"]
+            },
+            {
+              "id": "b",
+              "text": "A finely crafted bow.",
+              "personality_tags": ["legolas"]
+            },
+            {
+              "id": "c",
+              "text": "A box of earth and seeds to make things grow.",
+              "personality_tags": ["samwise"]
+            },
+            {
+              "id": "d",
+              "text": "A brooch binding you to your destiny.",
+              "personality_tags": ["aragorn"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q5",
+          "question": "How do you approach a big decision?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Weigh wisdom, history and the long-term echo.",
+              "personality_tags": ["gandalf"]
+            },
+            {
+              "id": "b",
+              "text": "Look straight into the truth, even when it is hard.",
+              "personality_tags": ["galadriel"]
+            },
+            {
+              "id": "c",
+              "text": "Do what is right for the people counting on me.",
+              "personality_tags": ["aragorn"]
+            },
+            {
+              "id": "d",
+              "text": "Focus on the next honest step right in front of me.",
+              "personality_tags": ["samwise"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q6",
+          "question": "Which moment from the journey speaks to you most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Holding the bridge so friends can escape.",
+              "personality_tags": ["gandalf"]
+            },
+            {
+              "id": "b",
+              "text": "Turning an unlikely rival into a lifelong friend.",
+              "personality_tags": ["legolas"]
+            },
+            {
+              "id": "c",
+              "text": "Showing mercy when anger would be easier.",
+              "personality_tags": ["frodo"]
+            },
+            {
+              "id": "d",
+              "text": "Passing a test of power without losing yourself.",
+              "personality_tags": ["galadriel"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q7",
+          "question": "What would people remember you for in the Red Book?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Never giving up on a friend.",
+              "personality_tags": ["samwise"]
+            },
+            {
+              "id": "b",
+              "text": "Restoring hope when all looked lost.",
+              "personality_tags": ["aragorn"]
+            },
+            {
+              "id": "c",
+              "text": "Sparking courage in unexpected heroes.",
+              "personality_tags": ["gandalf"]
+            },
+            {
+              "id": "d",
+              "text": "Grace and loyalty through every battle.",
+              "personality_tags": ["legolas"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        }
+      ]
+    },
+    {
+      "slug": "es-test-de-personalidad-el-senor-de-los-anillos",
+      "title": "Test de Personalidad de El Señor de los Anillos: ¿Qué Personaje Eres?",
+      "description": "¿Aragorn, Gandalf, Frodo, Sam, Legolas o Galadriel? Responde siete preguntas de la Tierra Media y descubre qué personaje de El Señor de los Anillos eres.",
+      "quiz_type": "personality",
+      "difficulty": "easy",
+      "language": "es",
+      "category": "movies-tv",
+      "tags": ["el senor de los anillos", "test de personalidad", "tierra media", "tolkien"],
+      "estimated_minutes": 3,
+      "results": [
+        {
+          "id": "r1",
+          "title": "Aragorn",
+          "description": "Humilde, valiente y dispuesto a asumir la responsabilidad cuando hace falta. Lideras con el ejemplo, no con ego.",
+          "personality_tag": "aragorn",
+          "background_theme": "forest"
+        },
+        {
+          "id": "r2",
+          "title": "Gandalf",
+          "description": "Sabio, paciente y siempre puntual. Ves valor en los pequeños gestos que otros pasan por alto.",
+          "personality_tag": "gandalf",
+          "background_theme": "stars"
+        },
+        {
+          "id": "r3",
+          "title": "Frodo Bolsón",
+          "description": "Reflexivo, empático y de valentía silenciosa. Prefieres la calma, pero das el paso cuando el deber llama.",
+          "personality_tag": "frodo",
+          "background_theme": "mystic"
+        },
+        {
+          "id": "r4",
+          "title": "Samsagaz Gamyi",
+          "description": "El corazón de la Comunidad. Firme, cálido y leal hasta el final: contigo nadie se queda atrás.",
+          "personality_tag": "samwise",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r5",
+          "title": "Legolas",
+          "description": "Agudo, sereno y ágil. Detectas el peligro a distancia y mantienes la calma cuando todo se acelera.",
+          "personality_tag": "legolas",
+          "background_theme": "ice"
+        },
+        {
+          "id": "r6",
+          "title": "Galadriel",
+          "description": "Perceptiva, serena y de voluntad firme. Lees a las personas con facilidad y te mantienes fiel a tus principios.",
+          "personality_tag": "galadriel",
+          "background_theme": "ocean"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "¿En qué rincón de la Tierra Media te sentirías más en casa?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Un jardín acogedor en La Comarca.",
+              "personality_tags": ["samwise"]
+            },
+            {
+              "id": "b",
+              "text": "Los bosques dorados de Lothlórien.",
+              "personality_tags": ["galadriel"]
+            },
+            {
+              "id": "c",
+              "text": "Los senderos salvajes del Norte.",
+              "personality_tags": ["aragorn"]
+            },
+            {
+              "id": "d",
+              "text": "En el camino abierto entre reinos.",
+              "personality_tags": ["gandalf"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q2",
+          "question": "El Concilio de Elrond se enreda en discusiones. Tú…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Das un paso al frente y te ofreces a llevar la carga.",
+              "personality_tags": ["frodo"]
+            },
+            {
+              "id": "b",
+              "text": "Pones tu espada al servicio de quien tome la misión.",
+              "personality_tags": ["aragorn"]
+            },
+            {
+              "id": "c",
+              "text": "Recuerdas a todos el panorama completo.",
+              "personality_tags": ["gandalf"]
+            },
+            {
+              "id": "d",
+              "text": "Permaneces atento y listo para partir en cuanto haya plan.",
+              "personality_tags": ["legolas"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q3",
+          "question": "¿Qué te mantiene en pie en los días más difíciles?",
+          "options": [
+            {
+              "id": "a",
+              "text": "La lealtad hacia quienes caminan a mi lado.",
+              "personality_tags": ["samwise"]
+            },
+            {
+              "id": "b",
+              "text": "Saber que cumplir la tarea protege mi hogar.",
+              "personality_tags": ["frodo"]
+            },
+            {
+              "id": "c",
+              "text": "Claridad de propósito y disciplina interior.",
+              "personality_tags": ["galadriel"]
+            },
+            {
+              "id": "d",
+              "text": "Confianza en mis habilidades y mente despejada.",
+              "personality_tags": ["legolas"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q4",
+          "question": "Elige un regalo de Lothlórien.",
+          "options": [
+            {
+              "id": "a",
+              "text": "El frasco de Galadriel: luz en la oscuridad.",
+              "personality_tags": ["frodo"]
+            },
+            {
+              "id": "b",
+              "text": "Un arco de precisión impecable.",
+              "personality_tags": ["legolas"]
+            },
+            {
+              "id": "c",
+              "text": "Una caja con tierra y semillas para hacer florecer la vida.",
+              "personality_tags": ["samwise"]
+            },
+            {
+              "id": "d",
+              "text": "Un broche ligado a tu destino.",
+              "personality_tags": ["aragorn"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q5",
+          "question": "¿Cómo enfrentas una gran decisión?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sopesando la sabiduría y las consecuencias a largo plazo.",
+              "personality_tags": ["gandalf"]
+            },
+            {
+              "id": "b",
+              "text": "Mirando de frente la verdad, aunque sea difícil.",
+              "personality_tags": ["galadriel"]
+            },
+            {
+              "id": "c",
+              "text": "Haciendo lo correcto por quienes dependen de mí.",
+              "personality_tags": ["aragorn"]
+            },
+            {
+              "id": "d",
+              "text": "Enfocándome en el siguiente paso honesto.",
+              "personality_tags": ["samwise"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q6",
+          "question": "¿Qué momento del viaje te representa más?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sostener el puente para que mis amigos escapen.",
+              "personality_tags": ["gandalf"]
+            },
+            {
+              "id": "b",
+              "text": "Convertir a un rival improbable en amigo de por vida.",
+              "personality_tags": ["legolas"]
+            },
+            {
+              "id": "c",
+              "text": "Mostrar compasión cuando la ira sería más fácil.",
+              "personality_tags": ["frodo"]
+            },
+            {
+              "id": "d",
+              "text": "Superar una prueba de poder sin perderte a ti mismo.",
+              "personality_tags": ["galadriel"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q7",
+          "question": "¿Por qué te recordarían en el Libro Rojo?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nunca rendirme con un amigo.",
+              "personality_tags": ["samwise"]
+            },
+            {
+              "id": "b",
+              "text": "Devolver la esperanza cuando todo parecía perdido.",
+              "personality_tags": ["aragorn"]
+            },
+            {
+              "id": "c",
+              "text": "Despertar coraje en héroes inesperados.",
+              "personality_tags": ["gandalf"]
+            },
+            {
+              "id": "d",
+              "text": "Templanza y lealtad en cada batalla.",
+              "personality_tags": ["legolas"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        }
+      ]
+    },
+    {
+      "slug": "en-which-hunger-games-character-am-i-quiz",
+      "title": "Which Hunger Games Character Am I? Personality Quiz",
+      "description": "Katniss, Peeta, Haymitch, Finnick, Effie or Johanna? Answer seven Panem scenarios to find out which Hunger Games character matches your survival instincts.",
+      "quiz_type": "personality",
+      "difficulty": "easy",
+      "language": "en",
+      "category": "movies-tv",
+      "tags": [
+        "which hunger games character am i quiz",
+        "hunger games",
+        "personality quiz",
+        "panem"
+      ],
+      "estimated_minutes": 3,
+      "results": [
+        {
+          "id": "r1",
+          "title": "Katniss Everdeen",
+          "description": "Fiercely protective, resourceful and allergic to fake smiles. You step up for the people you love without hesitation.",
+          "personality_tag": "katniss",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r2",
+          "title": "Peeta Mellark",
+          "description": "Warm, articulate and far stronger than people realize. You read a room effortlessly and hold onto your humanity.",
+          "personality_tag": "peeta",
+          "background_theme": "stars"
+        },
+        {
+          "id": "r3",
+          "title": "Haymitch Abernathy",
+          "description": "Sarcastic, sharp-minded and brutally realistic. Beneath the dry humor, you are a brilliant strategist who cares deeply.",
+          "personality_tag": "haymitch",
+          "background_theme": "mystic"
+        },
+        {
+          "id": "r4",
+          "title": "Finnick Odair",
+          "description": "Charming, athletic and unexpectedly devoted. You know how to play the spotlight while guarding what truly matters.",
+          "personality_tag": "finnick",
+          "background_theme": "ocean"
+        },
+        {
+          "id": "r5",
+          "title": "Effie Trinket",
+          "description": "Organized, expressive and unforgettable. You love presentation and manners, yet you grow fiercely loyal to your team.",
+          "personality_tag": "effie",
+          "background_theme": "ice"
+        },
+        {
+          "id": "r6",
+          "title": "Johanna Mason",
+          "description": "Blunt, fearless and impossible to intimidate. You say what everyone else is afraid to say and never back down.",
+          "personality_tag": "johanna",
+          "background_theme": "forest"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "You have 60 seconds at the Cornucopia. What is your move?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Grab a backpack and a bow, then vanish into the trees.",
+              "personality_tags": ["katniss"]
+            },
+            {
+              "id": "b",
+              "text": "Secure a weapon and team up with the smartest ally.",
+              "personality_tags": ["finnick"]
+            },
+            {
+              "id": "c",
+              "text": "Avoid the bloodbath and blend into the terrain.",
+              "personality_tags": ["peeta"]
+            },
+            {
+              "id": "d",
+              "text": "Let them underestimate me until it is too late.",
+              "personality_tags": ["johanna"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q2",
+          "question": "Caesar Flickerman hands you the interview mic. You…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Win the whole audience over with charm and sincerity.",
+              "personality_tags": ["peeta"]
+            },
+            {
+              "id": "b",
+              "text": "Deliver a polished, dazzling entrance nobody forgets.",
+              "personality_tags": ["effie"]
+            },
+            {
+              "id": "c",
+              "text": "Call out the whole unfair system on live TV.",
+              "personality_tags": ["johanna"]
+            },
+            {
+              "id": "d",
+              "text": "Keep it short and let my actions speak later.",
+              "personality_tags": ["katniss"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q3",
+          "question": "How do you win sponsors in the Capitol?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Play the political angle behind the scenes.",
+              "personality_tags": ["haymitch"]
+            },
+            {
+              "id": "b",
+              "text": "Effortless charisma paired with real skill.",
+              "personality_tags": ["finnick"]
+            },
+            {
+              "id": "c",
+              "text": "Impeccable schedule, styling and storytelling.",
+              "personality_tags": ["effie"]
+            },
+            {
+              "id": "d",
+              "text": "Genuine kindness that stands out from the noise.",
+              "personality_tags": ["peeta"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q4",
+          "question": "What is your strongest survival skill?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Self-reliance, sharp instincts and aim.",
+              "personality_tags": ["katniss"]
+            },
+            {
+              "id": "b",
+              "text": "Reading people’s traps before they spring them.",
+              "personality_tags": ["haymitch"]
+            },
+            {
+              "id": "c",
+              "text": "Persuasion, patience and steady calm.",
+              "personality_tags": ["peeta"]
+            },
+            {
+              "id": "d",
+              "text": "Speed, adaptability and knowing secrets.",
+              "personality_tags": ["finnick"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q5",
+          "question": "A friend is put in danger by an unfair rule. You…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Step in immediately — no discussion.",
+              "personality_tags": ["katniss"]
+            },
+            {
+              "id": "b",
+              "text": "Find the loophole that breaks the rule from inside.",
+              "personality_tags": ["haymitch"]
+            },
+            {
+              "id": "c",
+              "text": "Confront the people in charge head-on.",
+              "personality_tags": ["johanna"]
+            },
+            {
+              "id": "d",
+              "text": "Rally every ally and resource to help them.",
+              "personality_tags": ["effie"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q6",
+          "question": "Pick a district vibe that suits you.",
+          "options": [
+            {
+              "id": "a",
+              "text": "District 4 — ocean breeze and open water.",
+              "personality_tags": ["finnick"]
+            },
+            {
+              "id": "b",
+              "text": "District 7 — tall pines and raw grit.",
+              "personality_tags": ["johanna"]
+            },
+            {
+              "id": "c",
+              "text": "The Capitol — fashion, schedules and spectacle.",
+              "personality_tags": ["effie"]
+            },
+            {
+              "id": "d",
+              "text": "District 12 — quiet woods beyond the fence.",
+              "personality_tags": ["katniss"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q7",
+          "question": "What is your biggest flaw?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cynicism when I have seen too much.",
+              "personality_tags": ["haymitch"]
+            },
+            {
+              "id": "b",
+              "text": "Obsessing over small details and etiquette.",
+              "personality_tags": ["effie"]
+            },
+            {
+              "id": "c",
+              "text": "A sharp temper that flares fast.",
+              "personality_tags": ["johanna"]
+            },
+            {
+              "id": "d",
+              "text": "Putting others first even when it costs me.",
+              "personality_tags": ["peeta"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        }
+      ]
+    },
+    {
+      "slug": "es-que-personaje-de-los-juegos-del-hambre-soy",
+      "title": "¿Qué Personaje de Los Juegos del Hambre Soy?",
+      "description": "¿Katniss, Peeta, Haymitch, Finnick, Effie o Johanna? Responde siete escenarios en Panem y descubre qué personaje de Los Juegos del Hambre se parece más a ti.",
+      "quiz_type": "personality",
+      "difficulty": "easy",
+      "language": "es",
+      "category": "movies-tv",
+      "tags": ["los juegos del hambre", "test de personalidad", "katniss", "panem"],
+      "estimated_minutes": 3,
+      "results": [
+        {
+          "id": "r1",
+          "title": "Katniss Everdeen",
+          "description": "Ferozmente protectora, resolutiva y alérgica a la hipocresía. Das la cara por los tuyos sin pensarlo dos veces.",
+          "personality_tag": "katniss",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r2",
+          "title": "Peeta Mellark",
+          "description": "Cálido, elocuente y mucho más fuerte de lo que parece. Lees bien a las personas y nunca pierdes tu humanidad.",
+          "personality_tag": "peeta",
+          "background_theme": "stars"
+        },
+        {
+          "id": "r3",
+          "title": "Haymitch Abernathy",
+          "description": "Sarcástico, agudo y realista. Detrás del humor ácido eres un estratega brillante que se preocupa de verdad.",
+          "personality_tag": "haymitch",
+          "background_theme": "mystic"
+        },
+        {
+          "id": "r4",
+          "title": "Finnick Odair",
+          "description": "Carismático, ágil y profundamente leal. Sabes manejarte bajo los focos sin descuidar lo que de verdad importa.",
+          "personality_tag": "finnick",
+          "background_theme": "ocean"
+        },
+        {
+          "id": "r5",
+          "title": "Effie Trinket",
+          "description": "Organizada, expresiva e inolvidable. Cuidas cada detalle y el estilo, pero acabas siendo leal a muerte con tu equipo.",
+          "personality_tag": "effie",
+          "background_theme": "ice"
+        },
+        {
+          "id": "r6",
+          "title": "Johanna Mason",
+          "description": "Directa, valiente e imposible de intimidar. Dices lo que otros callan y jamás retrocedes.",
+          "personality_tag": "johanna",
+          "background_theme": "forest"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Tienes 60 segundos en la Cornucopia. ¿Cuál es tu jugada?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tomar una mochila y un arco, y desaparecer en el bosque.",
+              "personality_tags": ["katniss"]
+            },
+            {
+              "id": "b",
+              "text": "Asegurar un arma y aliarme con el compañero más listo.",
+              "personality_tags": ["finnick"]
+            },
+            {
+              "id": "c",
+              "text": "Evitar el caos inicial y camuflarme en el entorno.",
+              "personality_tags": ["peeta"]
+            },
+            {
+              "id": "d",
+              "text": "Dejar que me subestimen hasta que sea demasiado tarde.",
+              "personality_tags": ["johanna"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q2",
+          "question": "Caesar Flickerman te pasa el micrófono en la entrevista. Tú…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Me gano al público con simpatía y sinceridad.",
+              "personality_tags": ["peeta"]
+            },
+            {
+              "id": "b",
+              "text": "Hago una entrada impecable y deslumbrante.",
+              "personality_tags": ["effie"]
+            },
+            {
+              "id": "c",
+              "text": "Señalo sin filtros lo injusto del sistema en vivo.",
+              "personality_tags": ["johanna"]
+            },
+            {
+              "id": "d",
+              "text": "Hablo poco y dejo que hablen mis actos.",
+              "personality_tags": ["katniss"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q3",
+          "question": "¿Cómo te ganarías patrocinadores en el Capitolio?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Moviendo los hilos estratégicos tras bambalinas.",
+              "personality_tags": ["haymitch"]
+            },
+            {
+              "id": "b",
+              "text": "Carisma natural respaldado por talento real.",
+              "personality_tags": ["finnick"]
+            },
+            {
+              "id": "c",
+              "text": "Agenda impecable, estilo y una gran historia.",
+              "personality_tags": ["effie"]
+            },
+            {
+              "id": "d",
+              "text": "Nobleza genuina que destaca entre tanto ruido.",
+              "personality_tags": ["peeta"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q4",
+          "question": "¿Cuál es tu mayor habilidad de supervivencia?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Autosuficiencia, instinto agudo y puntería.",
+              "personality_tags": ["katniss"]
+            },
+            {
+              "id": "b",
+              "text": "Anticipar las trampas ajenas antes de que salten.",
+              "personality_tags": ["haymitch"]
+            },
+            {
+              "id": "c",
+              "text": "Persuasión, paciencia y calma constante.",
+              "personality_tags": ["peeta"]
+            },
+            {
+              "id": "d",
+              "text": "Rapidez, adaptación y saber escuchar secretos.",
+              "personality_tags": ["finnick"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q5",
+          "question": "Una regla injusta pone en peligro a un amigo. Tú…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Intervengo al instante, sin dudarlo.",
+              "personality_tags": ["katniss"]
+            },
+            {
+              "id": "b",
+              "text": "Busco el vacío que rompe la regla desde dentro.",
+              "personality_tags": ["haymitch"]
+            },
+            {
+              "id": "c",
+              "text": "Enfrento directamente a quienes pusieron la regla.",
+              "personality_tags": ["johanna"]
+            },
+            {
+              "id": "d",
+              "text": "Movilizo todos los recursos y aliados posibles.",
+              "personality_tags": ["effie"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q6",
+          "question": "Elige un ambiente de distrito que encaje contigo.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Distrito 4: brisa marina y mar abierto.",
+              "personality_tags": ["finnick"]
+            },
+            {
+              "id": "b",
+              "text": "Distrito 7: bosques altos y carácter firme.",
+              "personality_tags": ["johanna"]
+            },
+            {
+              "id": "c",
+              "text": "El Capitolio: moda, agenda y espectáculo.",
+              "personality_tags": ["effie"]
+            },
+            {
+              "id": "d",
+              "text": "Distrito 12: bosques tranquilos más allá de la valla.",
+              "personality_tags": ["katniss"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q7",
+          "question": "¿Cuál dirías que es tu mayor defecto?",
+          "options": [
+            {
+              "id": "a",
+              "text": "El cinismo cuando ya he visto demasiado.",
+              "personality_tags": ["haymitch"]
+            },
+            {
+              "id": "b",
+              "text": "Obsesionarme con los detalles y las formas.",
+              "personality_tags": ["effie"]
+            },
+            {
+              "id": "c",
+              "text": "Un carácter explosivo que salta rápido.",
+              "personality_tags": ["johanna"]
+            },
+            {
+              "id": "d",
+              "text": "Poner a los demás primero aunque me cueste.",
+              "personality_tags": ["peeta"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        }
+      ]
+    },
+    {
+      "slug": "en-which-marvel-character-are-you-quiz",
+      "title": "Which Marvel Character Are You? Personality Quiz",
+      "description": "Spider-Man, Iron Man, Captain America, Black Widow, Doctor Strange or Thor? Take this Marvel personality quiz to see which Avenger matches you.",
+      "quiz_type": "personality",
+      "difficulty": "easy",
+      "language": "en",
+      "category": "movies-tv",
+      "tags": [
+        "which marvel character are you quiz",
+        "marvel personality quiz",
+        "avengers",
+        "marvel"
+      ],
+      "estimated_minutes": 3,
+      "results": [
+        {
+          "id": "r1",
+          "title": "Spider-Man",
+          "description": "Quick-witted, earnest and always trying to do the right thing. You juggle a hundred responsibilities with humor and heart.",
+          "personality_tag": "spider-man",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r2",
+          "title": "Iron Man",
+          "description": "Inventive, bold and allergic to boring solutions. You hide a deeply protective streak behind sharp sarcasm.",
+          "personality_tag": "iron-man",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r3",
+          "title": "Captain America",
+          "description": "Principled, steady and impossible to rattle. People look to you when the room needs calm direction and backbone.",
+          "personality_tag": "captain-america",
+          "background_theme": "stars"
+        },
+        {
+          "id": "r4",
+          "title": "Black Widow",
+          "description": "Composed, observant and ten steps ahead. You stay cool under pressure and fight fiercely for your chosen family.",
+          "personality_tag": "black-widow",
+          "background_theme": "mystic"
+        },
+        {
+          "id": "r5",
+          "title": "Doctor Strange",
+          "description": "Analytical, curious and focused on the big picture. You love mastering complex systems and spotting hidden outcomes.",
+          "personality_tag": "doctor-strange",
+          "background_theme": "ice"
+        },
+        {
+          "id": "r6",
+          "title": "Thor",
+          "description": "Warm-hearted, fearless and larger than life. You charge into challenges with optimism and celebrate loudly with friends.",
+          "personality_tag": "thor",
+          "background_theme": "ocean"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "An alien portal opens above the city. What is your first move?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Scan the energy signature and improvise a tech fix.",
+              "personality_tags": ["iron-man"]
+            },
+            {
+              "id": "b",
+              "text": "Coordinate the team and get civilians to safety.",
+              "personality_tags": ["captain-america"]
+            },
+            {
+              "id": "c",
+              "text": "Check the mystic repercussions and seal the rift.",
+              "personality_tags": ["doctor-strange"]
+            },
+            {
+              "id": "d",
+              "text": "Leap straight in and draw the enemy’s fire.",
+              "personality_tags": ["thor"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q2",
+          "question": "What is your signature superpower in real life?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cracking a joke right when tension peaks.",
+              "personality_tags": ["spider-man"]
+            },
+            {
+              "id": "b",
+              "text": "Reading people’s motives in seconds.",
+              "personality_tags": ["black-widow"]
+            },
+            {
+              "id": "c",
+              "text": "Building a smarter shortcut from scratch.",
+              "personality_tags": ["iron-man"]
+            },
+            {
+              "id": "d",
+              "text": "Never backing down from my values.",
+              "personality_tags": ["captain-america"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q3",
+          "question": "How do you unwind after saving the day?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A loud feast and stories with friends.",
+              "personality_tags": ["thor"]
+            },
+            {
+              "id": "b",
+              "text": "Pizza on a rooftop and catching up on homework.",
+              "personality_tags": ["spider-man"]
+            },
+            {
+              "id": "c",
+              "text": "Tea and an impossibly dense book.",
+              "personality_tags": ["doctor-strange"]
+            },
+            {
+              "id": "d",
+              "text": "A quiet night off the grid.",
+              "personality_tags": ["black-widow"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q4",
+          "question": "Two teammates start arguing mid-mission. You…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Step between them and refocus everyone on the goal.",
+              "personality_tags": ["captain-america"]
+            },
+            {
+              "id": "b",
+              "text": "Cut through the ego with one calm, surgical sentence.",
+              "personality_tags": ["black-widow"]
+            },
+            {
+              "id": "c",
+              "text": "Try to lighten the mood before punches fly.",
+              "personality_tags": ["spider-man"]
+            },
+            {
+              "id": "d",
+              "text": "Remind them my plan is already working.",
+              "personality_tags": ["iron-man"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q5",
+          "question": "Pick your ideal Marvel base of operations.",
+          "options": [
+            {
+              "id": "a",
+              "text": "The Sanctum Sanctorum in Greenwich Village.",
+              "personality_tags": ["doctor-strange"]
+            },
+            {
+              "id": "b",
+              "text": "A high-tech workshop overlooking the ocean.",
+              "personality_tags": ["iron-man"]
+            },
+            {
+              "id": "c",
+              "text": "New Asgard by the fjords.",
+              "personality_tags": ["thor"]
+            },
+            {
+              "id": "d",
+              "text": "My own neighborhood in Queens.",
+              "personality_tags": ["spider-man"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q6",
+          "question": "What drives you forward the most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Responsibility to help whenever I can.",
+              "personality_tags": ["spider-man"]
+            },
+            {
+              "id": "b",
+              "text": "Protecting reality from unseen threats.",
+              "personality_tags": ["doctor-strange"]
+            },
+            {
+              "id": "c",
+              "text": "Making every choice count for the people I trust.",
+              "personality_tags": ["black-widow"]
+            },
+            {
+              "id": "d",
+              "text": "Standing up to bullies of any size.",
+              "personality_tags": ["captain-america"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q7",
+          "question": "Choose a piece of gear.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Custom nanotech suit.",
+              "personality_tags": ["iron-man"]
+            },
+            {
+              "id": "b",
+              "text": "An enchanted hammer that answers my call.",
+              "personality_tags": ["thor"]
+            },
+            {
+              "id": "c",
+              "text": "Stealth tech and sharp reflexes.",
+              "personality_tags": ["black-widow"]
+            },
+            {
+              "id": "d",
+              "text": "A Sling Ring and a Cloak of Levitation.",
+              "personality_tags": ["doctor-strange"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        }
+      ]
+    },
+    {
+      "slug": "es-que-personaje-de-marvel-eres-test",
+      "title": "¿Qué Personaje de Marvel Eres? Test de Personalidad",
+      "description": "¿Spider-Man, Iron Man, Capitán América, Black Widow, Doctor Strange o Thor? Responde siete preguntas y descubre qué personaje de Marvel eres.",
+      "quiz_type": "personality",
+      "difficulty": "easy",
+      "language": "es",
+      "category": "movies-tv",
+      "tags": ["personaje de marvel", "test de personalidad marvel", "vengadores", "marvel"],
+      "estimated_minutes": 3,
+      "results": [
+        {
+          "id": "r1",
+          "title": "Spider-Man",
+          "description": "Ingenioso, sincero y siempre dispuesto a hacer lo correcto. Haces malabares con mil responsabilidades usando humor y corazón.",
+          "personality_tag": "spider-man",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r2",
+          "title": "Iron Man",
+          "description": "Inventivo, audaz y alérgico a las soluciones aburridas. Detrás del sarcasmo escondes un enorme instinto protector.",
+          "personality_tag": "iron-man",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r3",
+          "title": "Capitán América",
+          "description": "Íntegro, firme e imposible de intimidar. La gente te busca cuando hace falta dirección serena y convicción.",
+          "personality_tag": "captain-america",
+          "background_theme": "stars"
+        },
+        {
+          "id": "r4",
+          "title": "Black Widow",
+          "description": "Serena, observadora y siempre varios pasos adelante. Mantienes la calma bajo presión y proteges a tu familia elegida.",
+          "personality_tag": "black-widow",
+          "background_theme": "mystic"
+        },
+        {
+          "id": "r5",
+          "title": "Doctor Strange",
+          "description": "Analítico, curioso y enfocado en el panorama general. Disfrutas dominar sistemas complejos y ver todos los escenarios.",
+          "personality_tag": "doctor-strange",
+          "background_theme": "ice"
+        },
+        {
+          "id": "r6",
+          "title": "Thor",
+          "description": "Noble, valiente y entusiasta. Entras de lleno en los retos con optimismo y celebras en grande con tus amigos.",
+          "personality_tag": "thor",
+          "background_theme": "ocean"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "Se abre un portal alienígena sobre la ciudad. ¿Cuál es tu primer paso?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Analizar la señal de energía e improvisar una solución tecnológica.",
+              "personality_tags": ["iron-man"]
+            },
+            {
+              "id": "b",
+              "text": "Coordinar al equipo y poner a salvo a los civiles.",
+              "personality_tags": ["captain-america"]
+            },
+            {
+              "id": "c",
+              "text": "Evaluar las consecuencias y sellar la grieta.",
+              "personality_tags": ["doctor-strange"]
+            },
+            {
+              "id": "d",
+              "text": "Lanzarme de frente y atraer el ataque enemigo.",
+              "personality_tags": ["thor"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q2",
+          "question": "¿Cuál es tu verdadero superpoder en la vida diaria?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Soltar un buen chiste en el momento más tenso.",
+              "personality_tags": ["spider-man"]
+            },
+            {
+              "id": "b",
+              "text": "Leer las intenciones de la gente en segundos.",
+              "personality_tags": ["black-widow"]
+            },
+            {
+              "id": "c",
+              "text": "Crear un atajo más inteligente desde cero.",
+              "personality_tags": ["iron-man"]
+            },
+            {
+              "id": "d",
+              "text": "No ceder jamás en mis principios.",
+              "personality_tags": ["captain-america"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q3",
+          "question": "¿Cómo te relajas después de salvar el día?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Un buen banquete y anécdotas con amigos.",
+              "personality_tags": ["thor"]
+            },
+            {
+              "id": "b",
+              "text": "Pizza en una azotea y ponerme al día con mis pendientes.",
+              "personality_tags": ["spider-man"]
+            },
+            {
+              "id": "c",
+              "text": "Té y un libro fascinante y complejo.",
+              "personality_tags": ["doctor-strange"]
+            },
+            {
+              "id": "d",
+              "text": "Una noche tranquila lejos del radar.",
+              "personality_tags": ["black-widow"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q4",
+          "question": "Dos compañeros discuten en plena misión. Tú…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Intervengo y vuelvo a enfocar a todos en el objetivo.",
+              "personality_tags": ["captain-america"]
+            },
+            {
+              "id": "b",
+              "text": "Corto la pelea con una frase serena y precisa.",
+              "personality_tags": ["black-widow"]
+            },
+            {
+              "id": "c",
+              "text": "Intento bajar la tensión con humor antes de que escale.",
+              "personality_tags": ["spider-man"]
+            },
+            {
+              "id": "d",
+              "text": "Les recuerdo que mi plan ya está funcionando.",
+              "personality_tags": ["iron-man"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q5",
+          "question": "Elige tu base de operaciones ideal en Marvel.",
+          "options": [
+            {
+              "id": "a",
+              "text": "El Sanctum Sanctorum en Nueva York.",
+              "personality_tags": ["doctor-strange"]
+            },
+            {
+              "id": "b",
+              "text": "Un taller de alta tecnología frente al mar.",
+              "personality_tags": ["iron-man"]
+            },
+            {
+              "id": "c",
+              "text": "Nuevo Asgard junto a los fiordos.",
+              "personality_tags": ["thor"]
+            },
+            {
+              "id": "d",
+              "text": "Mi propio barrio en Queens.",
+              "personality_tags": ["spider-man"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q6",
+          "question": "¿Qué te impulsa más hacia adelante?",
+          "options": [
+            {
+              "id": "a",
+              "text": "La responsabilidad de ayudar siempre que puedo.",
+              "personality_tags": ["spider-man"]
+            },
+            {
+              "id": "b",
+              "text": "Proteger el equilibrio de amenazas invisibles.",
+              "personality_tags": ["doctor-strange"]
+            },
+            {
+              "id": "c",
+              "text": "Hacer que cada decisión valga por quienes confían en mí.",
+              "personality_tags": ["black-widow"]
+            },
+            {
+              "id": "d",
+              "text": "Plantarle cara a cualquier abuso.",
+              "personality_tags": ["captain-america"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q7",
+          "question": "Elige tu equipo favorito.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Armadura de nanotecnología.",
+              "personality_tags": ["iron-man"]
+            },
+            {
+              "id": "b",
+              "text": "Un martillo encantado que acude a mi mano.",
+              "personality_tags": ["thor"]
+            },
+            {
+              "id": "c",
+              "text": "Equipo sigiloso y reflejos afilados.",
+              "personality_tags": ["black-widow"]
+            },
+            {
+              "id": "d",
+              "text": "Un anillo portal y la Capa de Levitación.",
+              "personality_tags": ["doctor-strange"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        }
+      ]
+    },
+    {
+      "slug": "en-dog-breed-personality-quiz",
+      "title": "Dog Breed Personality Quiz: What Dog Breed Are You?",
+      "description": "Golden Retriever, Border Collie, Siberian Husky, Shiba Inu, French Bulldog or German Shepherd? Answer seven fun questions to find your dog breed match.",
+      "quiz_type": "personality",
+      "difficulty": "easy",
+      "language": "en",
+      "category": "animals",
+      "tags": ["dog breed personality quiz", "what dog breed am i", "animals", "personality quiz"],
+      "estimated_minutes": 3,
+      "results": [
+        {
+          "id": "r1",
+          "title": "Golden Retriever",
+          "description": "Warm, enthusiastic and endlessly welcoming. You make strangers feel like old friends in five minutes flat.",
+          "personality_tag": "golden",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r2",
+          "title": "Border Collie",
+          "description": "Razor-sharp, energetic and always ready for a new challenge. Boredom is your enemy; solving puzzles is your joy.",
+          "personality_tag": "collie",
+          "background_theme": "forest"
+        },
+        {
+          "id": "r3",
+          "title": "Siberian Husky",
+          "description": "Playful, expressive and fiercely independent. You love adventure, dramatic stories and doing things on your own terms.",
+          "personality_tag": "husky",
+          "background_theme": "ice"
+        },
+        {
+          "id": "r4",
+          "title": "Shiba Inu",
+          "description": "Selective, composed and effortlessly cool. You value your personal space, yet your inner circle gets pure loyalty.",
+          "personality_tag": "shiba",
+          "background_theme": "mystic"
+        },
+        {
+          "id": "r5",
+          "title": "French Bulldog",
+          "description": "Charming, cozy and hilarious without even trying. You are happiest with good snacks, soft couches and your favorite people.",
+          "personality_tag": "frenchie",
+          "background_theme": "ocean"
+        },
+        {
+          "id": "r6",
+          "title": "German Shepherd",
+          "description": "Dependable, perceptive and fiercely protective. When a friend needs backup, you are the first person they call.",
+          "personality_tag": "shepherd",
+          "background_theme": "stars"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What does your dream Sunday morning look like?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Sleeping in, coffee and zero rushing.",
+              "personality_tags": ["frenchie"]
+            },
+            {
+              "id": "b",
+              "text": "An early run followed by ticking off three projects.",
+              "personality_tags": ["collie"]
+            },
+            {
+              "id": "c",
+              "text": "Brunch at a sunny table with a big group of friends.",
+              "personality_tags": ["golden"]
+            },
+            {
+              "id": "d",
+              "text": "A quiet solo walk with headphones on.",
+              "personality_tags": ["shiba"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q2",
+          "question": "How do you act at a party?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Greeting everyone at the door like a host.",
+              "personality_tags": ["golden"]
+            },
+            {
+              "id": "b",
+              "text": "Telling the loudest, funniest story in the room.",
+              "personality_tags": ["husky"]
+            },
+            {
+              "id": "c",
+              "text": "Chatting with two people I really like, then heading home early.",
+              "personality_tags": ["shiba"]
+            },
+            {
+              "id": "d",
+              "text": "Claiming the best seat near the snacks.",
+              "personality_tags": ["frenchie"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q3",
+          "question": "Your group needs someone to organize a weekend trip. You…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Build the itinerary, map and backup plan in an hour.",
+              "personality_tags": ["collie"]
+            },
+            {
+              "id": "b",
+              "text": "Make sure transport, safety and everyone’s needs are covered.",
+              "personality_tags": ["shepherd"]
+            },
+            {
+              "id": "c",
+              "text": "Suggest the wildest outdoor destination on the map.",
+              "personality_tags": ["husky"]
+            },
+            {
+              "id": "d",
+              "text": "Vote for a cozy cabin with great food nearby.",
+              "personality_tags": ["frenchie"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q4",
+          "question": "Pick your favorite kind of weather.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Crisp winter air and snow.",
+              "personality_tags": ["husky"]
+            },
+            {
+              "id": "b",
+              "text": "Warm spring sunshine.",
+              "personality_tags": ["golden"]
+            },
+            {
+              "id": "c",
+              "text": "Cool, quiet autumn afternoons.",
+              "personality_tags": ["shiba"]
+            },
+            {
+              "id": "d",
+              "text": "Any weather — I just adapt and go.",
+              "personality_tags": ["shepherd"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q5",
+          "question": "How do you handle a sudden change of plans?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stay calm and steer everyone smoothly to plan B.",
+              "personality_tags": ["shepherd"]
+            },
+            {
+              "id": "b",
+              "text": "Love it — spontaneous detours are the best part.",
+              "personality_tags": ["husky"]
+            },
+            {
+              "id": "c",
+              "text": "Re-optimize the schedule on the spot.",
+              "personality_tags": ["collie"]
+            },
+            {
+              "id": "d",
+              "text": "Decide if the new plan is worth my time.",
+              "personality_tags": ["shiba"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q6",
+          "question": "What compliment do you hear most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "“You always brighten the room.”",
+              "personality_tags": ["golden"]
+            },
+            {
+              "id": "b",
+              "text": "“I always know I can count on you.”",
+              "personality_tags": ["shepherd"]
+            },
+            {
+              "id": "c",
+              "text": "“How did you figure that out so fast?”",
+              "personality_tags": ["collie"]
+            },
+            {
+              "id": "d",
+              "text": "“You have the best sense of comfort and humor.”",
+              "personality_tags": ["frenchie"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q7",
+          "question": "Pick a weekend treat.",
+          "options": [
+            {
+              "id": "a",
+              "text": "A cozy movie marathon and takeout.",
+              "personality_tags": ["frenchie"]
+            },
+            {
+              "id": "b",
+              "text": "A long trail hike somewhere new.",
+              "personality_tags": ["husky"]
+            },
+            {
+              "id": "c",
+              "text": "A quiet café and a great book.",
+              "personality_tags": ["shiba"]
+            },
+            {
+              "id": "d",
+              "text": "A beach day with friends and music.",
+              "personality_tags": ["golden"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        }
+      ]
+    },
+    {
+      "slug": "es-que-raza-de-perro-eres-test-personalidad",
+      "title": "¿Qué Raza de Perro Eres? Test de Personalidad",
+      "description": "¿Golden Retriever, Border Collie, Husky Siberiano, Shiba Inu, Bulldog Francés o Pastor Alemán? Responde siete preguntas y descubre qué raza de perro eres.",
+      "quiz_type": "personality",
+      "difficulty": "easy",
+      "language": "es",
+      "category": "animals",
+      "tags": ["raza de perro", "que perro eres", "animales", "test de personalidad"],
+      "estimated_minutes": 3,
+      "results": [
+        {
+          "id": "r1",
+          "title": "Golden Retriever",
+          "description": "Cálido, entusiasta y siempre hospitalario. Haces que cualquier desconocido se sienta amigo en cinco minutos.",
+          "personality_tag": "golden",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r2",
+          "title": "Border Collie",
+          "description": "Brillante, activo y siempre listo para un reto nuevo. El aburrimiento es tu enemigo y resolver problemas tu fuerte.",
+          "personality_tag": "collie",
+          "background_theme": "forest"
+        },
+        {
+          "id": "r3",
+          "title": "Husky Siberiano",
+          "description": "Juguetón, expresivo e independiente. Amas la aventura, las buenas historias y hacer las cosas a tu manera.",
+          "personality_tag": "husky",
+          "background_theme": "ice"
+        },
+        {
+          "id": "r4",
+          "title": "Shiba Inu",
+          "description": "Selectivo, sereno y con estilo propio. Valoras tu espacio personal, pero tu círculo cercano recibe lealtad total.",
+          "personality_tag": "shiba",
+          "background_theme": "mystic"
+        },
+        {
+          "id": "r5",
+          "title": "Bulldog Francés",
+          "description": "Encantador, hogareño y divertido sin esforzarte. Tu felicidad son buena comida, comodidad y tu gente favorita.",
+          "personality_tag": "frenchie",
+          "background_theme": "ocean"
+        },
+        {
+          "id": "r6",
+          "title": "Pastor Alemán",
+          "description": "Confiable, atento y protector. Cuando un amigo necesita respaldo, eres la primera persona a la que llama.",
+          "personality_tag": "shepherd",
+          "background_theme": "stars"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "¿Cómo es tu domingo por la mañana ideal?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Dormir hasta tarde, café y cero prisas.",
+              "personality_tags": ["frenchie"]
+            },
+            {
+              "id": "b",
+              "text": "Salir temprano a moverme y avanzar en tres proyectos.",
+              "personality_tags": ["collie"]
+            },
+            {
+              "id": "c",
+              "text": "Desayuno al sol con un grupo grande de amigos.",
+              "personality_tags": ["golden"]
+            },
+            {
+              "id": "d",
+              "text": "Un paseo tranquilo a solas con audífonos.",
+              "personality_tags": ["shiba"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q2",
+          "question": "¿Cómo te comportas en una fiesta?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Saludando a todos en la puerta con una sonrisa.",
+              "personality_tags": ["golden"]
+            },
+            {
+              "id": "b",
+              "text": "Contando la anécdota más animada de la noche.",
+              "personality_tags": ["husky"]
+            },
+            {
+              "id": "c",
+              "text": "Charlando con dos personas de confianza y yéndome temprano.",
+              "personality_tags": ["shiba"]
+            },
+            {
+              "id": "d",
+              "text": "Asegurando el mejor asiento cerca de la comida.",
+              "personality_tags": ["frenchie"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q3",
+          "question": "Tu grupo necesita organizar un viaje de fin de semana. Tú…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Armo el itinerario, mapa y plan B en una hora.",
+              "personality_tags": ["collie"]
+            },
+            {
+              "id": "b",
+              "text": "Me aseguro de que el transporte y todos estén bien cubiertos.",
+              "personality_tags": ["shepherd"]
+            },
+            {
+              "id": "c",
+              "text": "Propongo el destino de aventura más loco del mapa.",
+              "personality_tags": ["husky"]
+            },
+            {
+              "id": "d",
+              "text": "Voto por una cabaña cómoda con buena comida cerca.",
+              "personality_tags": ["frenchie"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q4",
+          "question": "Elige tu clima favorito.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Aire frío de invierno y nieve.",
+              "personality_tags": ["husky"]
+            },
+            {
+              "id": "b",
+              "text": "Sol suave de primavera.",
+              "personality_tags": ["golden"]
+            },
+            {
+              "id": "c",
+              "text": "Tardes frescas y tranquilas de otoño.",
+              "personality_tags": ["shiba"]
+            },
+            {
+              "id": "d",
+              "text": "Cualquier clima: me adapto y sigo.",
+              "personality_tags": ["shepherd"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q5",
+          "question": "¿Cómo manejas un cambio de planes repentino?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mantengo la calma y guío a todos al plan B.",
+              "personality_tags": ["shepherd"]
+            },
+            {
+              "id": "b",
+              "text": "Me encanta: los desvíos espontáneos son lo mejor.",
+              "personality_tags": ["husky"]
+            },
+            {
+              "id": "c",
+              "text": "Reorganizo la agenda sobre la marcha.",
+              "personality_tags": ["collie"]
+            },
+            {
+              "id": "d",
+              "text": "Evalúo si el nuevo plan realmente vale la pena.",
+              "personality_tags": ["shiba"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q6",
+          "question": "¿Qué cumplido escuchas más seguido?",
+          "options": [
+            {
+              "id": "a",
+              "text": "«Siempre alegras el ambiente.»",
+              "personality_tags": ["golden"]
+            },
+            {
+              "id": "b",
+              "text": "«Siempre sé que puedo contar contigo.»",
+              "personality_tags": ["shepherd"]
+            },
+            {
+              "id": "c",
+              "text": "«¿Cómo lo resolviste tan rápido?»",
+              "personality_tags": ["collie"]
+            },
+            {
+              "id": "d",
+              "text": "«Tienes el mejor humor y sabes disfrutar la vida.»",
+              "personality_tags": ["frenchie"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q7",
+          "question": "Elige tu premio favorito del fin de semana.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Maratón de películas y comida a domicilio.",
+              "personality_tags": ["frenchie"]
+            },
+            {
+              "id": "b",
+              "text": "Una caminata larga por un sendero nuevo.",
+              "personality_tags": ["husky"]
+            },
+            {
+              "id": "c",
+              "text": "Un café tranquilo y un buen libro.",
+              "personality_tags": ["shiba"]
+            },
+            {
+              "id": "d",
+              "text": "Día de playa con amigos y música.",
+              "personality_tags": ["golden"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        }
+      ]
+    },
+    {
+      "slug": "en-what-anime-should-i-watch-quiz",
+      "title": "What Anime Should I Watch? Personality Quiz",
+      "description": "Not sure what anime to start next? Answer seven quick mood and genre questions to get a tailored anime recommendation — from Frieren to Jujutsu Kaisen.",
+      "quiz_type": "personality",
+      "difficulty": "easy",
+      "language": "en",
+      "category": "anime-manga",
+      "tags": [
+        "what anime should i watch quiz",
+        "anime recommendation quiz",
+        "anime",
+        "personality quiz"
+      ],
+      "estimated_minutes": 3,
+      "results": [
+        {
+          "id": "r1",
+          "title": "Fullmetal Alchemist: Brotherhood",
+          "description": "You want a complete story with heart, tight world-building and unforgettable characters. Zero filler, huge payoff.",
+          "personality_tag": "fmab",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r2",
+          "title": "Jujutsu Kaisen",
+          "description": "You crave crisp animation, electric fight choreography and charismatic squads facing high stakes.",
+          "personality_tag": "jjk",
+          "background_theme": "mystic"
+        },
+        {
+          "id": "r3",
+          "title": "Frieren: Beyond Journey’s End",
+          "description": "You love reflective fantasy, gentle pacing and stories about memory, time and friendship — with quiet magic that hits deep.",
+          "personality_tag": "frieren",
+          "background_theme": "forest"
+        },
+        {
+          "id": "r4",
+          "title": "Death Note",
+          "description": "You want razor-sharp mind games, moral tension and cliffhangers that make it impossible to stop at one episode.",
+          "personality_tag": "death-note",
+          "background_theme": "stars"
+        },
+        {
+          "id": "r5",
+          "title": "Haikyuu!!",
+          "description": "You want pure adrenaline, teamwork and earned character growth that leaves you cheering out loud.",
+          "personality_tag": "haikyuu",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r6",
+          "title": "Cowboy Bebop",
+          "description": "You appreciate style, jazz soundtracks, sci-fi noir atmosphere and standalone episodes with soulful punch.",
+          "personality_tag": "bebop",
+          "background_theme": "ocean"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What mood are you in for your next anime?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Fast-paced action and jaw-dropping fights.",
+              "personality_tags": ["jjk"]
+            },
+            {
+              "id": "b",
+              "text": "Cozy, thoughtful fantasy with emotional depth.",
+              "personality_tags": ["frieren"]
+            },
+            {
+              "id": "c",
+              "text": "Dark psychological cat-and-mouse suspense.",
+              "personality_tags": ["death-note"]
+            },
+            {
+              "id": "d",
+              "text": "High-energy teamwork and hype moments.",
+              "personality_tags": ["haikyuu"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q2",
+          "question": "Pick the setting that pulls you in fastest.",
+          "options": [
+            {
+              "id": "a",
+              "text": "A steampunk-meets-alchemy empire full of secrets.",
+              "personality_tags": ["fmab"]
+            },
+            {
+              "id": "b",
+              "text": "A gritty space frontier with jazz in the background.",
+              "personality_tags": ["bebop"]
+            },
+            {
+              "id": "c",
+              "text": "Quiet medieval roads after the big war is over.",
+              "personality_tags": ["frieren"]
+            },
+            {
+              "id": "d",
+              "text": "Modern Tokyo hiding curses in the shadows.",
+              "personality_tags": ["jjk"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q3",
+          "question": "How long do you want the series to be?",
+          "options": [
+            {
+              "id": "a",
+              "text": "One tight, iconic season (~26 episodes).",
+              "personality_tags": ["bebop"]
+            },
+            {
+              "id": "b",
+              "text": "Around 35–40 episodes with a definite ending.",
+              "personality_tags": ["death-note"]
+            },
+            {
+              "id": "c",
+              "text": "A 60-episode epic I can sink into.",
+              "personality_tags": ["fmab"]
+            },
+            {
+              "id": "d",
+              "text": "Multiple seasons where I grow attached to the whole cast.",
+              "personality_tags": ["haikyuu"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q4",
+          "question": "What makes a protagonist unforgettable to you?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Determination and fierce loyalty to family.",
+              "personality_tags": ["fmab"]
+            },
+            {
+              "id": "b",
+              "text": "A brilliant mind walking a dangerous line.",
+              "personality_tags": ["death-note"]
+            },
+            {
+              "id": "c",
+              "text": "Effortless cool hiding a bittersweet past.",
+              "personality_tags": ["bebop"]
+            },
+            {
+              "id": "d",
+              "text": "Relentless passion that lifts everyone around them.",
+              "personality_tags": ["haikyuu"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q5",
+          "question": "Pick a soundtrack vibe.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Live brass, blues and bebop jazz.",
+              "personality_tags": ["bebop"]
+            },
+            {
+              "id": "b",
+              "text": "Sweeping orchestral strings and quiet piano.",
+              "personality_tags": ["frieren"]
+            },
+            {
+              "id": "c",
+              "text": "Modern rock, hip-hop and hype openings.",
+              "personality_tags": ["jjk"]
+            },
+            {
+              "id": "d",
+              "text": "Anthemic J-rock that makes you want to run.",
+              "personality_tags": ["haikyuu"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q6",
+          "question": "Which type of episode do you enjoy most?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Two geniuses trying to outsmart each other in one room.",
+              "personality_tags": ["death-note"]
+            },
+            {
+              "id": "b",
+              "text": "A quiet village stop that suddenly brings tears.",
+              "personality_tags": ["frieren"]
+            },
+            {
+              "id": "c",
+              "text": "An all-out boss fight with wild powers.",
+              "personality_tags": ["jjk"]
+            },
+            {
+              "id": "d",
+              "text": "A twist that connects clues from twenty episodes ago.",
+              "personality_tags": ["fmab"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q7",
+          "question": "When the credits roll, you want to feel…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Fired up and ready to chase a goal.",
+              "personality_tags": ["haikyuu"]
+            },
+            {
+              "id": "b",
+              "text": "Peaceful and grateful for small moments.",
+              "personality_tags": ["frieren"]
+            },
+            {
+              "id": "c",
+              "text": "Cool, reflective and humming the ending theme.",
+              "personality_tags": ["bebop"]
+            },
+            {
+              "id": "d",
+              "text": "Satisfied that every thread paid off.",
+              "personality_tags": ["fmab"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        }
+      ]
+    },
+    {
+      "slug": "es-que-anime-deberia-ver-quiz",
+      "title": "¿Qué Anime Debería Ver? Test de Personalidad",
+      "description": "¿No sabes qué anime empezar hoy? Responde siete preguntas rápidas sobre tu ritmo y géneros favoritos para descubrir tu próxima serie ideal.",
+      "quiz_type": "personality",
+      "difficulty": "easy",
+      "language": "es",
+      "category": "anime-manga",
+      "tags": ["que anime ver", "quiz de anime", "recomendacion anime", "anime"],
+      "estimated_minutes": 3,
+      "results": [
+        {
+          "id": "r1",
+          "title": "Fullmetal Alchemist: Brotherhood",
+          "description": "Buscas una historia redonda con emoción, gran construcción de mundo y personajes inolvidables. Sin relleno y con un cierre impecable.",
+          "personality_tag": "fmab",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r2",
+          "title": "Jujutsu Kaisen",
+          "description": "Quieres animación de primer nivel, combates intensos y personajes carismáticos enfrentando retos de alto riesgo.",
+          "personality_tag": "jjk",
+          "background_theme": "mystic"
+        },
+        {
+          "id": "r3",
+          "title": "Frieren: Más allá del final del viaje",
+          "description": "Disfrutas la fantasía reflexiva, el ritmo sereno y las historias sobre la memoria, el tiempo y la amistad.",
+          "personality_tag": "frieren",
+          "background_theme": "forest"
+        },
+        {
+          "id": "r4",
+          "title": "Death Note",
+          "description": "Te atrapan los duelos mentales, la tensión moral y los giros que hacen imposible ver un solo episodio.",
+          "personality_tag": "death-note",
+          "background_theme": "stars"
+        },
+        {
+          "id": "r5",
+          "title": "Haikyuu!!",
+          "description": "Buscas adrenalina pura, trabajo en equipo y crecimiento personal que te hace celebrar cada punto.",
+          "personality_tag": "haikyuu",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r6",
+          "title": "Cowboy Bebop",
+          "description": "Valoras el estilo, la música jazz, la atmósfera sci-fi noir y episodios llenos de personalidad.",
+          "personality_tag": "bebop",
+          "background_theme": "ocean"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "¿Con qué estado de ánimo buscas tu próximo anime?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Acción rápida y peleas espectaculares.",
+              "personality_tags": ["jjk"]
+            },
+            {
+              "id": "b",
+              "text": "Fantasía serena con mucha profundidad emocional.",
+              "personality_tags": ["frieren"]
+            },
+            {
+              "id": "c",
+              "text": "Suspenso psicológico y duelos de ingenio.",
+              "personality_tags": ["death-note"]
+            },
+            {
+              "id": "d",
+              "text": "Energía, superación y trabajo en equipo.",
+              "personality_tags": ["haikyuu"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q2",
+          "question": "Elige el escenario que más te atrapa.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Un imperio de alquimia lleno de conspiraciones.",
+              "personality_tags": ["fmab"]
+            },
+            {
+              "id": "b",
+              "text": "Una frontera espacial con música jazz de fondo.",
+              "personality_tags": ["bebop"]
+            },
+            {
+              "id": "c",
+              "text": "Caminos medievales tranquilos tras una gran aventura.",
+              "personality_tags": ["frieren"]
+            },
+            {
+              "id": "d",
+              "text": "El Tokio moderno con maldiciones en las sombras.",
+              "personality_tags": ["jjk"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q3",
+          "question": "¿Qué duración prefieres para la serie?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Una temporada compacta e icónica (~26 episodios).",
+              "personality_tags": ["bebop"]
+            },
+            {
+              "id": "b",
+              "text": "Alrededor de 35-40 episodios con final cerrado.",
+              "personality_tags": ["death-note"]
+            },
+            {
+              "id": "c",
+              "text": "Una epopeya de unos 60 episodios bien construidos.",
+              "personality_tags": ["fmab"]
+            },
+            {
+              "id": "d",
+              "text": "Varias temporadas para encariñarme con todo el elenco.",
+              "personality_tags": ["haikyuu"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q4",
+          "question": "¿Qué hace inolvidable a un protagonista?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Determinación y lealtad inquebrantable hacia su familia.",
+              "personality_tags": ["fmab"]
+            },
+            {
+              "id": "b",
+              "text": "Una mente brillante caminando por la cuerda floja.",
+              "personality_tags": ["death-note"]
+            },
+            {
+              "id": "c",
+              "text": "Carisma relajado que oculta un pasado complejo.",
+              "personality_tags": ["bebop"]
+            },
+            {
+              "id": "d",
+              "text": "Pasión contagiosa que eleva a todo el equipo.",
+              "personality_tags": ["haikyuu"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q5",
+          "question": "Elige el estilo de banda sonora.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Metales en vivo, blues y jazz.",
+              "personality_tags": ["bebop"]
+            },
+            {
+              "id": "b",
+              "text": "Cuerdas orquestales y piano delicado.",
+              "personality_tags": ["frieren"]
+            },
+            {
+              "id": "c",
+              "text": "Rock moderno, hip-hop y openings llenos de fuerza.",
+              "personality_tags": ["jjk"]
+            },
+            {
+              "id": "d",
+              "text": "J-rock épico que te llena de adrenalina.",
+              "personality_tags": ["haikyuu"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q6",
+          "question": "¿Qué tipo de episodio disfrutas más?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Dos genios intentando superarse en una misma habitación.",
+              "personality_tags": ["death-note"]
+            },
+            {
+              "id": "b",
+              "text": "Una parada tranquila que emociona de golpe.",
+              "personality_tags": ["frieren"]
+            },
+            {
+              "id": "c",
+              "text": "Una batalla decisiva con poderes sorprendentes.",
+              "personality_tags": ["jjk"]
+            },
+            {
+              "id": "d",
+              "text": "Un giro que conecta pistas de veinte episodios atrás.",
+              "personality_tags": ["fmab"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q7",
+          "question": "Al terminar el episodio, quieres sentir…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Motivado y con ganas de ir por un objetivo.",
+              "personality_tags": ["haikyuu"]
+            },
+            {
+              "id": "b",
+              "text": "En paz y agradecido por los pequeños momentos.",
+              "personality_tags": ["frieren"]
+            },
+            {
+              "id": "c",
+              "text": "Reflexivo y tarareando el tema de cierre.",
+              "personality_tags": ["bebop"]
+            },
+            {
+              "id": "d",
+              "text": "Satisfecho de que cada trama encajó a la perfección.",
+              "personality_tags": ["fmab"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        }
+      ]
+    },
+    {
+      "slug": "en-what-disney-character-are-you-quiz",
+      "title": "What Disney Character Are You? Personality Quiz",
+      "description": "Belle, Aladdin, Mulan, Simba, Stitch or Rapunzel? Answer seven classic questions to discover which Disney character shares your heart and instincts.",
+      "quiz_type": "personality",
+      "difficulty": "easy",
+      "language": "en",
+      "category": "movies-tv",
+      "tags": [
+        "what disney character are you quiz",
+        "disney personality quiz",
+        "disney",
+        "personality quiz"
+      ],
+      "estimated_minutes": 3,
+      "results": [
+        {
+          "id": "r1",
+          "title": "Belle",
+          "description": "Curious, compassionate and unafraid to think for yourself. You look past appearances and always want a bigger world.",
+          "personality_tag": "belle",
+          "background_theme": "stars"
+        },
+        {
+          "id": "r2",
+          "title": "Aladdin",
+          "description": "Quick on your feet, resourceful and big-hearted. You improvise your way out of tight spots and dream without limits.",
+          "personality_tag": "aladdin",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r3",
+          "title": "Mulan",
+          "description": "Brave, inventive and deeply devoted to family. When old rules get in the way, you rewrite how the challenge is won.",
+          "personality_tag": "mulan",
+          "background_theme": "forest"
+        },
+        {
+          "id": "r4",
+          "title": "Simba",
+          "description": "Warm, adventurous and born to grow into leadership. Even when you take a detour, you return ready for your role.",
+          "personality_tag": "simba",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r5",
+          "title": "Stitch",
+          "description": "Chaotic, hilarious and fiercely loyal once someone earns your trust. Ohana means nobody gets left behind.",
+          "personality_tag": "stitch",
+          "background_theme": "ocean"
+        },
+        {
+          "id": "r6",
+          "title": "Rapunzel",
+          "description": "Creative, bright-eyed and unstoppable once you leave your comfort zone. You turn every day into a new hobby or adventure.",
+          "personality_tag": "rapunzel",
+          "background_theme": "mystic"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "What sounds like the best way to spend a free day?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Getting lost in a bookstore and a great novel.",
+              "personality_tags": ["belle"]
+            },
+            {
+              "id": "b",
+              "text": "Painting, baking and trying three new hobbies.",
+              "personality_tags": ["rapunzel"]
+            },
+            {
+              "id": "c",
+              "text": "Exploring a bustling city market with no map.",
+              "personality_tags": ["aladdin"]
+            },
+            {
+              "id": "d",
+              "text": "Surfing, loud music and playful chaos.",
+              "personality_tags": ["stitch"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q2",
+          "question": "A tough obstacle blocks your team’s goal. You…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Use brains and strategy instead of brute force.",
+              "personality_tags": ["mulan"]
+            },
+            {
+              "id": "b",
+              "text": "Improvise a daring shortcut on the fly.",
+              "personality_tags": ["aladdin"]
+            },
+            {
+              "id": "c",
+              "text": "Face it head-on and rally everyone behind me.",
+              "personality_tags": ["simba"]
+            },
+            {
+              "id": "d",
+              "text": "Ask questions and understand what is really going on.",
+              "personality_tags": ["belle"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q3",
+          "question": "What matters most to you in life?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Finding my people and sticking together.",
+              "personality_tags": ["stitch"]
+            },
+            {
+              "id": "b",
+              "text": "Protecting family and staying true to myself.",
+              "personality_tags": ["mulan"]
+            },
+            {
+              "id": "c",
+              "text": "Seeing the world with my own eyes.",
+              "personality_tags": ["rapunzel"]
+            },
+            {
+              "id": "d",
+              "text": "Growing into the person my loved ones believe in.",
+              "personality_tags": ["simba"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q4",
+          "question": "Pick your ideal animal sidekick.",
+          "options": [
+            {
+              "id": "a",
+              "text": "A clever little monkey who always has my back.",
+              "personality_tags": ["aladdin"]
+            },
+            {
+              "id": "b",
+              "text": "A fast-talking guardian dragon.",
+              "personality_tags": ["mulan"]
+            },
+            {
+              "id": "c",
+              "text": "An expressive chameleon with attitude.",
+              "personality_tags": ["rapunzel"]
+            },
+            {
+              "id": "d",
+              "text": "Two carefree best friends who know how to relax.",
+              "personality_tags": ["simba"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q5",
+          "question": "How do your friends describe your energy?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Unpredictable, funny and fiercely affectionate.",
+              "personality_tags": ["stitch"]
+            },
+            {
+              "id": "b",
+              "text": "Thoughtful, kind and quietly independent.",
+              "personality_tags": ["belle"]
+            },
+            {
+              "id": "c",
+              "text": "Bright, curious and endlessly optimistic.",
+              "personality_tags": ["rapunzel"]
+            },
+            {
+              "id": "d",
+              "text": "Bold, warm and full of heart.",
+              "personality_tags": ["simba"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q6",
+          "question": "Which Disney song moment feels like your anthem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Proving everyone wrong through sheer grit.",
+              "personality_tags": ["mulan"]
+            },
+            {
+              "id": "b",
+              "text": "Soaring over a new city at night.",
+              "personality_tags": ["aladdin"]
+            },
+            {
+              "id": "c",
+              "text": "Singing about wanting adventure beyond routine.",
+              "personality_tags": ["belle"]
+            },
+            {
+              "id": "d",
+              "text": "Watching thousands of lanterns rise into the sky.",
+              "personality_tags": ["rapunzel"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q7",
+          "question": "What is your biggest superpower with people?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Seeing the good hidden inside someone.",
+              "personality_tags": ["belle"]
+            },
+            {
+              "id": "b",
+              "text": "Making people laugh when they need it most.",
+              "personality_tags": ["stitch"]
+            },
+            {
+              "id": "c",
+              "text": "Inspiring courage when times get tough.",
+              "personality_tags": ["simba"]
+            },
+            {
+              "id": "d",
+              "text": "Stepping up calmly when nobody else knows what to do.",
+              "personality_tags": ["mulan"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        }
+      ]
+    },
+    {
+      "slug": "es-que-personaje-de-disney-eres-test",
+      "title": "¿Qué Personaje de Disney Eres? Test de Personalidad",
+      "description": "¿Bella, Aladdín, Mulán, Simba, Stitch o Rapunzel? Responde siete preguntas clásicas y descubre qué personaje de Disney comparte tu personalidad.",
+      "quiz_type": "personality",
+      "difficulty": "easy",
+      "language": "es",
+      "category": "movies-tv",
+      "tags": ["personaje de disney", "test de personalidad disney", "disney", "peliculas"],
+      "estimated_minutes": 3,
+      "results": [
+        {
+          "id": "r1",
+          "title": "Bella",
+          "description": "Curiosa, compasiva y con criterio propio. Miras más allá de las apariencias y siempre buscas aprender más.",
+          "personality_tag": "belle",
+          "background_theme": "stars"
+        },
+        {
+          "id": "r2",
+          "title": "Aladdín",
+          "description": "Ágil, ingenioso y de gran corazón. Improvisas salidas en apuros y sueñas sin límites.",
+          "personality_tag": "aladdin",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r3",
+          "title": "Mulán",
+          "description": "Valiente, ingeniosa y entregada a su familia. Cuando las viejas reglas estorban, encuentras una forma nueva de ganar.",
+          "personality_tag": "mulan",
+          "background_theme": "forest"
+        },
+        {
+          "id": "r4",
+          "title": "Simba",
+          "description": "Aventurero, cálido y llamado a liderar. Incluso cuando tomas un desvío, vuelves listo para asumir tu lugar.",
+          "personality_tag": "simba",
+          "background_theme": "fire"
+        },
+        {
+          "id": "r5",
+          "title": "Stitch",
+          "description": "Travieso, divertido y leal hasta el final con quienes se ganan tu cariño. Ohana significa que nadie se queda atrás.",
+          "personality_tag": "stitch",
+          "background_theme": "ocean"
+        },
+        {
+          "id": "r6",
+          "title": "Rapunzel",
+          "description": "Creativa, entusiasta e imparable en cuanto sales de tu zona de confort. Conviertes cada día en una aventura nueva.",
+          "personality_tag": "rapunzel",
+          "background_theme": "mystic"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "¿Cuál suena como la mejor forma de pasar un día libre?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Perderme en una librería con una gran novela.",
+              "personality_tags": ["belle"]
+            },
+            {
+              "id": "b",
+              "text": "Pintar, cocinar y probar tres pasatiempos nuevos.",
+              "personality_tags": ["rapunzel"]
+            },
+            {
+              "id": "c",
+              "text": "Recorrer un mercado vibrante sin mapa.",
+              "personality_tags": ["aladdin"]
+            },
+            {
+              "id": "d",
+              "text": "Playa, música fuerte y algo de caos divertido.",
+              "personality_tags": ["stitch"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q2",
+          "question": "Un obstáculo difícil frena a tu equipo. Tú…",
+          "options": [
+            {
+              "id": "a",
+              "text": "Uso ingenio y estrategia en lugar de fuerza bruta.",
+              "personality_tags": ["mulan"]
+            },
+            {
+              "id": "b",
+              "text": "Improviso un atajo atrevido sobre la marcha.",
+              "personality_tags": ["aladdin"]
+            },
+            {
+              "id": "c",
+              "text": "Lo enfrento de frente y animo a todos a seguirme.",
+              "personality_tags": ["simba"]
+            },
+            {
+              "id": "d",
+              "text": "Hago preguntas para entender el fondo del problema.",
+              "personality_tags": ["belle"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q3",
+          "question": "¿Qué es lo que más valoras en la vida?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Encontrar a mi gente y mantenernos unidos.",
+              "personality_tags": ["stitch"]
+            },
+            {
+              "id": "b",
+              "text": "Proteger a mi familia y ser fiel a quien soy.",
+              "personality_tags": ["mulan"]
+            },
+            {
+              "id": "c",
+              "text": "Ver el mundo con mis propios ojos.",
+              "personality_tags": ["rapunzel"]
+            },
+            {
+              "id": "d",
+              "text": "Crecer hasta estar a la altura de quienes creen en mí.",
+              "personality_tags": ["simba"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q4",
+          "question": "Elige tu compañero animal ideal.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Un monito astuto que siempre me cubre las espaldas.",
+              "personality_tags": ["aladdin"]
+            },
+            {
+              "id": "b",
+              "text": "Un dragón guardián con mucho humor.",
+              "personality_tags": ["mulan"]
+            },
+            {
+              "id": "c",
+              "text": "Un camaleón expresivo y cómplice.",
+              "personality_tags": ["rapunzel"]
+            },
+            {
+              "id": "d",
+              "text": "Dos mejores amigos despreocupados que saben disfrutar.",
+              "personality_tags": ["simba"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q5",
+          "question": "¿Cómo describen tus amigos tu energía?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Impredecible, gracioso y muy cariñoso.",
+              "personality_tags": ["stitch"]
+            },
+            {
+              "id": "b",
+              "text": "Reflexiva, amable y serenamente independiente.",
+              "personality_tags": ["belle"]
+            },
+            {
+              "id": "c",
+              "text": "Luminosa, curiosa y optimista.",
+              "personality_tags": ["rapunzel"]
+            },
+            {
+              "id": "d",
+              "text": "Valiente, cálido y con gran corazón.",
+              "personality_tags": ["simba"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q6",
+          "question": "¿Qué momento musical de Disney se siente como tu himno?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Demostrar de lo que soy capaz con puro esfuerzo.",
+              "personality_tags": ["mulan"]
+            },
+            {
+              "id": "b",
+              "text": "Volar sobre una ciudad nueva bajo las estrellas.",
+              "personality_tags": ["aladdin"]
+            },
+            {
+              "id": "c",
+              "text": "Soñar con aventuras más allá de la rutina.",
+              "personality_tags": ["belle"]
+            },
+            {
+              "id": "d",
+              "text": "Ver miles de linternas elevarse en el cielo.",
+              "personality_tags": ["rapunzel"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        },
+        {
+          "id": "q7",
+          "question": "¿Cuál es tu mayor virtud con las personas?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ver lo bueno que otros no notan.",
+              "personality_tags": ["belle"]
+            },
+            {
+              "id": "b",
+              "text": "Hacer reír a la gente cuando más lo necesita.",
+              "personality_tags": ["stitch"]
+            },
+            {
+              "id": "c",
+              "text": "Inspirar valor en los momentos difíciles.",
+              "personality_tags": ["simba"]
+            },
+            {
+              "id": "d",
+              "text": "Dar un paso al frente cuando nadie sabe qué hacer.",
+              "personality_tags": ["mulan"]
+            }
+          ],
+          "explanation": null,
+          "time_limit_seconds": 30
+        }
+      ]
+    }
+  ]
+}
