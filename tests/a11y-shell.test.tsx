@@ -150,7 +150,7 @@ describe('A11Y-14: landmarks de navegación con etiquetas únicas', () => {
   });
 
   it('el nav de categorías de /category/[slug] no repite la etiqueta del footer', () => {
-    const source = codeOnly(join(SRC, 'app/[locale]/category/[slug]/page.tsx'));
+    const source = codeOnly(join(SRC, 'components/category/category-hub-page.tsx'));
     const nav = source.match(/<nav className="arcade-filters" aria-label=\{([^}]+)\}/);
     expect(nav).not.toBeNull();
     expect(nav![1]).not.toContain('allCategories');
@@ -355,6 +355,7 @@ describe('A11Y-11: contraste de los botones de compartir', () => {
       const status = screen.getByRole('status');
       expect(status).toHaveTextContent(`Cargando: Vista ${variant}`);
       expect(status).not.toHaveAttribute('aria-busy');
+      expect(screen.queryByRole('heading', { level: 1 })).toBeNull();
       unmount();
     }
   });

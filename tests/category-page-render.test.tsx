@@ -12,7 +12,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import type { Category, Quiz } from '@/types/quiz';
 import { getCategoryGuide } from '@/lib/i18n/category-guides';
-import { localizeCategory } from '@/lib/i18n/catalog';
+import { categoryHubHeading, localizeCategory } from '@/lib/i18n/catalog';
 
 const dbMocks = vi.hoisted(() => ({
   getCategoryPayload: vi.fn(),
@@ -28,7 +28,11 @@ vi.mock('next/navigation', () => ({
   },
 }));
 
-import LocalizedCategoryPage from '@/app/[locale]/category/[slug]/page';
+import LocalizedCategoryPage, {
+  generateStaticParams,
+  revalidate,
+} from '@/app/[locale]/category/[slug]/page';
+import LocalizedCategoryPaginatedPage from '@/app/[locale]/category/[slug]/page/[page]/page';
 
 const category = (slug: string, name: string): Category => ({
   id: `cat-${slug}`,
@@ -111,10 +115,13 @@ function jsonLd(container: HTMLElement) {
 
 async function renderPage(slug = 'movies-tv', locale = 'es', query: Record<string, string> = {}) {
   return render(
-    await LocalizedCategoryPage({
-      params: Promise.resolve({ locale, slug }),
-      searchParams: Promise.resolve(query),
-    })
+    query.page !== undefined
+      ? await LocalizedCategoryPaginatedPage({
+          params: Promise.resolve({ locale, slug, page: query.page }),
+        })
+      : await LocalizedCategoryPage({
+          params: Promise.resolve({ locale, slug }),
+        })
   );
 }
 
@@ -129,9 +136,33 @@ describe('LocalizedCategoryPage · render', () => {
     await renderPage();
 
     const localized = localizeCategory(MOVIES, 'es')!;
-    expect(screen.getByRole('heading', { level: 1, name: localized.name })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: categoryHubHeading('movies-tv', localized.name, 'es'),
+      })
+    ).toBeInTheDocument();
     expect(screen.getByText(localized.description!)).toBeInTheDocument();
     expect(screen.getByText('2 juegos mostrados')).toBeInTheDocument();
+  });
+
+  it.each([
+    ['en', 'Trivia quizzes to play'],
+    ['es', 'Quizzes de trivia para jugar'],
+  ] as const)('pinta el H1 curado del hub de trivia en %s', async (locale, expected) => {
+    const trivia = category('trivia', 'Trivia');
+    dbMocks.getCategoryPayload.mockResolvedValue(
+      payload({ category: trivia, categories: [trivia, ANIME, GAMING] })
+    );
+
+    await renderPage('trivia', locale);
+
+    expect(screen.getByRole('heading', { level: 1, name: expected })).toBeInTheDocument();
+  });
+
+  it('deja la página 1 en ISR bajo demanda', () => {
+    expect(revalidate).toBe(300);
+    expect(generateStaticParams()).toEqual([]);
   });
 
   it('aplica la localización de nombre y descripción de la categoría', async () => {
@@ -142,13 +173,17 @@ describe('LocalizedCategoryPage · render', () => {
     await render(
       await LocalizedCategoryPage({
         params: Promise.resolve({ locale: 'es', slug: 'lifestyle' }),
-        searchParams: Promise.resolve({}),
       })
     );
 
     const localized = localizeCategory(LIFESTYLE, 'es')!;
     expect(localized.description).not.toBe(LIFESTYLE.description);
-    expect(screen.getByRole('heading', { level: 1, name: localized.name })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: categoryHubHeading('lifestyle', localized.name, 'es'),
+      })
+    ).toBeInTheDocument();
     expect(screen.getByText(localized.description!)).toBeInTheDocument();
     expect(screen.queryByText(LIFESTYLE.description!)).not.toBeInTheDocument();
   });
@@ -284,7 +319,6 @@ describe('LocalizedCategoryPage · render', () => {
     await expect(
       LocalizedCategoryPage({
         params: Promise.resolve({ locale: 'es', slug: 'nope' }),
-        searchParams: Promise.resolve({}),
       })
     ).rejects.toThrow('notFound');
 
@@ -292,7 +326,6 @@ describe('LocalizedCategoryPage · render', () => {
     await expect(
       LocalizedCategoryPage({
         params: Promise.resolve({ locale: 'es', slug: 'movies-tv' }),
-        searchParams: Promise.resolve({}),
       })
     ).rejects.toThrow('notFound');
   });
@@ -377,9 +410,8 @@ describe('LocalizedCategoryPage · paginación', () => {
     );
 
     await expect(
-      LocalizedCategoryPage({
-        params: Promise.resolve({ locale: 'es', slug: 'movies-tv' }),
-        searchParams: Promise.resolve({ page: '4' }),
+      LocalizedCategoryPaginatedPage({
+        params: Promise.resolve({ locale: 'es', slug: 'movies-tv', page: '4' }),
       })
     ).rejects.toThrow('notFound');
   });
@@ -387,9 +419,8 @@ describe('LocalizedCategoryPage · paginación', () => {
   it('un ?page que no es entero positivo dispara notFound() sin consultar', async () => {
     for (const page of ['0', '-1', 'abc', '2.5']) {
       await expect(
-        LocalizedCategoryPage({
-          params: Promise.resolve({ locale: 'es', slug: 'movies-tv' }),
-          searchParams: Promise.resolve({ page }),
+        LocalizedCategoryPaginatedPage({
+          params: Promise.resolve({ locale: 'es', slug: 'movies-tv', page }),
         })
       ).rejects.toThrow('notFound');
     }

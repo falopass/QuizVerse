@@ -113,6 +113,8 @@ describe('proxy — public HTML cache policy', () => {
     '/es',
     '/es/quiz',
     '/en/quiz/foo',
+    '/en/category/trivia',
+    '/es/category/movies-tv',
     '/es/fandom/frieren',
     '/en/indice',
     '/es/novedades',
@@ -127,6 +129,15 @@ describe('proxy — public HTML cache policy', () => {
     const res = await proxy(req(path));
     expect(res.headers.get('cache-control')).toBeNull();
     expect(res.headers.get('vary')).toBeNull();
+  });
+
+  it('rewrites category query pagination to the internal paginated route', async () => {
+    const res = await proxy(req('/es/category/trivia?page=2'));
+
+    expect(res.headers.get('x-middleware-rewrite')).toBe(
+      `${BASE}/es/category/trivia/page/2?page=2`
+    );
+    expect(res.headers.get('cache-control')).toBe('private, no-cache');
   });
 
   it('preserves an existing cache policy and Vary', async () => {

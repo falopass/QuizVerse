@@ -267,14 +267,12 @@ export function coverMotifMarkup(spec: CoverArtSpec, w = 300, h = 200): string {
         const i = Math.floor(rand() * 8) - 4;
         const j = Math.floor(rand() * 6) - 3;
         const ii = (i + j) % 2 === 0 ? i : i + 1;
-        cells.push(
-          `<rect x="${r1(cx + ii * size)}" y="${r1(cy + j * size)}" width="${size}" height="${size}" fill="${second}"/>`
-        );
+        cells.push(`M${r1(cx + ii * size)},${r1(cy + j * size)}h${size}v${size}h-${size}Z`);
       }
       out.push(
         `<defs><pattern id="${id}" width="${r1(size * 2)}" height="${r1(size * 2)}" patternUnits="userSpaceOnUse" patternTransform="rotate(${tilt} ${cx} ${cy}) translate(${cx} ${cy})"><rect width="${size}" height="${size}" fill="${ink}"/><rect x="${size}" y="${size}" width="${size}" height="${size}" fill="${ink}"/></pattern></defs>`,
         `<rect x="${r1(-w)}" y="${r1(-h)}" width="${w * 3}" height="${h * 3}" fill="url(#${id})" opacity="0.22"/>`,
-        `<g transform="rotate(${tilt} ${cx} ${cy})">${cells.join('')}</g>`
+        `<path d="${cells.join('')}" fill="${second}" transform="rotate(${tilt} ${cx} ${cy})"/>`
       );
       break;
     }
@@ -284,31 +282,37 @@ export function coverMotifMarkup(spec: CoverArtSpec, w = 300, h = 200): string {
       const rays = 18 + Math.floor(rand() * 10);
       const step = (Math.PI * 2) / rays;
       const offset = rand() * step;
+      const base: string[] = [];
+      const hits: string[] = [];
       for (let i = 0; i < rays; i += 2) {
         const a = offset + i * step;
         const b = a + step * (0.55 + rand() * 0.35);
         const p1 = `${r1(ox + Math.cos(a) * span)},${r1(oy + Math.sin(a) * span)}`;
         const p2 = `${r1(ox + Math.cos(b) * span)},${r1(oy + Math.sin(b) * span)}`;
-        const hit = i % 6 === 0;
-        out.push(
-          `<polygon points="${ox},${oy} ${p1} ${p2}" fill="${hit ? second : ink}" opacity="${hit ? 0.9 : 0.2}"/>`
-        );
+        (i % 6 === 0 ? hits : base).push(`M${ox},${oy}L${p1}L${p2}Z`);
       }
+      if (base.length) out.push(`<path d="${base.join('')}" fill="${ink}" opacity="0.2"/>`);
+      if (hits.length) out.push(`<path d="${hits.join('')}" fill="${second}" opacity="0.9"/>`);
       break;
     }
     case 'stripes': {
       const band = w / (7 + Math.floor(rand() * 5));
       const n = Math.ceil((span * 2) / band) + 2;
       const pick = 2 * Math.floor((rand() * n) / 2);
-      const bands: string[] = [];
+      const y0 = r1(cy - span);
+      const bw = r1(band);
+      const bh = r1(span * 2);
+      const base: string[] = [];
+      const hits: string[] = [];
       for (let i = 0; i < n; i += 2) {
-        const x = cx - span + i * band;
-        const hit = i === pick || i === pick + 6;
-        bands.push(
-          `<rect x="${r1(x)}" y="${r1(cy - span)}" width="${r1(band)}" height="${r1(span * 2)}" fill="${hit ? second : ink}" opacity="${hit ? 1 : 0.2}"/>`
-        );
+        const x = r1(cx - span + i * band);
+        (i === pick || i === pick + 6 ? hits : base).push(`M${x},${y0}h${bw}v${bh}h-${bw}Z`);
       }
-      out.push(`<g transform="rotate(${r1(28 + rand() * 24)} ${cx} ${cy})">${bands.join('')}</g>`);
+      const rot = r1(28 + rand() * 24);
+      const parts: string[] = [];
+      if (base.length) parts.push(`<path d="${base.join('')}" fill="${ink}" opacity="0.2"/>`);
+      if (hits.length) parts.push(`<path d="${hits.join('')}" fill="${second}"/>`);
+      out.push(`<g transform="rotate(${rot} ${cx} ${cy})">${parts.join('')}</g>`);
       break;
     }
     case 'film': {
@@ -344,44 +348,43 @@ export function coverMotifMarkup(spec: CoverArtSpec, w = 300, h = 200): string {
           const chance = ((i / cols) * 0.55 + (j / rows) * 0.75) ** 2.2;
           if (rand() > chance) continue;
           (rand() < 0.1 ? hits : base).push(
-            `<rect x="${r1(i * size)}" y="${r1(j * size)}" width="${cell}" height="${cell}"/>`
+            `M${r1(i * size)},${r1(j * size)}h${cell}v${cell}h-${cell}Z`
           );
         }
       }
-      out.push(
-        `<g fill="${ink}" opacity="0.32">${base.join('')}</g>`,
-        `<g fill="${second}">${hits.join('')}</g>`
-      );
+      if (base.length) out.push(`<path d="${base.join('')}" fill="${ink}" opacity="0.32"/>`);
+      if (hits.length) out.push(`<path d="${hits.join('')}" fill="${second}"/>`);
       break;
     }
     case 'bars': {
       const count = 10 + Math.floor(rand() * 6);
       const slot = w / count;
       const bw = r1(slot * 0.64);
+      const capH = r1(slot * 0.22);
       const bars: string[] = [];
       const caps: string[] = [];
       for (let i = 0; i < count; i++) {
         const x = r1(i * slot + slot * 0.18);
         const top = h * (1 - (0.18 + rand() * 0.66));
-        bars.push(`<rect x="${x}" y="${r1(top)}" width="${bw}" height="${r1(h - top)}"/>`);
-        caps.push(
-          `<rect x="${x}" y="${r1(top - slot * 0.5)}" width="${bw}" height="${r1(slot * 0.22)}"/>`
-        );
+        bars.push(`M${x},${r1(top)}h${bw}v${r1(h - top)}h-${bw}Z`);
+        caps.push(`M${x},${r1(top - slot * 0.5)}h${bw}v${capH}h-${bw}Z`);
       }
       out.push(
-        `<g fill="${ink}" opacity="0.26">${bars.join('')}</g>`,
-        `<g fill="${second}">${caps.join('')}</g>`
+        `<path d="${bars.join('')}" fill="${ink}" opacity="0.26"/>`,
+        `<path d="${caps.join('')}" fill="${second}"/>`
       );
       break;
     }
     case 'lanes': {
       const lane = h / 6;
-      const parts: string[] = [];
+      const x0 = r1(-w);
+      const lw = r1(w * 3);
+      const lh = r1(lane * 0.12);
+      const strips: string[] = [];
       for (let i = -4; i < 10; i++) {
-        parts.push(
-          `<rect x="${r1(-w)}" y="${r1(i * lane)}" width="${r1(w * 3)}" height="${r1(lane * 0.12)}" fill="${ink}" opacity="0.3"/>`
-        );
+        strips.push(`M${x0},${r1(i * lane)}h${lw}v${lh}h-${lw}Z`);
       }
+      const parts: string[] = [`<path d="${strips.join('')}" fill="${ink}" opacity="0.3"/>`];
       const base = w * (0.2 + rand() * 0.25);
       for (let k = 0; k < 3; k++) {
         const x = base + k * w * 0.13;
@@ -394,6 +397,8 @@ export function coverMotifMarkup(spec: CoverArtSpec, w = 300, h = 200): string {
     }
     case 'ridges': {
       const layers = 5 + Math.floor(rand() * 3);
+      const base: string[] = [];
+      let hitPoly = '';
       for (let k = 0; k < layers; k++) {
         const y0 = h * (0.2 + (k / layers) * 0.85);
         const amp = h * (0.06 + rand() * 0.08);
@@ -403,11 +408,14 @@ export function coverMotifMarkup(spec: CoverArtSpec, w = 300, h = 200): string {
           pts.push(`${r1((w / teeth) * t)},${r1(y0 + (t % 2 === 0 ? amp : -amp))}`);
         }
         pts.push(`${r1(w + 10)},${r1(h + 10)}`);
-        const hit = k === layers - 2;
-        out.push(
-          `<polygon points="${pts.join(' ')}" fill="${hit ? second : ink}" opacity="${hit ? 0.95 : 0.16}"/>`
-        );
+        if (k === layers - 2) {
+          hitPoly = `<polygon points="${pts.join(' ')}" fill="${second}" opacity="0.95"/>`;
+        } else {
+          base.push(`<polygon points="${pts.join(' ')}"/>`);
+        }
       }
+      if (base.length) out.push(`<g fill="${ink}" opacity="0.16">${base.join('')}</g>`);
+      if (hitPoly) out.push(hitPoly);
       break;
     }
     case 'dots': {

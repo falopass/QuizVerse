@@ -44,8 +44,8 @@ export async function generateMetadata({
     title: EXPLORER_TITLE[locale],
     description:
       locale === 'es'
-        ? 'Explora el catálogo completo de QuizVerse por tema, ánimo y ritmo. Trivia, tests de personalidad y retos de fandom gratis.'
-        : 'Browse the full QuizVerse catalog by topic, mood and pace. Free trivia rounds, personality tests and fandom challenges.',
+        ? 'Explora el catálogo completo de QuizVerse por tema, ánimo y ritmo. Juega trivia, tests de personalidad y retos de fandom gratis sin registro.'
+        : 'Browse the full QuizVerse catalog by topic, mood and pace. Play free trivia rounds, personality tests and fandom challenges with no signup.',
     path: `/${locale}/quiz`,
     alternatePath: `/${locale === 'es' ? 'en' : 'es'}/quiz`,
     locale,
@@ -65,6 +65,12 @@ export default async function LocalizedQuizExplorerPage({
   // Igual que la home y la ficha: si el payload falla entero se sirve el
   // catálogo de lanzamiento, no la página de error.
   const payload = await getExplorePayload(locale).catch(() => getLaunchExplorePayload(locale));
+  const categories = payload.categories.map((category) => ({
+    id: category.id,
+    slug: category.slug,
+    name: category.name,
+    icon: category.icon,
+  }));
 
   // El catálogo es un componente cliente, así que cada objeto cruza al payload
   // RSC. Enviamos solo las primeras 24 tarjetas de la selección editorial en
@@ -97,7 +103,7 @@ export default async function LocalizedQuizExplorerPage({
       <ExploreEditorialPage
         locale={locale}
         quizzes={quizzes}
-        categories={payload.categories}
+        categories={categories}
         totalQuizzes={totalQuizzes}
         isFallback={isFallback}
         copy={{

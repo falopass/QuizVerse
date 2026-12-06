@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   title: {
-    default: `${SITE_NAME} — Personality quizzes & trivia in English and Spanish`,
+    default: `${SITE_NAME} — Free trivia and personality quizzes`,
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,

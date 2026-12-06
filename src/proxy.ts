@@ -175,6 +175,18 @@ export async function proxy(request: NextRequest) {
     NON_LOCALE_EXACT.includes(pathname)
   ) {
     if (isPageRequest(request, pathname)) {
+      if (QUERY_DYNAMIC_PAGE_RE.test(pathname) && request.nextUrl.searchParams.has('page')) {
+        const rawPage = request.nextUrl.searchParams.get('page') ?? '';
+        const safeSegment =
+          rawPage && !rawPage.includes('/') ? encodeURIComponent(rawPage) : '_invalid';
+        const rewriteUrl = request.nextUrl.clone();
+        rewriteUrl.pathname = `${pathname.replace(/\/$/, '')}/page/${safeSegment}`;
+        const rewrite = NextResponse.rewrite(rewriteUrl, { request });
+        for (const cookie of response.cookies.getAll()) {
+          rewrite.cookies.set(cookie);
+        }
+        response = rewrite;
+      }
       // No escribir Vary aquí: OpenNext da prioridad al proxy y sustituiría
       // los selectores RSC que añade Next (no los combina).
       const hasDynamicQuery =

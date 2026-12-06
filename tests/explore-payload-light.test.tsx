@@ -13,8 +13,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { render } from '@testing-library/react';
 import type { Category, ExploreCardQuiz, Quiz } from '@/types/quiz';
 
+type ExploreCategories = Array<Pick<Category, 'id' | 'slug' | 'name'> & { icon?: string | null }>;
+
 const exploreMocks = vi.hoisted(() => ({
-  lastProps: null as { quizzes: ExploreCardQuiz[]; categories: Category[] } | null,
+  lastProps: null as { quizzes: ExploreCardQuiz[]; categories: ExploreCategories } | null,
 }));
 
 vi.mock('@/lib/data/public', () => ({
@@ -39,7 +41,7 @@ vi.mock('@/lib/i18n/dictionaries', () => ({
 }));
 
 vi.mock('@/components/home/explore-editorial-page', () => ({
-  ExploreEditorialPage: (props: { quizzes: ExploreCardQuiz[]; categories: Category[] }) => {
+  ExploreEditorialPage: (props: { quizzes: ExploreCardQuiz[]; categories: ExploreCategories }) => {
     exploreMocks.lastProps = props;
     return <div data-testid="explore-editorial" />;
   },
@@ -222,7 +224,9 @@ describe('explorador: payload ligero (QUAL-51)', () => {
     }
     expect(quizzes[0].title).toBe('Trivia de cine');
     expect(quizzes[1].title).toBe('¿Qué personaje eres?');
-    expect(categories).toEqual([MOVIES]);
+    expect(categories).toEqual([
+      { id: MOVIES.id, slug: MOVIES.slug, name: MOVIES.name, icon: MOVIES.icon },
+    ]);
   });
 
   it('sigue emitiendo el ItemList del JSON-LD', async () => {
