@@ -263,8 +263,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
                   >
                     widget builder
                   </Link>{' '}
-                  creates the embed code with attribution. Before writing, you can also review
-                  the{' '}
+                  creates the embed code with attribution. Before writing, you can also review the{' '}
                   <Link href={localizeHref(lang, '/faq')} className="text-accent-primary underline">
                     FAQ
                   </Link>
