@@ -21,5 +21,5 @@ export async function generateMetadata({ params }: CategoryProps): Promise<Metad
 
 export default async function LocalizedCategoryPage({ params }: CategoryProps) {
   const { locale, slug } = await params;
-  return <CategoryHubPage locale={locale} slug={slug} page={1} />;
+  return CategoryHubPage({ locale, slug, page: 1 });
 }

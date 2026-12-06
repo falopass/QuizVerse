@@ -21,5 +21,5 @@ export async function generateMetadata({ params }: PaginatedCategoryProps): Prom
 
 export default async function LocalizedCategoryPaginatedPage({ params }: PaginatedCategoryProps) {
   const { locale, slug, page } = await params;
-  return <CategoryHubPage locale={locale} slug={slug} page={parseRoutePage(page)} />;
+  return CategoryHubPage({ locale, slug, page: parseRoutePage(page) });
 }
