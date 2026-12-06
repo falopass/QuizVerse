@@ -292,6 +292,16 @@ export function getCategoryLabelBySlug(slug: string, locale: Locale): string {
   return locale === 'es' ? (CATEGORY_ES_NAMES[name.toLowerCase()] ?? name) : name;
 }
 
+export function categoryHubHeading(slug: string, name: string, locale: Locale): string {
+  if (slug === 'trivia') {
+    return locale === 'es' ? 'Quizzes de trivia para jugar' : 'Trivia quizzes to play';
+  }
+  if (slug === 'personality') {
+    return locale === 'es' ? 'Tests de personalidad' : 'Personality quizzes & tests';
+  }
+  return locale === 'es' ? `Quizzes de ${name}` : `${name} quizzes`;
+}
+
 export function getLocalizedTypeLabel(type: Quiz['quiz_type'], locale: Locale) {
   return TYPE_COPY[type][locale];
 }

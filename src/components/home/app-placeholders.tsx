@@ -69,9 +69,9 @@ export function EditorialLoadingStage({
               <div className="surface-panel flex min-h-[340px] flex-col justify-between p-6 md:p-8">
                 <div className="space-y-4">
                   <p className="eyebrow">{eyebrow}</p>
-                  <h1 className="font-display text-text-primary max-w-3xl text-3xl font-normal md:text-5xl">
+                  <p className="font-display text-text-primary max-w-3xl text-3xl font-normal md:text-5xl">
                     {title}
-                  </h1>
+                  </p>
                   <p className="text-text-secondary max-w-2xl text-base leading-7">{body}</p>
                 </div>
                 <Skeleton className="mt-8 h-12 w-48 rounded-full" />
@@ -94,9 +94,9 @@ export function EditorialLoadingStage({
           <>
             <section className="surface-panel p-6 md:p-8">
               <p className="eyebrow">{eyebrow}</p>
-              <h1 className="font-display text-text-primary mt-3 max-w-3xl text-3xl font-normal md:text-5xl">
+              <p className="font-display text-text-primary mt-3 max-w-3xl text-3xl font-normal md:text-5xl">
                 {title}
-              </h1>
+              </p>
               <p className="text-text-secondary mt-4 max-w-2xl text-base leading-7">{body}</p>
               <Skeleton className="mt-6 h-12 w-full" />
               <div className="mt-4 flex flex-wrap gap-2">
@@ -275,9 +275,9 @@ export function EditorialLoadingStage({
         ) : (
           <section className="surface-panel p-6 md:p-8">
             <p className="eyebrow">{eyebrow}</p>
-            <h1 className="font-display text-text-primary mt-3 max-w-3xl text-3xl font-normal md:text-5xl">
+            <p className="font-display text-text-primary mt-3 max-w-3xl text-3xl font-normal md:text-5xl">
               {title}
-            </h1>
+            </p>
             <p className="text-text-secondary mt-4 max-w-2xl text-base leading-7">{body}</p>
           </section>
         )}

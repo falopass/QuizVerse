@@ -25,16 +25,30 @@ interface LocalePageProps {
 
 const HOME_COPY = {
   en: {
-    title: 'QuizVerse — Free trivia and personality quizzes in English and Spanish',
+    title: 'QuizVerse — Free trivia and personality quizzes',
     description:
       'Play free factual trivia and playful personality quizzes in English and Spanish. Pick a game, answer in minutes and share your result.',
   },
   es: {
-    title: 'QuizVerse — Trivia y tests de personalidad gratis en español e inglés',
+    title: 'QuizVerse — Trivia y tests de personalidad gratis',
     description:
       'Juega trivia factual y tests de personalidad lúdicos gratis en español e inglés. Elige un juego, responde en minutos y comparte tu resultado.',
   },
 } as const;
+
+type HomeQuiz = ReturnType<typeof collectHomeQuizzes>[number];
+
+function toHomeCardQuiz(quiz: HomeQuiz) {
+  return {
+    id: quiz.id,
+    slug: quiz.slug,
+    title: quiz.title,
+    quiz_type: quiz.quiz_type,
+    estimated_minutes: quiz.estimated_minutes,
+    cover_image_url: quiz.cover_image_url,
+    category: quiz.category ? { name: quiz.category.name, slug: quiz.category.slug } : null,
+  };
+}
 
 export async function generateMetadata({ params }: LocalePageProps): Promise<Metadata> {
   const { locale } = await params;
@@ -160,7 +174,7 @@ export default async function LocalizedHomePage({ params }: LocalePageProps) {
             aria-label={`${dictionary.arcade.featured} / 001 ${lead.title}`}
           >
             <QuizCoverArt
-              quiz={lead}
+              quiz={toHomeCardQuiz(lead)}
               locale={locale}
               decorative
               priorityLabel={`${dictionary.arcade.featured} / 001`}
@@ -189,7 +203,7 @@ export default async function LocalizedHomePage({ params }: LocalePageProps) {
         </div>
         <div className="arcade-grid">
           {games.slice(0, 9).map((quiz) => (
-            <EditorialQuizCard key={quiz.id} quiz={quiz} locale={locale} />
+            <EditorialQuizCard key={quiz.id} quiz={toHomeCardQuiz(quiz)} locale={locale} />
           ))}
         </div>
         <div className="arcade-more flex flex-wrap items-center gap-4">

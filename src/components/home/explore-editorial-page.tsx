@@ -107,7 +107,7 @@ function mapCatalogCardToExploreCard(
 interface ExploreCatalogPageProps {
   locale: Locale;
   quizzes: ExploreCardQuiz[];
-  categories: Category[];
+  categories: Array<Pick<Category, 'id' | 'slug' | 'name'> & { icon?: string | null }>;
   totalQuizzes?: number;
   isFallback?: boolean;
   copy: {

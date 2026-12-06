@@ -18,6 +18,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 import { generateMetadata } from '@/app/[locale]/category/[slug]/page';
+import * as paginatedCategory from '@/app/[locale]/category/[slug]/page/[page]/page';
 
 const MOVIES: Category = {
   id: 'cat-movies',
@@ -150,9 +151,8 @@ describe('generateMetadata · categoría paginada', () => {
       payload({ page: 2, quizzes: [makeQuiz({ slug: 'quiz-2' })] })
     );
 
-    const metadata = await generateMetadata({
-      params: Promise.resolve({ locale: 'en', slug: 'movies-tv' }),
-      searchParams: Promise.resolve({ page: '2' }),
+    const metadata = await paginatedCategory.generateMetadata({
+      params: Promise.resolve({ locale: 'en', slug: 'movies-tv', page: '2' }),
     });
 
     expect(dbMocks.getCategoryPayload).toHaveBeenCalledWith('movies-tv', 'en', 2);
@@ -166,7 +166,6 @@ describe('generateMetadata · categoría paginada', () => {
 
     const metadata = await generateMetadata({
       params: Promise.resolve({ locale: 'en', slug: 'movies-tv' }),
-      searchParams: Promise.resolve({}),
     });
 
     expect(dbMocks.getCategoryPayload).toHaveBeenCalledWith('movies-tv', 'en', 1);
@@ -178,18 +177,16 @@ describe('generateMetadata · categoría paginada', () => {
   it('una página fuera de rango devuelve el título de no encontrado', async () => {
     dbMocks.getCategoryPayload.mockResolvedValue(payload({ quizzes: [] }));
 
-    const metadata = await generateMetadata({
-      params: Promise.resolve({ locale: 'en', slug: 'movies-tv' }),
-      searchParams: Promise.resolve({ page: '9' }),
+    const metadata = await paginatedCategory.generateMetadata({
+      params: Promise.resolve({ locale: 'en', slug: 'movies-tv', page: '9' }),
     });
 
     expect(titleText(metadata)).toBe('Page not found');
   });
 
   it('un ?page inválido no consulta el payload', async () => {
-    const metadata = await generateMetadata({
-      params: Promise.resolve({ locale: 'en', slug: 'movies-tv' }),
-      searchParams: Promise.resolve({ page: 'abc' }),
+    const metadata = await paginatedCategory.generateMetadata({
+      params: Promise.resolve({ locale: 'en', slug: 'movies-tv', page: 'abc' }),
     });
 
     expect(titleText(metadata)).toBe('Page not found');

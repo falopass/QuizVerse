@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { generateMetadata as generateHomeMetadata } from '@/app/[locale]/(inicio)/page';
 import { generateCategoryMetadata, resolveTitle } from '@/lib/seo/metadata';
 
 describe('resolveTitle', () => {
@@ -35,5 +36,19 @@ describe('generateCategoryMetadata', () => {
       quizCount: 12,
     });
     expect(typeof metadata.title).toBe('string');
+  });
+});
+
+describe('home metadata', () => {
+  it('keeps localized titles within 60 chars and descriptions in SERP range', async () => {
+    for (const locale of ['en', 'es'] as const) {
+      const metadata = await generateHomeMetadata({ params: Promise.resolve({ locale }) });
+      const title = String(metadata.openGraph?.title ?? '');
+      const descriptionLength = metadata.description?.length ?? 0;
+
+      expect(title.length).toBeLessThanOrEqual(60);
+      expect(descriptionLength).toBeGreaterThanOrEqual(120);
+      expect(descriptionLength).toBeLessThanOrEqual(158);
+    }
   });
 });
