@@ -14,5 +14,9 @@ export default async function EmbedLayout({
 }) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
-  return <SiteDocument locale={locale}>{children}</SiteDocument>;
+  return (
+    <SiteDocument locale={locale} includeAdSense={false}>
+      {children}
+    </SiteDocument>
+  );
 }

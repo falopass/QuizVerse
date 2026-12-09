@@ -8,6 +8,7 @@ import { AppTelemetry } from '@/components/layout/app-telemetry';
 import { WebVitals } from '@/components/layout/web-vitals';
 import { CookieConsentBanner } from '@/components/shared/cookie-consent';
 import { JsonLd } from '@/components/seo/json-ld';
+import { serverAdsPublisherId } from '@/lib/ads/server';
 import { buildGraph, organizationNode, websiteNode } from '@/lib/seo/structured-data';
 import type { Locale } from '@/lib/i18n/dictionaries';
 import {
@@ -131,8 +132,53 @@ export const viewport: Viewport = {
   themeColor: '#101019',
 };
 
+const ADSENSE_SCRIPT_URL = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
+
 /** Documento compartido por los layouts raíz; nunca lee datos de la petición. */
-export function SiteDocument({ children, locale }: { children: React.ReactNode; locale: Locale }) {
+export function SiteDocument({
+  children,
+  locale,
+  includeAdSense = true,
+}: {
+  children: React.ReactNode;
+  locale: Locale;
+  includeAdSense?: boolean;
+}) {
+  const adsPublisher = includeAdSense ? serverAdsPublisherId() : null;
+  const body = (
+    <body className="bg-bg-primary text-text-primary h-full antialiased">
+      <JsonLd data={buildGraph([organizationNode(), websiteNode(locale)])} />
+      <SupabaseProvider>
+        <ToastProvider>
+          <AppTelemetry />
+          <WebVitals />
+          {children}
+          <ToastViewport />
+          <CookieConsentBanner />
+        </ToastProvider>
+      </SupabaseProvider>
+    </body>
+  );
+
+  if (adsPublisher) {
+    const adsScriptSrc = `${ADSENSE_SCRIPT_URL}?client=${encodeURIComponent(adsPublisher)}`;
+    return (
+      <html
+        lang={locale}
+        className={`h-full ${archivo.variable} ${bricolage.variable}`}
+        suppressHydrationWarning
+        data-scroll-behavior="smooth"
+      >
+        {/* eslint-disable-next-line @next/next/no-head-element */}
+        <head>
+          <meta name="google-adsense-account" content={adsPublisher} />
+          <script async src={adsScriptSrc} crossOrigin="anonymous" />
+        </head>
+        {body}
+      </html>
+    );
+  }
+
   return (
     <html
       lang={locale}
@@ -140,18 +186,7 @@ export function SiteDocument({ children, locale }: { children: React.ReactNode; 
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >
-      <body className="bg-bg-primary text-text-primary h-full antialiased">
-        <JsonLd data={buildGraph([organizationNode(), websiteNode(locale)])} />
-        <SupabaseProvider>
-          <ToastProvider>
-            <AppTelemetry />
-            <WebVitals />
-            {children}
-            <ToastViewport />
-            <CookieConsentBanner />
-          </ToastProvider>
-        </SupabaseProvider>
-      </body>
+      {body}
     </html>
   );
 }

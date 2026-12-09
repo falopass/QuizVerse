@@ -46,7 +46,9 @@ beforeEach(() => {
   observers = [];
   vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver);
   document.head
-    .querySelectorAll('script[data-quizverse-adsense]')
+    .querySelectorAll(
+      'script[data-quizverse-adsense], script[src^="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'
+    )
     .forEach((script) => script.remove());
   delete window.adsbygoogle;
 });
@@ -134,5 +136,24 @@ describe('AdSlot', () => {
     expect(observers).toHaveLength(1);
     act(() => observers[0].callback([{ isIntersecting: true }]));
     expect(adScript()).not.toBeNull();
+  });
+
+  it('no duplica el script si el documento ya incluyó adsbygoogle.js en <head>', () => {
+    setAdsEnv();
+    grantConsent('all');
+    const existing = document.createElement('script');
+    existing.async = true;
+    existing.src =
+      'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-123456';
+    document.head.appendChild(existing);
+
+    render(<AdSlot placement="home" locale="en" />);
+    act(() => observers[0].callback([{ isIntersecting: true }]));
+
+    const scripts = document.head.querySelectorAll(
+      'script[src^="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'
+    );
+    expect(scripts).toHaveLength(1);
+    expect(window.adsbygoogle).toHaveLength(1);
   });
 });
