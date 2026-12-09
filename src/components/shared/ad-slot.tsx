@@ -14,6 +14,7 @@ const AD_HEIGHT = 100;
 const LABEL: Record<Locale, string> = { en: 'Advertisement', es: 'Publicidad' };
 
 const ADSENSE_SCRIPT = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
+const ADSENSE_SCRIPT_SELECTOR = `script[data-quizverse-adsense], script[src^="${ADSENSE_SCRIPT}"]`;
 
 declare global {
   interface Window {
@@ -22,7 +23,7 @@ declare global {
 }
 
 function ensureAdSenseScript(publisherId: string) {
-  if (document.querySelector('script[data-quizverse-adsense]')) return;
+  if (document.querySelector(ADSENSE_SCRIPT_SELECTOR)) return;
   const script = document.createElement('script');
   script.async = true;
   script.crossOrigin = 'anonymous';

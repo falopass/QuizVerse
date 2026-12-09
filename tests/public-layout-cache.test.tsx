@@ -1,7 +1,7 @@
 import React from 'react';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const request = vi.hoisted(() => ({
   cookies: vi.fn(() => {
@@ -67,5 +67,46 @@ describe('documento público cacheable', () => {
       const source = readFileSync(join(__dirname, '../src', file), 'utf8');
       expect(source).not.toMatch(/from ['"]next\/headers['"]|\b(?:cookies|headers)\s*\(/);
     }
+  });
+
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('inyecta el script y meta de AdSense en <head> cuando el publisher está configurado', () => {
+    vi.stubEnv('NEXT_PUBLIC_ADSENSE_PUBLISHER_ID', 'ca-pub-4950005977906560');
+    const document = SiteDocument({ locale: 'en', children: <p>public</p> });
+    const [head, body] = React.Children.toArray(document.props.children) as React.ReactElement<{
+      children?: React.ReactNode;
+    }>[];
+    expect(head.type).toBe('head');
+    expect(body.type).toBe('body');
+    const headChildren = React.Children.toArray(head.props.children) as React.ReactElement<{
+      name?: string;
+      content?: string;
+      async?: boolean;
+      src?: string;
+      crossOrigin?: string;
+    }>[];
+    expect(headChildren).toHaveLength(2);
+    expect(headChildren[0].type).toBe('meta');
+    expect(headChildren[0].props).toEqual({
+      name: 'google-adsense-account',
+      content: 'ca-pub-4950005977906560',
+    });
+    expect(headChildren[1].type).toBe('script');
+    expect(headChildren[1].props).toEqual({
+      async: true,
+      src: 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4950005977906560',
+      crossOrigin: 'anonymous',
+    });
+  });
+
+  it('omite el script de AdSense en embed aunque el publisher esté configurado', async () => {
+    vi.stubEnv('NEXT_PUBLIC_ADSENSE_PUBLISHER_ID', 'ca-pub-4950005977906560');
+    const tree = await EmbedLayout({
+      children: <p>embed</p>,
+      params: Promise.resolve({ locale: 'en' }),
+    });
+    const document = SiteDocument(tree.props);
+    expect(document.props.children.type).toBe('body');
   });
 });
