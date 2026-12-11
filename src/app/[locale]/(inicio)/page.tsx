@@ -27,12 +27,12 @@ const HOME_COPY = {
   en: {
     title: 'QuizVerse — Free trivia and personality quizzes',
     description:
-      'Play free factual trivia and playful personality quizzes in English and Spanish. Pick a game, answer in minutes and share your result.',
+      'Play 734 free trivia and personality quizzes in English and Spanish. Finish in minutes with no account required.',
   },
   es: {
     title: 'QuizVerse — Trivia y tests de personalidad gratis',
     description:
-      'Juega trivia factual y tests de personalidad lúdicos gratis en español e inglés. Elige un juego, responde en minutos y comparte tu resultado.',
+      'Juega 734 quizzes de trivia y personalidad gratis en español e inglés. Termina en minutos y comparte tu resultado.',
   },
 } as const;
 
