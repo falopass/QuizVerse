@@ -110,6 +110,12 @@ function contentSecurityPolicy(frameAncestors: string | null): string {
     ...(supabaseOrigin !== 'https://*.supabase.co' ? [supabaseOrigin] : []),
     'https://images.unsplash.com',
     'https://images.pexels.com',
+    // Insignias de directorios en el pie.
+    'https://twelve.tools',
+    'https://nicklaunches.com',
+    'https://dailypings.com',
+    'https://another.directory',
+    'https://huzzler.so',
     'https://pixabay.com',
     ...(ads ? ['https://*.googlesyndication.com'] : []),
   ].join(' ');

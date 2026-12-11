@@ -3416,3 +3416,19 @@ body:has(.cookie-consent-banner):not(:has(.arcade-play-page, .arcade-play-screen
   --font-display: var(--font-archivo), Impact, sans-serif;
 }
 /* === fin QA final === */
+
+/* Insignias de directorios (backlinks) en el pie */
+.arcade-featured-on {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0 0.25rem;
+}
+.arcade-featured-on img {
+  display: block;
+  height: 36px;
+  width: auto;
+}
