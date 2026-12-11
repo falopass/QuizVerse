@@ -6,11 +6,41 @@ import type { Dictionary, Locale } from '@/lib/i18n/dictionaries';
 
 // Insignias de directorios de startups (backlinks), pedidas por el dueño el 11 dic 2026.
 const featuredOn: { name: string; href: string; img: string; width?: number; height: number }[] = [
-  { name: 'Twelve Tools', href: 'https://twelve.tools/', img: 'https://twelve.tools/badge0-light.svg', width: 148, height: 40 },
-  { name: 'Nick Launches', href: 'https://nicklaunches.com/', img: 'https://nicklaunches.com/badges/featured.png', width: 174, height: 40 },
-  { name: 'DailyPings', href: 'https://dailypings.com/', img: 'https://dailypings.com/badge.svg', height: 40 },
-  { name: 'another.directory', href: 'https://another.directory/', img: 'https://another.directory/badges/listed-light.svg', width: 178, height: 40 },
-  { name: 'Huzzler', href: 'https://huzzler.so/products/1TtXEo6Biw/quizverse-org?utm_source=huzzler_product_website&utm_medium=badge&utm_campaign=free_listing', img: 'https://huzzler.so/assets/images/embeddable-badges/featured.png', width: 116, height: 40 },
+  {
+    name: 'Twelve Tools',
+    href: 'https://twelve.tools/',
+    img: 'https://twelve.tools/badge0-light.svg',
+    width: 148,
+    height: 40,
+  },
+  {
+    name: 'Nick Launches',
+    href: 'https://nicklaunches.com/',
+    img: 'https://nicklaunches.com/badges/featured.png',
+    width: 174,
+    height: 40,
+  },
+  {
+    name: 'DailyPings',
+    href: 'https://dailypings.com/',
+    img: 'https://dailypings.com/badge.svg',
+    width: 150,
+    height: 40,
+  },
+  {
+    name: 'another.directory',
+    href: 'https://another.directory/',
+    img: 'https://another.directory/badges/listed-light.svg',
+    width: 178,
+    height: 40,
+  },
+  {
+    name: 'Huzzler',
+    href: 'https://huzzler.so/products/1TtXEo6Biw/quizverse-org?utm_source=huzzler_product_website&utm_medium=badge&utm_campaign=free_listing',
+    img: 'https://huzzler.so/assets/images/embeddable-badges/featured.png',
+    width: 116,
+    height: 40,
+  },
 ];
 
 export function Footer({
