@@ -115,6 +115,7 @@ function contentSecurityPolicy(frameAncestors: string | null): string {
     'https://nicklaunches.com',
     'https://dailypings.com',
     'https://another.directory',
+    'https://startuptrusted.com',
     'https://huzzler.so',
     'https://pixabay.com',
     ...(ads ? ['https://*.googlesyndication.com'] : []),
