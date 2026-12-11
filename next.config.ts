@@ -111,6 +111,12 @@ function contentSecurityPolicy(frameAncestors: string | null): string {
     'https://images.unsplash.com',
     'https://images.pexels.com',
     'https://pixabay.com',
+    // Insignias de directorios en el pie.
+    'https://twelve.tools',
+    'https://nicklaunches.com',
+    'https://dailypings.com',
+    'https://another.directory',
+    'https://huzzler.so',
     ...(ads ? ['https://*.googlesyndication.com'] : []),
   ].join(' ');
 
