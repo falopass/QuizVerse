@@ -35,6 +35,13 @@ const featuredOn: { name: string; href: string; img: string; width?: number; hei
     height: 40,
   },
   {
+    name: 'StartupTrusted',
+    href: 'https://startuptrusted.com/?ref=quizverse.org',
+    img: 'https://startuptrusted.com/api/badge?type=featured&style=light',
+    width: 178,
+    height: 40,
+  },
+  {
     name: 'Huzzler',
     href: 'https://huzzler.so/products/1TtXEo6Biw/quizverse-org?utm_source=huzzler_product_website&utm_medium=badge&utm_campaign=free_listing',
     img: 'https://huzzler.so/assets/images/embeddable-badges/featured.png',
