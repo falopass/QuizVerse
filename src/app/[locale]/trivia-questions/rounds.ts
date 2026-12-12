@@ -25,7 +25,7 @@ export const rounds = {
       total: 8,
       cards: [
         ['Roughly what fraction of our water is in the ocean?', '97%'],
-        ['How deep is the ocean on average, to the nearest 100 m?', '3.6 km'],
+        ['What average ocean depth does NASA give for Earth?', '3.6 km'],
         ['How many main layers make up Earth?', 'Four'],
         ['Which is thicker, the mantle or the crust?', 'The mantle'],
         ['What is the equatorial diameter of Earth in km?', 'About 12,756 km'],
@@ -87,7 +87,7 @@ export const rounds = {
       total: 8,
       cards: [
         ['¿Qué porcentaje del agua terrestre está en el océano?', 'Un 97 %'],
-        ['¿Cuál es la profundidad media del océano, en km?', 'Unos 3,6 km'],
+        ['¿Qué profundidad media del océano indica la NASA?', 'Unos 3,6 km'],
         ['¿Cuántas capas principales tiene la Tierra?', 'Cuatro'],
         ['¿Qué capa es más gruesa, el manto o la corteza?', 'El manto'],
         ['¿Cuánto mide el diámetro ecuatorial terrestre?', 'Unos 12.756 km'],
