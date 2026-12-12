@@ -96,6 +96,7 @@ const EDITORIAL_PAGES = [
   '/daily',
   '/novedades',
   '/indice',
+  '/trivia-questions',
   '/about',
   '/faq',
   '/contact',

@@ -54,6 +54,14 @@ const PAGES: Array<{ path: string; label: Record<Locale, string>; note: Record<L
       note: { en: 'Browse every published quiz.', es: 'Explora todos los quizzes publicados.' },
     },
     {
+      path: '/trivia-questions',
+      label: { en: 'Trivia questions and answers', es: 'Preguntas de cultura general' },
+      note: {
+        en: '20 practice questions in four rounds with answers and sources from NASA and NIST.',
+        es: '20 preguntas de práctica en cuatro rondas con respuestas y fuentes de NASA y NIST.',
+      },
+    },
+    {
       path: '/leaderboard',
       label: { en: 'Leaderboard', es: 'Tabla de posiciones' },
       note: { en: 'Top players and rankings.', es: 'Mejores jugadores y clasificaciones.' },

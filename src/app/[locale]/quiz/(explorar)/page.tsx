@@ -173,6 +173,12 @@ export default async function LocalizedQuizExplorerPage({
             {locale === 'es' ? 'Tests de personalidad' : 'Personality tests'}
           </Link>
           <Link
+            href={localizeHref(locale, '/trivia-questions')}
+            className="text-accent-primary underline underline-offset-4"
+          >
+            {locale === 'es' ? 'Preguntas de cultura general' : 'Trivia questions and answers'}
+          </Link>
+          <Link
             href={localizeHref(locale, '/indice')}
             className="text-accent-primary underline underline-offset-4"
           >
