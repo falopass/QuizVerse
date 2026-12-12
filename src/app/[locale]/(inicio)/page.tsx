@@ -228,6 +228,12 @@ export default async function LocalizedHomePage({ params }: LocalePageProps) {
             {dictionary.footer.whatsNew} ↗
           </Link>
           <Link
+            href={localizeHref(locale, '/trivia-questions')}
+            className="text-accent-primary text-xs font-semibold"
+          >
+            {locale === 'es' ? 'Preguntas de cultura general' : 'Trivia questions and answers'}
+          </Link>
+          <Link
             href={localizeHref(locale, '/indice')}
             className="text-accent-primary text-xs font-semibold"
           >

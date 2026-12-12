@@ -92,7 +92,7 @@ function isPageRequest(request: NextRequest, pathname: string) {
 // Lista cerrada de páginas sin personalización de servidor. Next decide si la
 // respuesta es ISR, redirect, 404 o error; nunca forzamos `public` desde aquí.
 const CACHEABLE_PAGE_RE =
-  /^\/(en|es)(?:\/(?:quiz(?:\/[^/.]+)?|category\/[^/.]+|daily|fandom\/[^/.]+|indice|novedades|about|faq|privacy|terms|contact|widget))?\/?$/;
+  /^\/(en|es)(?:\/(?:quiz(?:\/[^/.]+)?|category\/[^/.]+|daily|fandom\/[^/.]+|indice|trivia-questions|novedades|about|faq|privacy|terms|contact|widget))?\/?$/;
 
 // `/[locale]/category/[slug]?page=N` varía por query string: solo la página 1
 // limpia (sin query) pasa sin `private, no-cache` para no mezclar páginas en
