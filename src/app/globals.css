@@ -338,6 +338,13 @@ select {
 .arcade-logo span {
   color: var(--accent-primary);
 }
+.arcade-logo-img {
+  display: block;
+  height: 48px;
+  width: auto;
+  max-width: min(190px, 50vw);
+  object-fit: contain;
+}
 .arcade-nav {
   display: flex;
   align-items: center;

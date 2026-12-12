@@ -27,11 +27,15 @@ const HOME_COPY = {
   en: {
     title: 'QuizVerse — Free trivia and personality quizzes',
     description:
+      'Play 734 free trivia and personality quizzes in English and Spanish. Finish in minutes with no account required and share your score.',
+    ogDescription:
       'Play 734 free trivia and personality quizzes in English and Spanish. Finish in minutes with no account required.',
   },
   es: {
     title: 'QuizVerse — Trivia y tests de personalidad gratis',
     description:
+      'Juega 734 quizzes de trivia y personalidad gratis en español e inglés. Termina en minutos sin cuenta y comparte tu resultado al instante.',
+    ogDescription:
       'Juega 734 quizzes de trivia y personalidad gratis en español e inglés. Termina en minutos y comparte tu resultado.',
   },
 } as const;
@@ -55,7 +59,7 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
   if (!hasLocale(locale)) return {};
   const copy = HOME_COPY[locale];
 
-  return buildMetadata({
+  const meta = buildMetadata({
     title: copy.title,
     absoluteTitle: true,
     description: copy.description,
@@ -65,6 +69,13 @@ export async function generateMetadata({ params }: LocalePageProps): Promise<Met
     image: homeOgImage(locale),
     imageAlt: 'QuizVerse',
   });
+  return {
+    ...meta,
+    openGraph: {
+      ...meta.openGraph,
+      description: copy.ogDescription,
+    },
+  };
 }
 
 export default async function LocalizedHomePage({ params }: LocalePageProps) {
