@@ -24,19 +24,18 @@ const copy = {
       'Host a free quiz night with 20 trivia questions and answers in four rounds. Reveal each answer, keep score, then play the full quizzes online.',
     social: 'Four rounds, 20 trivia questions. Open each answer when everyone has made a guess.',
     intro:
-      'These 20 general knowledge questions cover everyday facts, geography, planets and history. Read each question aloud and give everyone a chance to answer before opening it. Award one point for each correct answer. With five questions per round, a perfect score is 20.',
-    source:
-      'QuizVerse selected five questions from each of the four quizzes below. The full games include these questions.',
+      'These 20 general knowledge questions cover measurements, Earth, Venus and Apollo 12. Read each question aloud and give everyone a chance to answer before opening it. Award one point for each correct answer. With five questions per round, a perfect score is 20.',
+    source: 'Pick a practice round or try a separate scored game on a related topic.',
     faq: [
       {
         question: 'What is a trivia question?',
         answer:
-          'A trivia question asks for a fact you can check, such as the capital of Canada. The answer is Ottawa. A personality quiz works differently because it asks about your preferences.',
+          'A trivia question asks for a fact you can check, such as the launch month of Apollo 12. A personality quiz works differently because it asks about your preferences.',
       },
       {
         question: 'What are some good family trivia questions?',
         answer:
-          'Start with a familiar clue, like the planet nicknamed the Red Planet. Then try a question about a place, a book or a date. Let a different player read each round so everyone gets a turn.',
+          'Start with a familiar clue, like the length of half a kilometer in meters. Then try a question about a place, a book or a date. Let a different player read each round so everyone gets a turn.',
       },
     ],
   },
@@ -46,19 +45,18 @@ const copy = {
       'Juega con 20 preguntas de cultura general y sus respuestas. Elige una de cuatro rondas, descubre cada solución y sigue con el quiz completo gratis.',
     social: 'Juega cuatro rondas de cultura general. Abre cada respuesta cuando quieras.',
     intro:
-      'Estas 20 preguntas de cultura general se reparten entre conocimientos básicos, geografía, planetas e historia. Lee cada pregunta en voz alta y espera a que todos respondan antes de abrir la solución. Cada acierto vale un punto. Hay cinco preguntas por ronda y puedes sumar hasta 20 puntos.',
-    source:
-      'QuizVerse seleccionó cinco preguntas de cada uno de los cuatro quizzes de la tabla. Los juegos completos incluyen esas preguntas.',
+      'Estas 20 preguntas de cultura general se reparten entre medidas, la Tierra, Venus y el Apolo 12. Lee cada pregunta en voz alta y espera a que todos respondan antes de abrir la solución. Cada acierto vale un punto. Hay cinco preguntas por ronda y puedes sumar hasta 20 puntos.',
+    source: 'Elige una ronda de práctica o un juego con puntaje sobre un tema relacionado.',
     faq: [
       {
         question: '¿Qué es una pregunta de trivia?',
         answer:
-          'Es una pregunta sobre un dato que puedes comprobar, como la capital de Canadá. La respuesta es Ottawa. En un test de personalidad, en cambio, respondes según tus preferencias.',
+          'Es una pregunta sobre un dato que puedes comprobar, como el mes de lanzamiento del Apolo 12. En un test de personalidad, en cambio, respondes según tus preferencias.',
       },
       {
         question: '¿Qué preguntas de cultura general sirven para jugar en familia?',
         answer:
-          'Empieza por una pista conocida, como el apodo del planeta rojo. Luego alterna preguntas sobre lugares, libros y fechas. Cambien de lector en cada ronda para que todos puedan participar.',
+          'Empieza por una pista conocida, como los metros que tiene medio kilómetro. Luego alterna preguntas sobre lugares, libros y fechas. Cambien de lector en cada ronda para que todos puedan participar.',
       },
     ],
   },
@@ -91,7 +89,7 @@ export default async function TriviaQuestionsPage({ params }: Props) {
     { name: text.title, path },
   ];
   const games = rounds[locale].map((round) => ({
-    name: round.topic,
+    name: round.game,
     path: quizPath(locale, round.slug),
   }));
 
@@ -135,10 +133,9 @@ export default async function TriviaQuestionsPage({ params }: Props) {
                 <td>
                   <Link
                     href={quizPath(locale, round.slug)}
-                    aria-label={`${round.topic} · ${round.total} ${es ? 'preguntas' : 'questions'}`}
                     className="text-accent-primary underline"
                   >
-                    {round.total} {es ? 'preguntas' : 'questions'} ↗
+                    {round.game} ({round.total}) ↗
                   </Link>
                 </td>
               </tr>
@@ -156,6 +153,12 @@ export default async function TriviaQuestionsPage({ params }: Props) {
                 <p className="text-accent-primary pb-3 font-semibold">{answer}</p>
               </details>
             ))}
+            <p className="text-text-secondary mt-4 text-sm">
+              {es ? 'Fuente' : 'Source'} ·{' '}
+              <a href={round.url} className="underline">
+                {round.source} · {round.topic}
+              </a>
+            </p>
           </section>
         ))}
         <section className="my-10">
