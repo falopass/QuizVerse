@@ -93,7 +93,17 @@ export function FloatingNav(props: FloatingNavProps) {
     <header className="arcade-header">
       <div className="arcade-wrap arcade-header-inner">
         <Link href={localizeHref(locale, '/')} className="arcade-logo" aria-label="QuizVerse">
-          QUIZ<span>VERSE</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/logo-nav-2x.png"
+            srcSet="/brand/logo-nav-1x.png 1x, /brand/logo-nav-2x.png 2x, /brand/logo-nav-3x.png 3x"
+            width={166}
+            height={48}
+            alt="QuizVerse"
+            decoding="async"
+            fetchPriority="high"
+            className="arcade-logo-img"
+          />
         </Link>
         <nav className="arcade-nav" aria-label={labels.mainNavigation}>
           <Link
