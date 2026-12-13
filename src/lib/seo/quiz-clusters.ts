@@ -34,7 +34,6 @@ export const QUIZ_TOPIC_CLUSTERS: readonly QuizTopicCluster[] = [
       'en-2026-movie-culture-trivia',
       'en-2026-streaming-culture-trivia',
       'en-2026-gaming-hype-trivia',
-      'en-2000s-pop-culture-trivia',
     ],
   },
   {

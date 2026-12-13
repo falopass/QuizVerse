@@ -134,7 +134,8 @@ export const QUIZ_SEO_OVERRIDES: Readonly<Record<string, QuizSeoOverride>> = {
     title: 'Resident Evil Quiz: 8 Survival Trivia Questions',
     description:
       'Test what you know about Resident Evil, Raccoon City, the Spencer Mansion, zombies and the Merchant in 8 trivia questions. Free online, no signup.',
-  },  // GSC: "2026 pop culture quiz" (22 imp, pos 9) y "pop culture quiz 2026" (18 imp, pos 8).
+  },
+  // GSC: "2026 pop culture quiz" (22 imp, pos 9) y "pop culture quiz 2026" (18 imp, pos 8).
   'en-2026-pop-culture-timeline-trivia': {
     title: '2026 Pop Culture Quiz: Timeline Trivia Questions',
     description:
