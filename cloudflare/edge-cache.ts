@@ -28,6 +28,7 @@ const EXCLUDED_HTML_PARTS = [
   '/play',
   '/result',
   '/ranking',
+  '/daily',
   '/api/',
 ];
 

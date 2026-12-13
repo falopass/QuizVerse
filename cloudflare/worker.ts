@@ -30,7 +30,7 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'unknown error';
 }
 
-export default {
+const worker = {
   async fetch(request: Request, env: WorkerEnv, ctx: WorkerExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     const group = edgeCacheGroupForRequest(request, url);
@@ -80,3 +80,5 @@ export default {
     return withEdgeCacheMissHeader(response);
   },
 };
+
+export default worker;

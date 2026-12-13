@@ -60,7 +60,7 @@ const PAGE_SIZE = 1000;
 const MAX_PAGES = 50;
 
 // Sin cookies ni datos de usuario: el XML puede vivir una hora en ISR/edge.
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
 async function fetchPublishedQuizzes(): Promise<{ quizzes: QuizRow[]; failed: boolean }> {
   try {
