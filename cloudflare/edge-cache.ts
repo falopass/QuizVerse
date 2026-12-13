@@ -144,7 +144,10 @@ export function edgeCacheResponseTtlSeconds(response: Response, ttlCapSeconds: n
   if (!isEdgeCacheableResponse(response)) return 0;
   const cdnTtl = ttlFromCacheControl(response.headers.get('cdn-cache-control'));
   const ccTtl = ttlFromCacheControl(response.headers.get('cache-control'));
-  const ttl = cdnTtl !== null && ccTtl !== null ? Math.min(cdnTtl, ccTtl) : (ccTtl ?? cdnTtl);
+  let ttl = ccTtl ?? cdnTtl;
+  if (cdnTtl !== null && ccTtl !== null) {
+    ttl = Math.min(cdnTtl, ccTtl);
+  }
   if (!ttl || ttl < 5) return 0;
   return Math.min(ttl, ttlCapSeconds);
 }
