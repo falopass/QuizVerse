@@ -74,6 +74,23 @@ const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 const MAX_REDIRECT_HOPS = 2;
 const ALLOWED_HOSTS = new Set(['images.pexels.com', 'cdn.pixabay.com', 'pixabay.com']);
 
+/** Cache API de Cloudflare cuando existe; en vitest/Node `caches.default` no está disponible. */
+function defaultEdgeCache(): Cache | null {
+  if (typeof caches === 'undefined') return null;
+  return (caches as unknown as { default?: Cache }).default ?? null;
+}
+
+/**
+ * Clave interna por slug+variante+versión: ignora parámetros ajenos para no
+ * fragmentar la entrada, pero cambia cuando `v` cambia la foto de origen.
+ */
+function stockCoverCacheKey(requestUrl: URL, width: StockVariantWidth, version: string | null) {
+  const cacheUrl = new URL(requestUrl.origin + requestUrl.pathname);
+  cacheUrl.searchParams.set('w', String(width));
+  if (version) cacheUrl.searchParams.set('v', version);
+  return new Request(cacheUrl.toString(), { method: 'GET' });
+}
+
 function isAllowedImageUrl(url: string): boolean {
   try {
     const parsed = new URL(url);
@@ -175,9 +192,27 @@ export async function GET(
   // El ancho forma parte de la URL pública (?v=…&w=…), así que cada variante
   // tiene su propia entrada en la caché del CDN y del navegador.
   const width = parseVariantWidth(requestUrl.searchParams.get('w'));
+  const version = requestUrl.searchParams.get('v');
   const imageUrl = entry ? stockImageVariantUrl(entry.image_url, width) : null;
+  const edgeCache = defaultEdgeCache();
+  const cacheKey =
+    entry && imageUrl && isAllowedImageUrl(imageUrl)
+      ? stockCoverCacheKey(requestUrl, width, version)
+      : null;
 
   if (entry && imageUrl && isAllowedImageUrl(imageUrl)) {
+    if (edgeCache && cacheKey) {
+      try {
+        const cached = await edgeCache.match(cacheKey);
+        if (cached) return cached;
+      } catch (error) {
+        console.warn('stock-cover-cache-match-failed', {
+          slug,
+          error: error instanceof Error ? error.message : 'unknown',
+        });
+      }
+    }
+
     try {
       const response = await fetchStockImage(slug, imageUrl);
 
@@ -194,17 +229,34 @@ export async function GET(
         if (arrayBuffer !== null) {
           // ?v= es un hash de la URL de origen: coincide solo mientras la foto
           // no cambie, así que una URL versionada puede cachearse un año entero.
-          const version = requestUrl.searchParams.get('v');
           const cacheControl =
             entry.v && version === entry.v
               ? 'public, max-age=31536000, immutable'
               : 'public, max-age=86400, s-maxage=86400';
-          return new Response(arrayBuffer, {
-            headers: {
-              'Content-Type': contentType,
-              'Cache-Control': cacheControl,
-            },
+          const headers = new Headers({
+            'Content-Type': contentType,
+            'Cache-Control': cacheControl,
           });
+
+          // Defensa en profundidad detrás del edge wrapper: un miss regional no
+          // vuelve a salir a Pexels/Pixabay si otro isolate ya trajo la imagen.
+          if (edgeCache && cacheKey) {
+            try {
+              const cacheHeaders = new Headers(headers);
+              cacheHeaders.set('Vary', 'Accept-Encoding');
+              await edgeCache.put(
+                cacheKey,
+                new Response(arrayBuffer.slice(0), { headers: cacheHeaders })
+              );
+            } catch (error) {
+              console.warn('stock-cover-cache-put-failed', {
+                slug,
+                error: error instanceof Error ? error.message : 'unknown',
+              });
+            }
+          }
+
+          return new Response(arrayBuffer, { headers });
         }
       } else if (response) {
         // La rama no-ok no lanzaba nada y el fallo era invisible en producción

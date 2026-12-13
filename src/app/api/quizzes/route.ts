@@ -1,7 +1,7 @@
 import { QuizQuerySchema, jsonError, jsonOk, parseQuery } from '@/lib/api/query';
 import { listPublishedQuizzes } from '@/lib/data/catalog';
 
-export const revalidate = 60;
+export const revalidate = 600;
 
 /**
  * GET /api/quizzes?locale=&category=&q=&page=&limit=

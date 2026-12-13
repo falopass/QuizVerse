@@ -261,7 +261,7 @@ async function fetchQuizBySlugFromDb(slug: string, locale?: Locale): Promise<Qui
     // PGRST116 = 0 filas: el slug no existe publicado, y ese null sí se cachea.
     if (error.code === 'PGRST116') return null;
     // Un fallo de red no puede quedar cacheado como "no existe": serían 404
-    // durante los 300 s de la entrada. Se lanza y `getQuizBySlug` cae al
+    // durante los 3600 s de la entrada. Se lanza y `getQuizBySlug` cae al
     // catálogo de lanzamiento sin cachear el resultado.
     throw error;
   }

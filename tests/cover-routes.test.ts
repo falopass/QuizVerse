@@ -137,6 +137,51 @@ describe('GET /stock-covers/[slug]', () => {
     expect(mocks.getQuizBySlug).not.toHaveBeenCalled();
   });
 
+  it('usa la entrada de caches.default sin volver al upstream', async () => {
+    mocks.getStockCoverEntry.mockReturnValue(fakeEntry);
+    const cached = new Response(new Uint8Array([9]).buffer, {
+      headers: { 'content-type': 'image/webp' },
+    });
+    const match = vi.fn().mockResolvedValue(cached);
+    const put = vi.fn();
+    vi.stubGlobal('caches', { default: { match, put } });
+    vi.stubGlobal('fetch', vi.fn());
+
+    const response = await stockCoverGet(
+      new Request('http://test/stock-covers/space-trivia?v=v3rs10n&w=320&junk=1'),
+      params('space-trivia')
+    );
+
+    expect(response.status).toBe(200);
+    expect(new Uint8Array(await response.arrayBuffer())).toEqual(new Uint8Array([9]));
+    expect(fetch).not.toHaveBeenCalled();
+    expect(put).not.toHaveBeenCalled();
+    const key = match.mock.calls[0][0] as Request;
+    expect(key.method).toBe('GET');
+    expect(key.url).toBe('http://test/stock-covers/space-trivia?w=320&v=v3rs10n');
+  });
+
+  it('guarda una copia en caches.default tras traer la imagen upstream', async () => {
+    mocks.getStockCoverEntry.mockReturnValue(fakeEntry);
+    const match = vi.fn().mockResolvedValue(undefined);
+    const put = vi.fn();
+    vi.stubGlobal('caches', { default: { match, put } });
+    stubOkImage();
+
+    const response = await stockCoverGet(
+      new Request('http://test/stock-covers/space-trivia?v=v3rs10n&w=320'),
+      params('space-trivia')
+    );
+
+    expect(response.status).toBe(200);
+    expect(put).toHaveBeenCalledTimes(1);
+    const [key, cachedCopy] = put.mock.calls[0] as [Request, Response];
+    expect(key.url).toBe('http://test/stock-covers/space-trivia?w=320&v=v3rs10n');
+    expect(cachedCopy.headers.get('vary')).toBe('Accept-Encoding');
+    expect(cachedCopy.headers.get('cache-control')).toBe('public, max-age=31536000, immutable');
+    expect(new Uint8Array(await cachedCopy.arrayBuffer())).toEqual(new Uint8Array([1, 2, 3]));
+  });
+
   it('reescribe la URL de Pexels a la variante 960x640 WebP (sin dpr)', async () => {
     mocks.getStockCoverEntry.mockReturnValue(fakeEntry);
     stubOkImage();

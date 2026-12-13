@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
+import { createPublicClient } from '@/lib/supabase/public';
 import { generateSitemapXml, type SitemapEntry } from '@/lib/seo/sitemap';
 import {
   fandomAlternates,
@@ -59,9 +59,12 @@ interface QuizRow {
 const PAGE_SIZE = 1000;
 const MAX_PAGES = 50;
 
+// Sin cookies ni datos de usuario: el XML puede vivir una hora en ISR/edge.
+export const revalidate = 3600;
+
 async function fetchPublishedQuizzes(): Promise<{ quizzes: QuizRow[]; failed: boolean }> {
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     const quizzes: QuizRow[] = [];
 
     for (let page = 0; page < MAX_PAGES; page += 1) {

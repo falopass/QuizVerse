@@ -197,7 +197,7 @@ describe('cliente sin cookies', () => {
 });
 
 describe('tags y ventana de revalidación', () => {
-  it('categorías y quizzes declaran su tag y 300 s', async () => {
+  it('categorías y quizzes declaran su tag y 3600 s', async () => {
     db.handler = (table) =>
       table === 'categories'
         ? { data: [categoryRow], error: null }
@@ -208,11 +208,11 @@ describe('tags y ventana de revalidación', () => {
 
     const categories = wrapperFor('public-categories');
     expect(categories?.options.tags).toEqual(['categories']);
-    expect(categories?.options.revalidate).toBe(300);
+    expect(categories?.options.revalidate).toBe(3600);
 
     const published = wrapperFor('published-quizzes');
     expect(published?.options.tags).toEqual(['quizzes']);
-    expect(published?.options.revalidate).toBe(300);
+    expect(published?.options.revalidate).toBe(3600);
   });
 
   it('la ficha y sus relacionados llevan el tag por slug', async () => {
@@ -332,7 +332,7 @@ describe('caché ligera de explorar', () => {
     });
     expect(payload.categories).toEqual([categoryRow]);
     const cached = wrapperFor('explore-quizzes');
-    expect(cached?.options).toEqual({ tags: ['quizzes', 'categories'], revalidate: 300 });
+    expect(cached?.options).toEqual({ tags: ['quizzes', 'categories'], revalidate: 3600 });
     const json = JSON.stringify(cached?.value);
     expect(json).not.toMatch(/"(?:questions|results|is_correct|visual_profile)":/);
     // Menos de la mitad del límite incluso duplicando los ~520 publicados.

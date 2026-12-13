@@ -5,7 +5,7 @@ import { getWeeklyLeaderboard } from '@/lib/profile/weekly-ranking';
 import { isMissingRpcFunction } from '@/lib/supabase/rpc';
 import { createClient } from '@/lib/supabase/server';
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 const FRIENDS_PROFILE_COLUMNS = 'id, username, display_name, avatar_url, points, quizzes_played';
 const MAX_FOLLOWS_SCAN = 5000;

@@ -56,7 +56,7 @@ describe('documento público cacheable', () => {
     expect(document.props.children.type).toBe('body');
   });
 
-  it('mantiene ISR de 300s y los dos idiomas sin dependencias de request en los layouts', async () => {
+  it('mantiene ISR de 3600s y los dos idiomas sin dependencias de request en los layouts', async () => {
     expect(revalidate).toBe(CATALOG_REVALIDATE_SECONDS);
     expect(await generateStaticParams()).toEqual([{ locale: 'en' }, { locale: 'es' }]);
     for (const file of [

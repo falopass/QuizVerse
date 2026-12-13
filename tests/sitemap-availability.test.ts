@@ -16,8 +16,8 @@ const state = vi.hoisted(() => ({
 }));
 
 vi.mock('server-only', () => ({}));
-vi.mock('@/lib/supabase/server', () => ({
-  createClient: async () => ({
+vi.mock('@/lib/supabase/public', () => ({
+  createPublicClient: () => ({
     from: () => {
       if (state.throwOnFrom) throw new Error('connection refused');
       const query = {

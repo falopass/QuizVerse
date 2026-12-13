@@ -1,0 +1,171 @@
+const MEDIA_CACHE_TTL_CAP_SECONDS = 86400;
+const HTML_CACHE_TTL_CAP_SECONDS = 1800;
+
+const EXACT_MEDIA_PATHS = new Set([
+  '/sitemap.xml',
+  '/en/feed.xml',
+  '/es/feed.xml',
+  '/llms.txt',
+  '/ads.txt',
+  '/robots.txt',
+]);
+
+// Cualquier coincidencia es motivo de bypass: un falso positivo solo pierde
+// caché; un falso negativo podría guardar HTML privado o específico de sesión.
+const EXCLUDED_HTML_PARTS = [
+  '/login',
+  '/register',
+  '/callback',
+  '/me',
+  '/settings',
+  '/notifications',
+  '/my-quizzes',
+  '/create',
+  '/admin',
+  '/profile',
+  '/leaderboard',
+  '/random',
+  '/play',
+  '/result',
+  '/ranking',
+  '/api/',
+];
+
+// App Router puede pedir el mismo path como HTML o como payload RSC. Esos
+// payloads jamás comparten entrada con el documento: se excluyen antes de
+// normalizar `Vary` en la copia cacheada.
+const NEXT_ROUTER_HEADERS = [
+  'rsc',
+  'next-action',
+  'next-router-prefetch',
+  'next-router-state-tree',
+  'next-router-segment-prefetch',
+  'next-url',
+];
+
+export type EdgeCacheGroup = 'media' | 'html';
+
+function hasSupabaseSessionCookie(request: Request): boolean {
+  const cookieHeader = request.headers.get('cookie');
+  if (!cookieHeader) return false;
+  return cookieHeader.split(';').some((part) => part.trim().startsWith('sb-'));
+}
+
+function hasNextRouterHeader(request: Request): boolean {
+  return NEXT_ROUTER_HEADERS.some((header) => request.headers.has(header));
+}
+
+function isMediaPath(pathname: string): boolean {
+  return (
+    pathname.startsWith('/stock-covers/') ||
+    pathname.startsWith('/covers/') ||
+    pathname.startsWith('/api/og/') ||
+    pathname.endsWith('/opengraph-image') ||
+    pathname.endsWith('/twitter-image') ||
+    EXACT_MEDIA_PATHS.has(pathname)
+  );
+}
+
+function isPublicHtmlPath(pathname: string): boolean {
+  if (!/^\/(en|es)(\/|$)/.test(pathname)) return false;
+  return !EXCLUDED_HTML_PARTS.some((part) => pathname.includes(part));
+}
+
+/**
+ * Grupo de caché de edge permitido para una request anónima. Solo `GET`: un
+ * `HEAD` atraviesa al origen en vez de arriesgar una entrada sin body.
+ */
+export function edgeCacheGroupForRequest(
+  request: Request,
+  url: URL = new URL(request.url)
+): EdgeCacheGroup | null {
+  if (request.method !== 'GET') return null;
+  if (hasNextRouterHeader(request)) return null;
+  if (url.searchParams.has('_rsc')) return null;
+  if (hasSupabaseSessionCookie(request)) return null;
+  if (request.headers.has('authorization')) return null;
+
+  if (isMediaPath(url.pathname)) return 'media';
+  if (url.search === '' && isPublicHtmlPath(url.pathname)) return 'html';
+  return null;
+}
+
+export function edgeCacheTtlCapSeconds(group: EdgeCacheGroup): number {
+  return group === 'media' ? MEDIA_CACHE_TTL_CAP_SECONDS : HTML_CACHE_TTL_CAP_SECONDS;
+}
+
+function directiveSeconds(cacheControl: string, directive: 'max-age' | 's-maxage'): number | null {
+  for (const part of cacheControl.split(',')) {
+    const equalsAt = part.indexOf('=');
+    if (equalsAt === -1) continue;
+    const name = part.slice(0, equalsAt).trim().toLowerCase();
+    if (name !== directive) continue;
+    const seconds = Number(part.slice(equalsAt + 1).trim().replace(/^"|"$/g, ''));
+    return Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+  }
+  return null;
+}
+
+/** TTL shared-cache en segundos; `s-maxage` manda sobre `max-age` cuando existe. */
+function ttlFromCacheControl(cacheControl: string | null): number | null {
+  if (!cacheControl) return null;
+  const shared = directiveSeconds(cacheControl, 's-maxage');
+  if (shared !== null) return shared;
+  return directiveSeconds(cacheControl, 'max-age');
+}
+
+function hasBlockingCacheDirective(value: string | null): boolean {
+  if (!value) return false;
+  return value.split(',').some((part) => {
+    const name = part.split('=', 1)[0];
+    return ['private', 'no-store', 'no-cache'].includes(name.trim().toLowerCase());
+  });
+}
+
+/** Política dura de salida: jamás guardar errores, cookies ni respuestas privadas. */
+function isEdgeCacheableResponse(response: Response): boolean {
+  if (response.status !== 200) return false;
+  if (response.headers.has('set-cookie')) return false;
+  return (
+    !hasBlockingCacheDirective(response.headers.get('cache-control')) &&
+    !hasBlockingCacheDirective(response.headers.get('cdn-cache-control'))
+  );
+}
+
+export function edgeCacheResponseTtlSeconds(response: Response, ttlCapSeconds: number): number {
+  if (!isEdgeCacheableResponse(response)) return 0;
+  const ttl =
+    ttlFromCacheControl(response.headers.get('cdn-cache-control')) ??
+    ttlFromCacheControl(response.headers.get('cache-control'));
+  if (!ttl || ttl <= 0) return 0;
+  return Math.min(ttl, ttlCapSeconds);
+}
+
+/**
+ * Copia apta para Cache API: Cloudflare solo acepta `Vary: Accept-Encoding`.
+ * Ya se filtraron RSC/prefetch/cookies, así que esa normalización no mezcla
+ * variantes de contenido. `max-age=0` deja al navegador revalidando mientras
+ * `s-maxage` gobierna la vida en edge con un tope explícito por grupo.
+ */
+export function buildEdgeCacheResponse(response: Response, ttlSeconds: number): Response {
+  const headers = new Headers(response.headers);
+  headers.set('vary', 'Accept-Encoding');
+  headers.set('cache-control', `public, max-age=0, s-maxage=${ttlSeconds}`);
+  headers.delete('cdn-cache-control');
+  headers.set('x-edge-cache', 'HIT');
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
+export function withEdgeCacheMissHeader(response: Response): Response {
+  const copy = new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers,
+  });
+  copy.headers.set('x-edge-cache', 'MISS');
+  return copy;
+}
