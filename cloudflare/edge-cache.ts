@@ -122,10 +122,17 @@ function hasBlockingCacheDirective(value: string | null): boolean {
   });
 }
 
-/** Política dura de salida: jamás guardar errores, cookies ni respuestas privadas. */
+function isStaleOriginResponse(headers: Headers): boolean {
+  const openNextState = (headers.get('x-opennext-cache') ?? '').toUpperCase();
+  const nextJsState = (headers.get('x-nextjs-cache') ?? '').toUpperCase();
+  return openNextState === 'STALE' || nextJsState === 'STALE';
+}
+
+/** Política dura de salida: jamás guardar errores, cookies, STALE ni respuestas privadas. */
 function isEdgeCacheableResponse(response: Response): boolean {
   if (response.status !== 200) return false;
   if (response.headers.has('set-cookie')) return false;
+  if (isStaleOriginResponse(response.headers)) return false;
   return (
     !hasBlockingCacheDirective(response.headers.get('cache-control')) &&
     !hasBlockingCacheDirective(response.headers.get('cdn-cache-control'))
@@ -134,10 +141,11 @@ function isEdgeCacheableResponse(response: Response): boolean {
 
 export function edgeCacheResponseTtlSeconds(response: Response, ttlCapSeconds: number): number {
   if (!isEdgeCacheableResponse(response)) return 0;
+  const cdnTtl = ttlFromCacheControl(response.headers.get('cdn-cache-control'));
+  const ccTtl = ttlFromCacheControl(response.headers.get('cache-control'));
   const ttl =
-    ttlFromCacheControl(response.headers.get('cdn-cache-control')) ??
-    ttlFromCacheControl(response.headers.get('cache-control'));
-  if (!ttl || ttl <= 0) return 0;
+    cdnTtl !== null && ccTtl !== null ? Math.min(cdnTtl, ccTtl) : (ccTtl ?? cdnTtl);
+  if (!ttl || ttl < 5) return 0;
   return Math.min(ttl, ttlCapSeconds);
 }
 

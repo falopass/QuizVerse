@@ -13,7 +13,9 @@ import {
 // @ts-ignore -- `.open-next/worker.js` se genera durante el build de OpenNext.
 export { DOQueueHandler, DOShardedTagCache, BucketCachePurge } from '../.open-next/worker.js';
 
-type WorkerEnv = Record<string, unknown>;
+type WorkerEnv = Record<string, unknown> & {
+  CF_VERSION_METADATA?: { id?: string };
+};
 type WorkerExecutionContext = {
   waitUntil(promise: Promise<unknown>): void;
 };
@@ -41,7 +43,16 @@ export default {
       return handler.fetch(request, env, ctx);
     }
 
-    const cacheKey = new Request(url.toString(), { method: 'GET' });
+    // Isolate HTML cache entries by Worker deployment version to prevent retired _next/static chunk skew.
+    const versionId = env?.CF_VERSION_METADATA?.id;
+    if (group === 'html' && !versionId) {
+      return handler.fetch(request, env, ctx);
+    }
+    const cacheKeyUrl = new URL(url.toString());
+    if (group === 'html' && versionId) {
+      cacheKeyUrl.searchParams.set('__cf_v', versionId);
+    }
+    const cacheKey = new Request(cacheKeyUrl.toString(), { method: 'GET' });
     try {
       const cached = await cache.match(cacheKey);
       if (cached) return cached;
