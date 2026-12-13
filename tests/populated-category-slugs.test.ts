@@ -118,6 +118,6 @@ describe('getPopulatedCategorySlugs', () => {
     const wrapper = cacheCalls.find((call) => call.keyParts.includes('published-quiz-counts'));
     expect(wrapper).toBeDefined();
     expect(wrapper?.options.tags).toEqual(expect.arrayContaining(['quizzes', 'categories']));
-    expect(wrapper?.options.revalidate).toBe(300);
+    expect(wrapper?.options.revalidate).toBe(3600);
   });
 });

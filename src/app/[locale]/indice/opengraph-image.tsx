@@ -7,8 +7,8 @@ import { getPublishedQuizCount } from '@/lib/data/public';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-// La ruta es dinámica (el conteo lee cookies() vía el cliente SSR), así que
-// `revalidate` no la cachearía: el cacheo va en cabeceras, como en la home.
+// El conteo usa el cliente público sin cookies; la imagen se cachea por
+// cabeceras y en edge, como en api/og/result.
 const CACHE_HEADERS = {
   'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800',
 };

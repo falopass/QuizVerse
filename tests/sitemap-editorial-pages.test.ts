@@ -20,8 +20,8 @@ const quizRows = [
 ];
 
 vi.mock('server-only', () => ({}));
-vi.mock('@/lib/supabase/server', () => ({
-  createClient: async () => ({
+vi.mock('@/lib/supabase/public', () => ({
+  createPublicClient: () => ({
     from: () => {
       const query = {
         select: () => query,

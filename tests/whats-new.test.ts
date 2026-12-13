@@ -44,6 +44,33 @@ vi.mock('@/lib/supabase/server', () => ({
   }),
 }));
 
+vi.mock('@/lib/supabase/public', () => ({
+  createPublicClient: () => ({
+    from: () => {
+      let onlyUndated = false;
+      const query = {
+        select: (cols: string) => {
+          db.selectCols.push(cols);
+          return query;
+        },
+        eq: (col: string, val: string) => {
+          db.filters.push(`${col}=${val}`);
+          return query;
+        },
+        is: (col: string, val: unknown) => {
+          if (col === 'published_at' && val === null) onlyUndated = true;
+          return query;
+        },
+        not: () => query,
+        order: () => query,
+        limit: async () => (onlyUndated ? db.undated : db.result),
+        range: async (from: number) => (from > 0 ? { data: [], error: null } : db.result),
+      };
+      return query;
+    },
+  }),
+}));
+
 import { getWhatsNew, partitionByRecency } from '@/lib/data/whats-new';
 import { generateMetadata } from '@/app/[locale]/novedades/page';
 import { GET } from '@/app/api/sitemap/route';

@@ -11,7 +11,7 @@ export { metadata, viewport } from '@/components/layout/site-document';
 
 // Literal exigido por Next; alineado con CATALOG_REVALIDATE_SECONDS.
 // cookies/searchParams en las páginas privadas siguen optando por SSR.
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   return locales.map((locale) => ({ locale }));

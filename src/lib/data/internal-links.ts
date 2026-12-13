@@ -1,7 +1,7 @@
 /**
  * Puente cacheado de enlazado interno entre quizzes, categorías y fandoms.
  *
- * Reutiliza `getExplorePayload(locale)` (ya cacheado 300 s por idioma y
+ * Reutiliza `getExplorePayload(locale)` (ya cacheado 3600 s por idioma y
  * compartido con el explorador y `getQuizFandom`), así que no añade consultas
  * extra a Supabase ni rompe páginas en tests con mocks parciales.
  */

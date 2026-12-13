@@ -8,7 +8,7 @@
  * que no tiene invalidación manual: vence con el `revalidate`.
  */
 
-export const CATALOG_REVALIDATE_SECONDS = 300;
+export const CATALOG_REVALIDATE_SECONDS = 3600;
 
 export const CATALOG_TAGS = {
   quizzes: 'quizzes',

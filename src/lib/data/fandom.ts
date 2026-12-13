@@ -3,7 +3,7 @@
  *
  * Los grupos se derivan de los títulos publicados (ver
  * `src/lib/content/franchise.ts`) sobre la misma fila ligera y cacheada que
- * sirve `/[locale]/quiz`: una consulta por idioma cada 300 s, compartida con
+ * sirve `/[locale]/quiz`: una consulta por idioma cada 3600 s, compartida con
  * el explorador, la ficha y esta página.
  */
 
