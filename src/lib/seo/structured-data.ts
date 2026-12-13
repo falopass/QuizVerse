@@ -77,7 +77,9 @@ export function websiteNode(locale: Locale): JsonLdNode {
     '@id': `${SITE_URL}/#website`,
     url: SITE_URL,
     name: SITE_NAME,
-    inLanguage: locale === 'es' ? 'es' : 'en',
+    // Un solo @id para todo el sitio: declarar ambos idiomas evita que /en y
+    // /es emitan el mismo nodo WebSite con `inLanguage` contradictorio.
+    inLanguage: locale === 'es' ? ['es', 'en'] : ['en', 'es'],
     publisher: { '@id': `${SITE_URL}/#organization` },
   };
 }

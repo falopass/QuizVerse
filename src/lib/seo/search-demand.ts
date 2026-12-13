@@ -30,6 +30,22 @@ export const STRIKING_DISTANCE_QUIZ_SLUGS = [
   'en-apex-predators-trivia',
   'en-elvis-presley-trivia',
   'es-trivia-cafe',
+  // GSC 28 días al 2026-12-13: "2026 pop culture quiz" — 129 impresiones, posición 10.
+  'en-2026-pop-culture-timeline-trivia',
+  // GSC: anime, series y videojuegos en posiciones 5–36 con 0–2 clics.
+  'en-which-tokyo-revengers-character-are-you',
+  'es-que-personaje-de-tokyo-revengers-eres',
+  'es-que-tan-profundo-llega-tu-conocimiento-de-invincible',
+  'es-trivia-fan-de-invincible',
+  'en-what-role-would-you-play-inside-dune',
+  'en-which-among-us-role-are-you',
+  'es-que-rol-de-among-us-eres',
+  'es-trivia-valorant',
+  // GSC: demanda emergente con 0 clics o posición 25–63.
+  'en-money-trivia',
+  'en-are-you-compatible-quiz',
+  'en-attachment-style-test',
+  'en-attack-on-titan-fan-trivia-challenge',
 ] as const;
 
 export const DEMAND_FANDOM_METADATA_SLUGS: ReadonlySet<string> = new Set([

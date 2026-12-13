@@ -3,8 +3,8 @@
  *
  * Produces the plain-text index served at /llms.txt for AI assistants
  * (ChatGPT, Perplexity, Copilot) so they have real URLs to cite: every
- * category/type hub with its quiz count plus the newest published quizzes,
- * per locale.
+ * category/type hub with its quiz count, the indexable fandom hubs, the
+ * GSC-driven topic clusters and the newest published quizzes, per locale.
  */
 
 import type { Locale } from '@/lib/i18n/dictionaries';
@@ -21,16 +21,28 @@ export interface LlmsQuizEntry {
   slug: string;
 }
 
+export interface LlmsCluster {
+  label: string;
+  summary: string;
+  quizzes: LlmsQuizEntry[];
+}
+
 export interface LlmsLocaleSection {
   locale: Locale;
   heading: string;
   hubs: LlmsHub[];
   newest: LlmsQuizEntry[];
   searchDemand?: LlmsQuizEntry[];
+  /** Indexable `/fandom/<slug>` hubs (≥3 quizzes, more than one format). */
+  fandoms?: LlmsHub[];
+  /** Topic clusters with an answer-first summary and their published quizzes. */
+  clusters?: LlmsCluster[];
 }
 
 export const LLMS_MAX_NEW = 30;
 export const LLMS_MAX_SEARCH_DEMAND = 20;
+export const LLMS_MAX_FANDOMS = 30;
+export const LLMS_MAX_CLUSTER_QUIZZES = 10;
 
 /** One line per item: llms.txt items must not contain raw newlines. */
 function clean(text: string): string {
@@ -97,7 +109,8 @@ const PAGES: Array<{ path: string; label: Record<Locale, string>; note: Record<L
 
 /** Renders one locale block: `## <heading>` + Hubs / New quizzes / Pages. */
 export function renderLlmsTxt(section: LlmsLocaleSection): string {
-  const { locale, heading, hubs, newest, searchDemand = [] } = section;
+  const { locale, heading, hubs, newest } = section;
+  const { searchDemand = [], fandoms = [], clusters = [] } = section;
   const lines: string[] = [`## ${clean(heading)}`, ''];
 
   if (hubs.length > 0) {
@@ -107,6 +120,29 @@ export function renderLlmsTxt(section: LlmsLocaleSection): string {
       lines.push(`- [${clean(hub.name)}](${url}): ${Math.max(0, hub.count)} quizzes`);
     }
     lines.push('');
+  }
+
+  const fandomEntries = fandoms.filter((hub) => hub.count > 0).slice(0, LLMS_MAX_FANDOMS);
+  if (fandomEntries.length > 0) {
+    lines.push('### Fandom hubs', '');
+    for (const hub of fandomEntries) {
+      const url = absoluteUrl(`/${locale}/fandom/${safePath(hub.slug)}`);
+      lines.push(`- [${clean(hub.name)}](${url}): ${hub.count} quizzes`);
+    }
+    lines.push('');
+  }
+
+  const clusterEntries = clusters.filter((cluster) => cluster.quizzes.length > 0);
+  if (clusterEntries.length > 0) {
+    lines.push('### Topic clusters', '');
+    for (const cluster of clusterEntries) {
+      lines.push(`#### ${clean(cluster.label)}`, '', clean(cluster.summary), '');
+      for (const quiz of cluster.quizzes.slice(0, LLMS_MAX_CLUSTER_QUIZZES)) {
+        const url = absoluteUrl(`/${locale}/quiz/${safePath(quiz.slug)}`);
+        lines.push(`- [${clean(quiz.title)}](${url})`);
+      }
+      lines.push('');
+    }
   }
 
   const entries = newest.slice(0, LLMS_MAX_NEW);

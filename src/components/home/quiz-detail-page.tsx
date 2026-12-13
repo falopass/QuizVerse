@@ -13,7 +13,11 @@ import { InviteBar } from '@/components/shared/invite-bar';
 import { QuizCoverArt } from '@/components/shared/quiz-cover-art';
 import { getPublishedQuizzes, getQuizBySlug, getRelatedQuizzesBySlug } from '@/lib/data/public';
 import { getQuizFandom } from '@/lib/data/fandom';
-import { getQuizCategoryNeighbors } from '@/lib/data/internal-links';
+import {
+  getPublishedQuizCounterpart,
+  getQuizCategoryNeighbors,
+  getQuizClusterBlock,
+} from '@/lib/data/internal-links';
 import { getStockCoverEntry } from '@/lib/data/stock-cover-manifest';
 import { LAUNCH_QUIZZES } from '@/lib/data/launch-catalog';
 import { getDictionary } from '@/lib/i18n/dictionaries';
@@ -27,11 +31,14 @@ import {
   localizeQuizCategory,
 } from '@/lib/i18n/catalog';
 import { clampDescription } from '@/lib/seo/metadata';
-import { SITE_URL, quizOgImage } from '@/lib/seo/site';
+import { findQuizCluster } from '@/lib/seo/quiz-clusters';
+import { buildQuizQuickAnswers } from '@/lib/seo/quiz-quick-answers';
+import { SITE_URL, absoluteUrl, quizOgImage } from '@/lib/seo/site';
 import {
   breadcrumbNode,
   buildGraph,
   categoryPath,
+  faqNode,
   quizNode,
   quizPath,
   webPageNode,
@@ -77,11 +84,35 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
         .slice(0, 4)
         .map((item) => item.slug)
     : [];
+  // Clúster temático GSC (anime, cultura pop 2026, pareja, dinero…): solo las
+  // fichas que pertenecen a uno piden el bloque y el par traducido publicado.
+  const [clusterBlock, counterpart] = findQuizCluster(quiz.slug, locale)
+    ? await Promise.all([
+        getQuizClusterBlock(locale, quiz.slug),
+        getPublishedQuizCounterpart(locale, quiz.slug),
+      ])
+    : [null, null];
   const neighbors = await getQuizCategoryNeighbors(locale, quiz.slug, quiz.category?.slug ?? null, [
     quiz.slug,
     ...fandomSiblingSlugs,
     ...related.slice(0, 3).map((item) => item.slug),
+    ...(clusterBlock?.links.map((item) => item.slug) ?? []),
   ]);
+  // Respuestas *answer-first* derivadas de datos reales; el mismo texto viaja
+  // visible y en un único FAQPage, solo en fichas de clúster.
+  const quickAnswers = clusterBlock
+    ? buildQuizQuickAnswers(
+        {
+          title: quiz.title,
+          quizType: quiz.quiz_type,
+          questionCount: quiz.questions.length,
+          estimatedMinutes: quiz.estimated_minutes,
+          resultTitles: quiz.results?.map((result) => result.title) ?? [],
+          translatedTitle: counterpart?.title ?? null,
+        },
+        locale
+      )
+    : [];
 
   const es = locale === 'es';
   const typeSlug =
@@ -110,7 +141,10 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
     <div className="arcade-wrap arcade-page arcade-detail-page">
       <JsonLd
         data={buildGraph([
-          webPageNode(canonicalPath, locale, quiz.title),
+          {
+            ...webPageNode(canonicalPath, locale, quiz.title),
+            mainEntity: { '@id': `${absoluteUrl(canonicalPath)}#quiz` },
+          },
           quizNode({
             quiz,
             locale,
@@ -121,6 +155,7 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
           breadcrumbNode(
             trail.map((item) => ({ name: item.name, path: item.href ?? canonicalPath }))
           ),
+          faqNode(quickAnswers),
         ])}
       />
       <Breadcrumbs items={trail} locale={locale} className="arcade-detail-trail mb-6" />
@@ -312,6 +347,43 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {quickAnswers.length > 0 && (
+        <section className="arcade-related" aria-labelledby="quick-answers">
+          <div className="arcade-section-head">
+            <h2 id="quick-answers">{es ? 'Respuestas rápidas' : 'Quick answers'}</h2>
+          </div>
+          <dl className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {quickAnswers.map((item) => (
+              <div
+                key={item.question}
+                className="border-border-subtle bg-bg-secondary rounded-[4px] border p-5"
+              >
+                <dt className="text-text-primary text-base leading-snug font-semibold">
+                  {item.question}
+                </dt>
+                <dd className="text-text-secondary mt-2 text-sm leading-relaxed">{item.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      {clusterBlock && (
+        <section className="arcade-related" aria-labelledby="topic-cluster">
+          <div className="arcade-section-head">
+            <h2 id="topic-cluster">{clusterBlock.label}</h2>
+            <p>{clusterBlock.summary}</p>
+          </div>
+          <nav className="arcade-filters" aria-labelledby="topic-cluster">
+            {clusterBlock.links.map((link) => (
+              <Link key={link.slug} prefetch={false} href={quizPath(locale, link.slug)}>
+                {link.title}
+              </Link>
+            ))}
+          </nav>
         </section>
       )}
 
