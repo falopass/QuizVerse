@@ -26,9 +26,11 @@ export interface LlmsLocaleSection {
   heading: string;
   hubs: LlmsHub[];
   newest: LlmsQuizEntry[];
+  searchDemand?: LlmsQuizEntry[];
 }
 
 export const LLMS_MAX_NEW = 30;
+export const LLMS_MAX_SEARCH_DEMAND = 20;
 
 /** One line per item: llms.txt items must not contain raw newlines. */
 function clean(text: string): string {
@@ -95,7 +97,7 @@ const PAGES: Array<{ path: string; label: Record<Locale, string>; note: Record<L
 
 /** Renders one locale block: `## <heading>` + Hubs / New quizzes / Pages. */
 export function renderLlmsTxt(section: LlmsLocaleSection): string {
-  const { locale, heading, hubs, newest } = section;
+  const { locale, heading, hubs, newest, searchDemand = [] } = section;
   const lines: string[] = [`## ${clean(heading)}`, ''];
 
   if (hubs.length > 0) {
@@ -108,6 +110,19 @@ export function renderLlmsTxt(section: LlmsLocaleSection): string {
   }
 
   const entries = newest.slice(0, LLMS_MAX_NEW);
+  const newestSlugs = new Set(entries.map((quiz) => quiz.slug));
+  const demandEntries = searchDemand
+    .filter((quiz) => !newestSlugs.has(quiz.slug))
+    .slice(0, LLMS_MAX_SEARCH_DEMAND);
+  if (demandEntries.length > 0) {
+    lines.push('### Quizzes people search for', '');
+    for (const quiz of demandEntries) {
+      const url = absoluteUrl(`/${locale}/quiz/${safePath(quiz.slug)}`);
+      lines.push(`- [${clean(quiz.title)}](${url})`);
+    }
+    lines.push('');
+  }
+
   if (entries.length > 0) {
     lines.push('### New quizzes', '');
     for (const quiz of entries) {

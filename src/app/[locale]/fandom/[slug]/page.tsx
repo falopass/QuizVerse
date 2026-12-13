@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -12,10 +13,13 @@ import { visibleGamesLabel } from '@/lib/i18n/counts';
 import { getDictionary, hasLocale, type Dictionary, type Locale } from '@/lib/i18n/dictionaries';
 import { formatMessage } from '@/lib/i18n/format';
 import { buildMetadata } from '@/lib/seo/metadata';
+import { buildFandomSeoDescription, buildFandomSeoTitle } from '@/lib/seo/fandom-metadata';
+import { DEMAND_FANDOM_METADATA_SLUGS } from '@/lib/seo/search-demand';
 import {
   breadcrumbNode,
   buildGraph,
   categoryPath,
+  faqNode,
   itemListNode,
   quizPath,
   webPageNode,
@@ -127,6 +131,28 @@ function typesLabel(hub: FandomQuizHub, dictionary: Dictionary): string {
   return dictionary.fandom.typesMixed;
 }
 
+function fandomFaqItems(
+  hub: FandomQuizHub,
+  dictionary: Dictionary,
+  typeLabel: string
+): Array<{ question: string; answer: string }> {
+  const vars = { count: hub.quizzes.length, name: hub.name, types: typeLabel };
+  return [
+    {
+      question: formatMessage(dictionary.fandom.faqTypesQuestion, vars),
+      answer: formatMessage(dictionary.fandom.faqTypesAnswer, vars),
+    },
+    {
+      question: formatMessage(dictionary.fandom.faqFreeQuestion, vars),
+      answer: formatMessage(dictionary.fandom.faqFreeAnswer, vars),
+    },
+    {
+      question: formatMessage(dictionary.fandom.faqShareQuestion, vars),
+      answer: formatMessage(dictionary.fandom.faqShareAnswer, vars),
+    },
+  ];
+}
+
 /**
  * Párrafo honesto por plantilla: número, tipos de quiz y categoría
  * dominante. También sirve de meta description (buildMetadata la recorta).
@@ -165,9 +191,20 @@ export async function generateMetadata({ params }: FandomProps): Promise<Metadat
   if (!hub) return notFoundMetadata(locale);
 
   const other: Locale = locale === 'es' ? 'en' : 'es';
+  const typeLabel = typesLabel(hub, dictionary);
+  const useDemandSeo = DEMAND_FANDOM_METADATA_SLUGS.has(slug);
   return buildMetadata({
-    title: fandomTitle(dictionary, hub.name),
-    description: fandomIntro(hub, dictionary, locale),
+    title: useDemandSeo
+      ? buildFandomSeoTitle({ name: hub.name, quizCount: hub.quizzes.length, locale })
+      : fandomTitle(dictionary, hub.name),
+    description: useDemandSeo
+      ? buildFandomSeoDescription({
+          name: hub.name,
+          quizCount: hub.quizzes.length,
+          typeLabel,
+          locale,
+        })
+      : fandomIntro(hub, dictionary, locale),
     path: fandomPath(locale, slug),
     // Solo hay hreflang cuando la misma franquicia tiene hub en el otro idioma.
     alternatePath: alternateSlug ? fandomPath(other, alternateSlug) : null,
@@ -194,6 +231,10 @@ export default async function LocalizedFandomPage({ params }: FandomProps) {
   }));
   const title = fandomTitle(dictionary, hub.name);
   const intro = fandomIntro(hub, dictionary, locale);
+  const typeLabel = typesLabel(hub, dictionary);
+  const faqItems = DEMAND_FANDOM_METADATA_SLUGS.has(slug)
+    ? fandomFaqItems(hub, dictionary, typeLabel)
+    : [];
   const path = fandomPath(locale, slug);
   const categoryName = category
     ? (localizeCategory({ id: category.slug, ...category }, locale)?.name ?? category.name)
@@ -217,6 +258,7 @@ export default async function LocalizedFandomPage({ params }: FandomProps) {
             locale,
             title
           ),
+          faqNode(faqItems),
         ])}
       />
       <Breadcrumbs
@@ -258,6 +300,19 @@ export default async function LocalizedFandomPage({ params }: FandomProps) {
           />
         ))}
       </div>
+      {faqItems.length > 0 ? (
+        <section className="arcade-related" aria-labelledby="fandom-faq">
+          <div className="arcade-section-head">
+            <h2 id="fandom-faq">{dictionary.fandom.faqTitle}</h2>
+          </div>
+          {faqItems.map((item) => (
+            <Fragment key={item.question}>
+              <h3>{item.question}</h3>
+              <p>{item.answer}</p>
+            </Fragment>
+          ))}
+        </section>
+      ) : null}
       {siblingFandoms.length > 0 ? (
         <section className="arcade-related" aria-labelledby="related-fandoms">
           <div className="arcade-section-head">

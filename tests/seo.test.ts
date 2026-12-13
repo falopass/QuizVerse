@@ -492,4 +492,20 @@ describe('buildMetadata passthrough', () => {
     const metadata = buildMetadata({ title: 'T', description: 'D', path: '/en', locale: 'en' });
     expect(metadata.twitter).toMatchObject({ card: 'summary_large_image' });
   });
+
+  it('keeps social descriptions within 120 chars without shortening the meta description', () => {
+    const description = Array.from({ length: 28 }, (_, index) => `keyword${index}`).join(' ');
+    const metadata = buildMetadata({
+      title: 'T',
+      description,
+      path: '/en/quiz/test',
+      locale: 'en',
+    });
+    const og = metadata.openGraph as Record<string, unknown>;
+    const twitter = metadata.twitter as Record<string, unknown>;
+
+    expect(metadata.description?.length).toBeGreaterThan(120);
+    expect(String(og.description).length).toBeLessThanOrEqual(120);
+    expect(String(twitter.description).length).toBeLessThanOrEqual(120);
+  });
 });

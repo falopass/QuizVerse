@@ -168,6 +168,13 @@ export interface Dictionary {
     typesMixed: string;
     formatTitle: string;
     formatBody: string;
+    faqTitle: string;
+    faqTypesQuestion: string;
+    faqTypesAnswer: string;
+    faqFreeQuestion: string;
+    faqFreeAnswer: string;
+    faqShareQuestion: string;
+    faqShareAnswer: string;
     fanNotice: string;
     trustLine: string;
     recommendationTrivia: string;
@@ -387,6 +394,16 @@ const dictionaries: Record<Locale, Dictionary> = {
       formatTitle: 'Trivia for facts, personality for fun',
       formatBody:
         'Trivia cards check what you know about the franchise. Personality cards are playful fan scenarios: they match your choices to a character-style result and are not psychological tests.',
+      faqTitle: 'Frequently asked questions',
+      faqTypesQuestion: 'What kinds of {name} quizzes are here?',
+      faqTypesAnswer:
+        'This hub has {count} free fan quizzes: {types}. Every card links to a playable quiz with instant results.',
+      faqFreeQuestion: 'Are {name} quizzes free to play without an account?',
+      faqFreeAnswer:
+        'Yes. You can start and finish every quiz in this hub for free without creating an account.',
+      faqShareQuestion: 'Can I share my {name} quiz result?',
+      faqShareAnswer:
+        'Yes. Finished quizzes create a result page you can copy or share. Personality results are entertainment, not psychological tests.',
       fanNotice:
         'Unofficial fan-made quizzes — not affiliated with or endorsed by the rights holders.',
       trustLine: 'Fan-made quizzes; results are entertainment, not psychological tests.',
@@ -608,6 +625,16 @@ const dictionaries: Record<Locale, Dictionary> = {
       formatTitle: 'Trivia para datos, personalidad para jugar',
       formatBody:
         'Las cartas de trivia comprueban lo que sabes de la franquicia. Las de personalidad son escenarios fan lúdicos: cruzan tus elecciones con un resultado de estilo de personaje y no son tests psicológicos.',
+      faqTitle: 'Preguntas frecuentes',
+      faqTypesQuestion: '¿Qué tipo de quizzes de {name} hay aquí?',
+      faqTypesAnswer:
+        'Este hub reúne {count} quizzes fan gratuitos: {types}. Cada tarjeta enlaza a un quiz jugable con resultado al instante.',
+      faqFreeQuestion: '¿Los quizzes de {name} son gratis y sin registro?',
+      faqFreeAnswer:
+        'Sí. Puedes empezar y terminar todos los quizzes de este hub gratis, sin crear una cuenta.',
+      faqShareQuestion: '¿Puedo compartir mi resultado de {name}?',
+      faqShareAnswer:
+        'Sí. Al terminar obtienes una página de resultado para copiar o compartir. Los resultados de personalidad son entretenimiento, no tests psicológicos.',
       fanNotice:
         'Quizzes fan no oficiales — sin afiliación ni respaldo de los titulares de la marca.',
       trustLine:

@@ -116,10 +116,32 @@ describe('LocalizedFandomPage · render', () => {
     expect(link).toHaveAttribute('href', '/es/category/anime-manga');
   });
 
-  it('emite WebPage + BreadcrumbList + ItemList en el JSON-LD', async () => {
+  it('emite WebPage + BreadcrumbList + ItemList en el JSON-LD de un hub normal', async () => {
     const { container } = await renderPage();
     const types = jsonLd(container).map((node) => node['@type']);
+
     expect(types).toEqual(expect.arrayContaining(['WebPage', 'BreadcrumbList', 'ItemList']));
+    expect(types).not.toContain('FAQPage');
+    expect(screen.queryByRole('heading', { level: 2, name: 'Preguntas frecuentes' })).toBeNull();
+  });
+
+  it('muestra FAQs visibles answer-first solo en hubs con demanda observada', async () => {
+    dbMocks.getFandomHub.mockResolvedValue({
+      ...FRIEREN_HUB,
+      slug: 'resident-evil',
+      name: 'Resident Evil',
+    });
+
+    const { container } = await renderPage('resident-evil', 'es');
+    const types = jsonLd(container).map((node) => node['@type']);
+
+    expect(types).toContain('FAQPage');
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Preguntas frecuentes' })
+    ).toBeInTheDocument();
+    expect(screen.getByText('¿Qué tipo de quizzes de Resident Evil hay aquí?')).toBeInTheDocument();
+    expect(screen.getByText(/Este hub reúne 4 quizzes fan gratuitos/)).toBeInTheDocument();
+    expect(screen.getByText(/Sí\. Puedes empezar y terminar/)).toBeInTheDocument();
   });
 
   it('hace notFound cuando el hub no existe (menos de 3 quizzes)', async () => {
@@ -142,6 +164,22 @@ describe('LocalizedFandomPage · metadata', () => {
     expect(metadata.title).toBe('Quizzes de Frieren');
     expect(metadata.alternates?.canonical).toBe('https://quizverse.org/es/fandom/frieren');
     expect(metadata.description).toContain('4 quizzes de Frieren');
+  });
+
+  it('usa title y description de demanda real solo en hubs observados', async () => {
+    dbMocks.getFandomHub.mockResolvedValue({
+      ...FRIEREN_HUB,
+      slug: 'resident-evil',
+      name: 'Resident Evil',
+    });
+
+    const metadata = await generateMetadata({
+      params: Promise.resolve({ locale: 'es', slug: 'resident-evil' }),
+    });
+
+    expect(metadata.title).toBe('Quiz de Resident Evil: 4 juegos gratis');
+    expect(metadata.description).toContain('Juega 4 quizzes de Resident Evil gratis');
+    expect(metadata.description).toContain('Sin registro');
   });
 
   it('emite hreflang solo cuando el otro idioma tiene hub', async () => {

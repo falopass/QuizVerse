@@ -8,6 +8,8 @@ import {
   type LlmsLocaleSection,
   type LlmsQuizEntry,
 } from '@/lib/seo/llms';
+import { QUIZ_SEO_OVERRIDES } from '@/lib/seo/quiz-metadata';
+import { STRIKING_DISTANCE_QUIZ_SLUGS } from '@/lib/seo/search-demand';
 
 export const revalidate = 3600;
 
@@ -52,8 +54,15 @@ async function buildSection(locale: Locale): Promise<LlmsLocaleSection> {
     .slice()
     .sort((a, b) => (b.published_at ?? '').localeCompare(a.published_at ?? ''))
     .map((quiz) => ({ title: quiz.title, slug: quiz.slug }));
+  const demandSlugs = new Set<string>(STRIKING_DISTANCE_QUIZ_SLUGS);
+  const searchDemand: LlmsQuizEntry[] = quizzes
+    .filter((quiz) => demandSlugs.has(quiz.slug))
+    .map((quiz) => ({
+      title: QUIZ_SEO_OVERRIDES[quiz.slug]?.title ?? quiz.title,
+      slug: quiz.slug,
+    }));
 
-  return { locale, heading: SECTION_HEADINGS[locale], hubs, newest };
+  return { locale, heading: SECTION_HEADINGS[locale], hubs, newest, searchDemand };
 }
 
 function emptySection(locale: Locale): LlmsLocaleSection {

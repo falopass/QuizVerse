@@ -87,12 +87,50 @@ describe('src/lib/data/internal-links', () => {
     expect(fromNull).toHaveLength(3);
   });
 
+  it('frontaliza quizzes en striking distance dentro de su propia categoría', async () => {
+    mocks.getExplorePayload.mockResolvedValue({
+      quizzes: [
+        card('en-film-festivals-trivia', 'Film Festivals Trivia', 'movies-tv'),
+        card('en-movies-a', 'Movies A', 'movies-tv'),
+        card('en-movies-b', 'Movies B', 'movies-tv'),
+        card('en-movies-c', 'Movies C', 'movies-tv'),
+      ],
+      categories: [],
+    });
+
+    const neighbors = await getQuizCategoryNeighbors('en', 'en-movies-a', 'movies-tv', [], 4);
+    const one = await getQuizCategoryNeighbors('en', 'en-movies-a', 'movies-tv', [], 1);
+    const zero = await getQuizCategoryNeighbors('en', 'en-movies-a', 'movies-tv', [], 0);
+
+    expect(neighbors[0]?.slug).toBe('en-film-festivals-trivia');
+    expect(neighbors[0]?.title).toBe('International Film Festival Facts Quiz: 8 Questions');
+    expect(neighbors).toHaveLength(3);
+    expect(one).toHaveLength(1);
+    expect(zero).toEqual([]);
+  });
+
   it('expone hubs de fandom indexables por categoría de tema y por hub de tipo', async () => {
     const animeHubs = await getCategoryFandomHubs('en', 'anime-manga', 10);
     expect(animeHubs.map((hub) => hub.slug)).toEqual(['frieren', 'naruto']);
 
     const triviaHubs = await getCategoryFandomHubs('en', 'trivia', 10);
     expect(triviaHubs.map((hub) => hub.slug)).toEqual(['frieren', 'naruto', 'star-wars']);
+  });
+
+  it('frontaliza hubs de fandom con demanda observada sin sacarlos de su categoría', async () => {
+    mocks.getExplorePayload.mockResolvedValueOnce({
+      quizzes: [
+        ...fandomQuizzes('alpha', 'Alpha', 'gaming'),
+        ...fandomQuizzes('beta', 'Beta', 'gaming'),
+        ...fandomQuizzes('resident-evil', 'Resident Evil', 'gaming'),
+      ],
+      categories: [],
+    });
+
+    const hubs = await getCategoryFandomHubs('en', 'gaming', 3);
+
+    expect(hubs[0]?.slug).toBe('resident-evil');
+    expect(hubs).toHaveLength(3);
   });
 
   it('enlaza fandoms hermanos priorizando la misma categoría', async () => {
