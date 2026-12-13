@@ -286,3 +286,30 @@ describe('buildQuizSeoDescription', () => {
     ).toContain('1 question in this free poll');
   });
 });
+
+describe('QUIZ_SEO_OVERRIDES', () => {
+  it('mantiene cada título y description medido dentro del rango SERP objetivo', () => {
+    for (const [slug, override] of Object.entries(QUIZ_SEO_OVERRIDES)) {
+      const serpTitleLength =
+        override.title.length + (override.title.length <= 48 ? ' | QuizVerse'.length : 0);
+
+      expect(serpTitleLength, slug).toBeGreaterThanOrEqual(50);
+      expect(serpTitleLength, slug).toBeLessThanOrEqual(60);
+      expect(override.description.length, slug).toBeGreaterThanOrEqual(135);
+      expect(override.description.length, slug).toBeLessThanOrEqual(155);
+    }
+  });
+
+  it('frontaliza keywords reales de GSC/Bing en las oportunidades de mayor impresión', () => {
+    expect(QUIZ_SEO_OVERRIDES['en-film-festivals-trivia'].title).toContain(
+      'International Film Festival Facts Quiz'
+    );
+    expect(QUIZ_SEO_OVERRIDES['es-trivia-comida-callejera'].title).toContain(
+      'Quiz sobre comida callejera'
+    );
+    expect(QUIZ_SEO_OVERRIDES['en-apex-predators-trivia'].title).toContain(
+      'Hunters at the Top of the Food Chain'
+    );
+    expect(QUIZ_SEO_OVERRIDES['es-trivia-matrix'].title).toContain('Quiz sobre la saga de Matrix');
+  });
+});

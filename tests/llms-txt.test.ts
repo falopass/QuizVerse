@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   LLMS_MAX_NEW,
+  LLMS_MAX_SEARCH_DEMAND,
   renderLlmsDocument,
   renderLlmsTxt,
   type LlmsHub,
@@ -38,6 +39,35 @@ describe('renderLlmsTxt', () => {
     expect(lines).toHaveLength(LLMS_MAX_NEW);
     expect(out).toContain(`quiz-${LLMS_MAX_NEW})`);
     expect(out).not.toContain(`quiz-${LLMS_MAX_NEW + 1})`);
+  });
+
+  it('expone quizzes de demanda observada con URLs absolutas y un corte acotado', () => {
+    const searchDemand = Array.from({ length: LLMS_MAX_SEARCH_DEMAND + 3 }, (_, i) => ({
+      title: `Demand ${i + 1}`,
+      slug: `demand-${i + 1}`,
+    }));
+    const out = renderLlmsTxt(section({ searchDemand }));
+    const lines = out.split('\n').filter((line) => line.includes('/es/quiz/demand-'));
+
+    expect(out).toContain('### Quizzes people search for');
+    expect(lines).toHaveLength(LLMS_MAX_SEARCH_DEMAND);
+    expect(out).toContain(`${SITE_URL}/es/quiz/demand-1`);
+    expect(out).not.toContain(`demand-${LLMS_MAX_SEARCH_DEMAND + 1})`);
+  });
+
+  it('no duplica un quiz de demanda que ya aparece entre los nuevos', () => {
+    const out = renderLlmsTxt(
+      section({
+        newest: [{ title: 'Nuevo', slug: 'demand-1' }],
+        searchDemand: [
+          { title: 'Demand 1', slug: 'demand-1' },
+          { title: 'Demand 2', slug: 'demand-2' },
+        ],
+      })
+    );
+
+    expect(out.match(/demand-1/g)).toHaveLength(1);
+    expect(out).toContain('demand-2');
   });
 
   it('usa URLs absolutas para hubs, quizzes y páginas', () => {

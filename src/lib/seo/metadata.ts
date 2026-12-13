@@ -31,6 +31,8 @@ export function resolveTitle(title: string, absoluteTitle: boolean): string | { 
 
 /** Google truncates around 155–160 characters. Keep descriptions honest and short. */
 const DESCRIPTION_MAX = 158;
+/** Social cards have less visual room than a SERP snippet. */
+const SOCIAL_DESCRIPTION_MAX = 120;
 
 /**
  * Collapses whitespace/markdown noise and clamps a description to a length that
@@ -132,6 +134,7 @@ export function buildMetadata({
   languages['x-default'] = xDefault;
 
   const ogImage = image ?? (locale === 'es' ? DEFAULT_OG_IMAGE_ES : DEFAULT_OG_IMAGE);
+  const socialDescription = clampDescription(resolvedDescription, SOCIAL_DESCRIPTION_MAX);
   return {
     title: resolveTitle(title, absoluteTitle),
     description: resolvedDescription,
@@ -148,7 +151,7 @@ export function buildMetadata({
       locale: OG_LOCALE[locale],
       alternateLocale: [OG_LOCALE[otherLocale(locale)]],
       title,
-      description: resolvedDescription,
+      description: socialDescription,
       ...(publishedTime ? { publishedTime } : {}),
       ...(modifiedTime ? { modifiedTime } : {}),
       images: [
@@ -164,7 +167,7 @@ export function buildMetadata({
     twitter: {
       card: 'summary_large_image',
       title,
-      description: resolvedDescription,
+      description: socialDescription,
       images: [ogImage],
       ...(TWITTER_HANDLE ? { site: TWITTER_HANDLE, creator: TWITTER_HANDLE } : {}),
     },
