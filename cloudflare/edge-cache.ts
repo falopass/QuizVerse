@@ -99,9 +99,11 @@ function directiveSeconds(cacheControl: string, directive: 'max-age' | 's-maxage
   for (const part of cacheControl.split(',')) {
     const equalsAt = part.indexOf('=');
     if (equalsAt === -1) continue;
-    const name = part.slice(0, equalsAt).trim().toLowerCase();
+    const rawName = part.slice(0, equalsAt).trim();
+    const name = rawName.toLowerCase();
     if (name !== directive) continue;
-    const seconds = Number(part.slice(equalsAt + 1).trim().replace(/^"|"$/g, ''));
+    const rawValue = part.slice(equalsAt + 1).trim();
+    const seconds = Number(rawValue.replace(/^"|"$/g, ''));
     return Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
   }
   return null;
