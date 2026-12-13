@@ -11,8 +11,10 @@ import 'server-only';
 import { cache } from 'react';
 import { buildFandomHubs } from '@/lib/content/franchise';
 import * as publicData from '@/lib/data/public';
+import { getEquivalentQuizSlug } from '@/lib/data/quiz-locale-map';
 import type { Locale } from '@/lib/i18n/dictionaries';
 import { selectCategoryNeighbors, selectRelatedFandoms } from '@/lib/seo/internal-links';
+import { findQuizCluster, selectClusterSlugs } from '@/lib/seo/quiz-clusters';
 import { QUIZ_SEO_OVERRIDES } from '@/lib/seo/quiz-metadata';
 import {
   STRIKING_DISTANCE_FANDOM_SLUGS,
@@ -30,6 +32,13 @@ export interface InternalFandomLink {
   slug: string;
   name: string;
   count: number;
+}
+
+export interface QuizClusterBlock {
+  id: string;
+  label: string;
+  summary: string;
+  links: InternalQuizLink[];
 }
 
 const FANDOM_DEMAND_RANK: ReadonlyMap<string, number> = new Map(
@@ -161,4 +170,61 @@ export async function getSiblingFandomHubs(
     name: hub.name,
     count: hub.quizzes.length,
   }));
+}
+
+function toInternalLink(quiz: ExploreCardQuiz): InternalQuizLink {
+  return {
+    slug: quiz.slug,
+    title: QUIZ_SEO_OVERRIDES[quiz.slug]?.title ?? quiz.title,
+    quiz_type: quiz.quiz_type,
+  };
+}
+
+/**
+ * Bloque «Quizzes relacionados» del clúster temático GSC de la ficha: solo
+ * hermanos publicados en el mismo idioma, en el orden de prioridad del clúster.
+ * Sin clúster o sin hermanos publicados devuelve `null` y la ficha no cambia.
+ */
+export async function getQuizClusterBlock(
+  locale: Locale,
+  currentSlug: string,
+  limit = 6
+): Promise<QuizClusterBlock | null> {
+  const cluster = findQuizCluster(currentSlug, locale);
+  if (!cluster) return null;
+
+  const quizzes = await getCachedExploreQuizzes(locale);
+  if (quizzes.length === 0) return null;
+
+  const bySlug = new Map(quizzes.map((quiz) => [quiz.slug, quiz] as const));
+  const slugs = selectClusterSlugs(cluster, locale, new Set(bySlug.keys()), currentSlug, limit);
+  const links = slugs.flatMap((slug) => {
+    const quiz = bySlug.get(slug);
+    return quiz ? [toInternalLink(quiz)] : [];
+  });
+  if (links.length === 0) return null;
+
+  return {
+    id: cluster.id,
+    label: cluster.label[locale],
+    summary: cluster.summary[locale],
+    links,
+  };
+}
+
+/**
+ * Par traducido de un quiz solo si está publicado en el otro idioma (misma
+ * doble comprobación que el hreflang de la ficha y del sitemap).
+ */
+export async function getPublishedQuizCounterpart(
+  locale: Locale,
+  slug: string
+): Promise<InternalQuizLink | null> {
+  const other: Locale = locale === 'es' ? 'en' : 'es';
+  const counterpartSlug = getEquivalentQuizSlug(slug, other);
+  if (!counterpartSlug) return null;
+
+  const quizzes = await getCachedExploreQuizzes(other);
+  const quiz = quizzes.find((item) => item.slug === counterpartSlug);
+  return quiz ? { slug: quiz.slug, title: quiz.title, quiz_type: quiz.quiz_type } : null;
 }

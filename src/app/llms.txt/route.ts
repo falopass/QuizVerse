@@ -1,13 +1,19 @@
 import { NextResponse } from 'next/server';
+import { buildFandomHubs } from '@/lib/content/franchise';
 import { getExplorePayload } from '@/lib/data/public';
 import { localizeCategory } from '@/lib/i18n/catalog';
 import { locales, type Locale } from '@/lib/i18n/dictionaries';
+import { selectRelatedFandoms } from '@/lib/seo/internal-links';
 import {
+  LLMS_MAX_CLUSTER_QUIZZES,
+  LLMS_MAX_FANDOMS,
   renderLlmsDocument,
+  type LlmsCluster,
   type LlmsHub,
   type LlmsLocaleSection,
   type LlmsQuizEntry,
 } from '@/lib/seo/llms';
+import { QUIZ_TOPIC_CLUSTERS, selectClusterSlugs } from '@/lib/seo/quiz-clusters';
 import { QUIZ_SEO_OVERRIDES } from '@/lib/seo/quiz-metadata';
 import { STRIKING_DISTANCE_QUIZ_SLUGS } from '@/lib/seo/search-demand';
 
@@ -62,7 +68,47 @@ async function buildSection(locale: Locale): Promise<LlmsLocaleSection> {
       slug: quiz.slug,
     }));
 
-  return { locale, heading: SECTION_HEADINGS[locale], hubs, newest, searchDemand };
+  // Solo hubs de fandom indexables: los finos llevan noindex y no se citan.
+  const hubOptions = { limit: LLMS_MAX_FANDOMS };
+  const fandomHubs = selectRelatedFandoms(buildFandomHubs(quizzes, locale).values(), hubOptions);
+  const fandoms: LlmsHub[] = fandomHubs.map((hub) => ({
+    name: hub.name,
+    slug: hub.slug,
+    count: hub.quizzes.length,
+  }));
+
+  // Clústeres temáticos GSC: solo slugs publicados en este idioma.
+  const publishedSlugs = new Set(quizzes.map((quiz) => quiz.slug));
+  const titleBySlug = new Map<string, string>();
+  for (const quiz of quizzes) {
+    titleBySlug.set(quiz.slug, QUIZ_SEO_OVERRIDES[quiz.slug]?.title ?? quiz.title);
+  }
+  const clusters: LlmsCluster[] = [];
+  for (const cluster of QUIZ_TOPIC_CLUSTERS) {
+    const slugs = selectClusterSlugs(
+      cluster,
+      locale,
+      publishedSlugs,
+      null,
+      LLMS_MAX_CLUSTER_QUIZZES
+    );
+    if (slugs.length === 0) continue;
+    clusters.push({
+      label: cluster.label[locale],
+      summary: cluster.summary[locale],
+      quizzes: slugs.map((slug) => ({ slug, title: titleBySlug.get(slug) ?? slug })),
+    });
+  }
+
+  return {
+    locale,
+    heading: SECTION_HEADINGS[locale],
+    hubs,
+    newest,
+    searchDemand,
+    fandoms,
+    clusters,
+  };
 }
 
 function emptySection(locale: Locale): LlmsLocaleSection {

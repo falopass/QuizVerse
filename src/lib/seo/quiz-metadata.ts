@@ -135,6 +135,48 @@ export const QUIZ_SEO_OVERRIDES: Readonly<Record<string, QuizSeoOverride>> = {
     description:
       'Test what you know about Resident Evil, Raccoon City, the Spencer Mansion, zombies and the Merchant in 8 trivia questions. Free online, no signup.',
   },
+  // GSC: "2026 pop culture quiz" (22 imp, pos 9) y "pop culture quiz 2026" (18 imp, pos 8).
+  'en-2026-pop-culture-timeline-trivia': {
+    title: '2026 Pop Culture Quiz: Timeline Trivia Questions',
+    description:
+      'Answer 2026 pop culture quiz questions on the music, movies, streaming, viral trends and celebrity news of the year. Free trivia with instant results.',
+  },
+  // GSC: "money quiz questions" (100 % CTR, pos 25).
+  'en-money-trivia': {
+    title: 'Money Quiz Questions: Banknotes, Coins and Currency',
+    description:
+      'Answer 8 money quiz questions on fiat money, legal tender, numismatics, mints and the first polymer banknotes. Free trivia, no signup, instant results.',
+  },
+  // GSC: "are we compatible quiz" (12 imp, pos 63).
+  'en-are-you-compatible-quiz': {
+    title: 'Are We Compatible Quiz: 8 Honest Questions',
+    description:
+      'Are you two compatible? Answer 8 honest questions about how you actually work together as a couple. Free compatibility quiz for fun, no signup needed.',
+  },
+  // GSC: "attachment project quiz" / "attachments quiz" (pos 38–43).
+  'en-attachment-style-test': {
+    title: 'Attachment Style Quiz: How Do You Bond?',
+    description:
+      'Take this free 8-question attachment style quiz and see how you bond with the people you love, from holding on tight to keeping a door open. No signup.',
+  },
+  // GSC: "attack on titan ball knowledge" (6 imp, pos 47) y "attack on titan quiz" (pos 33).
+  'en-attack-on-titan-fan-trivia-challenge': {
+    title: 'Attack on Titan Quiz: Test Your Ball Knowledge',
+    description:
+      'Prove your Attack on Titan ball knowledge with 8 trivia questions on the Walls, Paradis, Captain Levi and the Titans. Free online quiz, no signup.',
+  },
+  // GSC: "which tokyo revengers character are you" (pos 7,3; la ficha media 14,6).
+  'en-which-tokyo-revengers-character-are-you': {
+    title: 'Which Tokyo Revengers Character Are You? Free Quiz',
+    description:
+      'Answer 7 questions and discover which Tokyo Revengers character matches you: Takemichi, Mikey, Draken or another Toman member. Free quiz, no signup.',
+  },
+  // GSC: "que personaje de tokyo revengers eres" (pos 35,7).
+  'es-que-personaje-de-tokyo-revengers-eres': {
+    title: '¿Qué personaje de Tokyo Revengers eres? Test gratis',
+    description:
+      'Responde 7 preguntas y descubre qué personaje de Tokyo Revengers eres: Takemichi, Mikey, Draken u otro miembro de la Toman. Test gratis y sin registro.',
+  },
 };
 
 export interface QuizSeoTitleInput {
