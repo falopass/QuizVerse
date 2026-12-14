@@ -22,7 +22,7 @@ const featuredOn: { name: string; href: string; img: string; width?: number; hei
   },
   {
     name: 'DailyPings',
-    href: 'https://dailypings.com/',
+    href: 'https://dailypings.com/p/quizverse',
     img: 'https://dailypings.com/badge.svg',
     width: 150,
     height: 40,
