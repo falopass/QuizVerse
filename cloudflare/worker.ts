@@ -4,6 +4,7 @@ import handler from '../.open-next/worker.js';
 import {
   buildEdgeCacheResponse,
   edgeCacheGroupForRequest,
+  edgeCacheKeyUrl,
   edgeCacheResponseTtlSeconds,
   edgeCacheTtlCapSeconds,
   withEdgeCacheMissHeader,
@@ -48,10 +49,7 @@ const worker = {
     if (group === 'html' && !versionId) {
       return handler.fetch(request, env, ctx);
     }
-    const cacheKeyUrl = new URL(url.toString());
-    if (group === 'html' && versionId) {
-      cacheKeyUrl.searchParams.set('__cf_v', versionId);
-    }
+    const cacheKeyUrl = edgeCacheKeyUrl(url, group, versionId);
     const cacheKey = new Request(cacheKeyUrl.toString(), { method: 'GET' });
     try {
       const cached = await cache.match(cacheKey);

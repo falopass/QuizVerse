@@ -19,7 +19,10 @@ export async function GET(request: Request) {
 
   try {
     const categories = await getPublicCategories();
-    return jsonOk({ categories, total: categories.length });
+    return jsonOk(
+      { categories, total: categories.length },
+      { headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600' } }
+    );
   } catch {
     return jsonError(503, 'catalog_unavailable');
   }

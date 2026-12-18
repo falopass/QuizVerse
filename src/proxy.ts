@@ -95,9 +95,35 @@ const CACHEABLE_PAGE_RE =
   /^\/(en|es)(?:\/(?:quiz(?:\/[^/.]+)?|category\/[^/.]+|daily|fandom\/[^/.]+|indice|trivia-questions|novedades|about|faq|privacy|terms|contact|widget))?\/?$/;
 
 // `/[locale]/category/[slug]?page=N` varía por query string: solo la página 1
-// limpia (sin query) pasa sin `private, no-cache` para no mezclar páginas en
-// una caché que no discrimine `search`.
+// limpia (o con parámetros de tracking puros) pasa sin `private, no-cache`.
 const QUERY_DYNAMIC_PAGE_RE = /^\/(en|es)\/category\/[^/.]+\/?$/;
+
+const TRACKING_QUERY_PARAMS = new Set([
+  'fbclid',
+  'gclid',
+  'gbraid',
+  'wbraid',
+  'dclid',
+  'msclkid',
+  'ttclid',
+  'twclid',
+  'srsltid',
+  'mc_cid',
+  'mc_eid',
+  'igshid',
+  '_ga',
+  '_gl',
+]);
+
+function hasNonTrackingQueryParams(searchParams: URLSearchParams): boolean {
+  for (const key of searchParams.keys()) {
+    const lower = key.toLowerCase();
+    if (!lower.startsWith('utm_') && !TRACKING_QUERY_PARAMS.has(lower)) {
+      return true;
+    }
+  }
+  return false;
+}
 
 // HSTS para respuestas emitidas directamente por el proxy (redirecciones de
 // idioma desde `/` y verificación de Search Console): `next.config.ts` ya la
@@ -190,7 +216,8 @@ export async function proxy(request: NextRequest) {
       // No escribir Vary aquí: OpenNext da prioridad al proxy y sustituiría
       // los selectores RSC que añade Next (no los combina).
       const hasDynamicQuery =
-        request.nextUrl.search.length > 0 && QUERY_DYNAMIC_PAGE_RE.test(pathname);
+        hasNonTrackingQueryParams(request.nextUrl.searchParams) &&
+        QUERY_DYNAMIC_PAGE_RE.test(pathname);
       if (hasSession || hasDynamicQuery || !CACHEABLE_PAGE_RE.test(pathname)) {
         response.headers.set('Cache-Control', 'private, no-cache');
       }
