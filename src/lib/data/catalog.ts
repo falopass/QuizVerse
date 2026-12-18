@@ -6,8 +6,10 @@
  * serializar preguntas ni la clave de respuestas.
  */
 
+import { unstable_cache } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { createPublicClient } from '@/lib/supabase/public';
+import { CATALOG_TAGS } from '@/lib/data/cache-tags';
 import { searchQueryTerms } from '@/lib/catalog/search-index';
 import { versionedStockCoverUrl } from '@/lib/data/stock-cover-manifest';
 import type { Database } from '@/types/database';
@@ -239,9 +241,8 @@ async function sumPublishedPlays(
   return { total, error: null };
 }
 
-/** Agregados públicos: cuatro counts y una suma, todo sobre filas publicadas. */
-export async function getCatalogStats(): Promise<CatalogStats> {
-  const supabase = await createClient();
+async function fetchCatalogStatsFromDb(): Promise<CatalogStats> {
+  const supabase = await getCatalogClient();
 
   const [total, en, es, trivia, personality, categories, plays] = await Promise.all([
     supabase.from('quizzes').select('id', { count: 'exact', head: true }).eq('status', 'published'),
@@ -291,4 +292,21 @@ export async function getCatalogStats(): Promise<CatalogStats> {
     categories: categories.count ?? 0,
     plays: totalPlays,
   };
+}
+
+const fetchCatalogStatsCached = unstable_cache(fetchCatalogStatsFromDb, ['catalog-stats'], {
+  revalidate: 300,
+  tags: [CATALOG_TAGS.quizzes, CATALOG_TAGS.categories],
+});
+
+/** Agregados públicos: cuatro counts y una suma, cacheados sin cookies. */
+export async function getCatalogStats(): Promise<CatalogStats> {
+  try {
+    return await fetchCatalogStatsCached();
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('incrementalCache')) {
+      return await fetchCatalogStatsFromDb();
+    }
+    throw error;
+  }
 }

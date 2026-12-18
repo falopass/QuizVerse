@@ -140,6 +140,17 @@ describe('proxy — public HTML cache policy', () => {
     expect(res.headers.get('cache-control')).toBe('private, no-cache');
   });
 
+  it('allows pure tracking params on category hubs and keeps functional params private', async () => {
+    const tracked = await proxy(req('/es/category/trivia?utm_source=google&fbclid=1&srsltid=2'));
+    expect(tracked.headers.get('cache-control')).toBeNull();
+
+    const mixed = await proxy(req('/es/category/trivia?page=2&utm_source=google'));
+    expect(mixed.headers.get('cache-control')).toBe('private, no-cache');
+
+    const sorted = await proxy(req('/es/category/trivia?sort=new'));
+    expect(sorted.headers.get('cache-control')).toBe('private, no-cache');
+  });
+
   it('preserves an existing cache policy and Vary', async () => {
     const response = NextResponse.next();
     response.headers.set('Cache-Control', 's-maxage=300, stale-while-revalidate=86400');

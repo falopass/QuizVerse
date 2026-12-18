@@ -1,14 +1,62 @@
 const MEDIA_CACHE_TTL_CAP_SECONDS = 86400;
-const HTML_CACHE_TTL_CAP_SECONDS = 1800;
+const HTML_CACHE_TTL_CAP_SECONDS = 3600;
 
 const EXACT_MEDIA_PATHS = new Set([
   '/sitemap.xml',
+  '/api/sitemap',
   '/en/feed.xml',
   '/es/feed.xml',
   '/llms.txt',
   '/ads.txt',
   '/robots.txt',
 ]);
+
+// Parámetros de atribución/tracking puros: se ignoran en la clave de caché HTML
+// para que tráfico de campañas comparta la misma entrada. Cualquier otro query
+// param funcional (?page=, ?q=, ?sort=, ?tag=, _rsc, etc.) hace bypass.
+const TRACKING_QUERY_PARAMS = new Set([
+  'fbclid',
+  'gclid',
+  'gbraid',
+  'wbraid',
+  'dclid',
+  'msclkid',
+  'ttclid',
+  'twclid',
+  'srsltid',
+  'mc_cid',
+  'mc_eid',
+  'igshid',
+  '_ga',
+  '_gl',
+]);
+
+export function isTrackingQueryParam(name: string): boolean {
+  const lower = name.toLowerCase();
+  return lower.startsWith('utm_') || TRACKING_QUERY_PARAMS.has(lower);
+}
+
+function hasOnlyTrackingQueryParams(url: URL): boolean {
+  for (const key of url.searchParams.keys()) {
+    if (!isTrackingQueryParam(key)) return false;
+  }
+  return true;
+}
+
+export function edgeCacheKeyUrl(url: URL, group: EdgeCacheGroup, versionId?: string): URL {
+  const cacheKeyUrl = new URL(url.toString());
+  if (group === 'html') {
+    for (const key of [...new Set(cacheKeyUrl.searchParams.keys())]) {
+      if (isTrackingQueryParam(key)) {
+        cacheKeyUrl.searchParams.delete(key);
+      }
+    }
+    if (versionId) {
+      cacheKeyUrl.searchParams.set('__cf_v', versionId);
+    }
+  }
+  return cacheKeyUrl;
+}
 
 // Cualquier coincidencia es motivo de bypass: un falso positivo solo pierde
 // caché; un falso negativo podría guardar HTML privado o específico de sesión.
@@ -87,7 +135,7 @@ export function edgeCacheGroupForRequest(
   if (request.headers.has('authorization')) return null;
 
   if (isMediaPath(url.pathname)) return 'media';
-  if (url.search === '' && isPublicHtmlPath(url.pathname)) return 'html';
+  if (hasOnlyTrackingQueryParams(url) && isPublicHtmlPath(url.pathname)) return 'html';
   return null;
 }
 

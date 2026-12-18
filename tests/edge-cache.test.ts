@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   buildEdgeCacheResponse,
   edgeCacheGroupForRequest,
+  edgeCacheKeyUrl,
   edgeCacheResponseTtlSeconds,
+  edgeCacheTtlCapSeconds,
 } from '../cloudflare/edge-cache';
 
 function request(path: string, init?: RequestInit): Request {
@@ -16,13 +18,23 @@ describe('edgeCacheGroupForRequest', () => {
     expect(edgeCacheGroupForRequest(request('/api/og/result/es/foo'))).toBe('media');
     expect(edgeCacheGroupForRequest(request('/en/quiz/foo/opengraph-image'))).toBe('media');
     expect(edgeCacheGroupForRequest(request('/sitemap.xml'))).toBe('media');
+    expect(edgeCacheGroupForRequest(request('/api/sitemap'))).toBe('media');
     expect(edgeCacheGroupForRequest(request('/es/feed.xml'))).toBe('media');
   });
 
-  it('acepta HTML público solo sin query', () => {
+  it('acepta HTML público sin query o solo con parámetros de tracking', () => {
     expect(edgeCacheGroupForRequest(request('/en'))).toBe('html');
     expect(edgeCacheGroupForRequest(request('/es/quiz/foo'))).toBe('html');
+    expect(
+      edgeCacheGroupForRequest(
+        request('/es/quiz/foo?utm_source=google&fbclid=1&gclid=2&srsltid=3&mc_cid=4&mc_eid=5')
+      )
+    ).toBe('html');
     expect(edgeCacheGroupForRequest(request('/en/quiz?page=2'))).toBeNull();
+    expect(edgeCacheGroupForRequest(request('/en/quiz?page=2&utm_source=google'))).toBeNull();
+    expect(edgeCacheGroupForRequest(request('/en/quiz?q=marvel'))).toBeNull();
+    expect(edgeCacheGroupForRequest(request('/en/quiz?sort=new'))).toBeNull();
+    expect(edgeCacheGroupForRequest(request('/en/quiz?tag=anime'))).toBeNull();
   });
 
   it('excluye sesión, RSC, métodos no-GET y rutas privadas o de juego', () => {
@@ -65,11 +77,12 @@ describe('edgeCacheResponseTtlSeconds', () => {
     expect(edgeCacheResponseTtlSeconds(response, 86400)).toBe(86400);
   });
 
-  it('acota HTML ISR al tope de 1800 segundos', () => {
+  it('acota HTML ISR al tope de 3600 segundos', () => {
     const response = new Response('ok', {
-      headers: { 'Cache-Control': 's-maxage=3600, stale-while-revalidate=2592000' },
+      headers: { 'Cache-Control': 's-maxage=7200, stale-while-revalidate=2592000' },
     });
-    expect(edgeCacheResponseTtlSeconds(response, 1800)).toBe(1800);
+    expect(edgeCacheTtlCapSeconds('html')).toBe(3600);
+    expect(edgeCacheResponseTtlSeconds(response, 3600)).toBe(3600);
   });
 
   it('respeta CDN-Cache-Control cuando es más específico', () => {
@@ -93,8 +106,19 @@ describe('edgeCacheResponseTtlSeconds', () => {
       new Response('ok', { headers: { 'Cache-Control': 'no-store' } }),
       new Response('ok', { headers: { 'Cache-Control': 'public, max-age=0' } }),
     ]) {
-      expect(edgeCacheResponseTtlSeconds(response, 1800)).toBe(0);
+      expect(edgeCacheResponseTtlSeconds(response, 3600)).toBe(0);
     }
+  });
+});
+
+describe('edgeCacheKeyUrl', () => {
+  it('elimina parámetros de tracking en HTML y agrega versión del Worker', () => {
+    const key = edgeCacheKeyUrl(
+      new URL('https://quizverse.org/es/quiz/foo?utm_source=x&FBCLID=1&srsltid=2'),
+      'html',
+      'v123'
+    );
+    expect(key.toString()).toBe('https://quizverse.org/es/quiz/foo?__cf_v=v123');
   });
 });
 
@@ -102,14 +126,14 @@ describe('buildEdgeCacheResponse', () => {
   it('normaliza Vary, acota la política shared-cache y marca el HIT', () => {
     const source = new Response('ok', {
       headers: {
-        'Cache-Control': 's-maxage=3600, stale-while-revalidate=2592000',
+        'Cache-Control': 's-maxage=7200, stale-while-revalidate=2592000',
         Vary: 'RSC, Next-Router-State-Tree',
       },
     });
-    const cached = buildEdgeCacheResponse(source, 1800);
+    const cached = buildEdgeCacheResponse(source, 3600);
 
     expect(cached.headers.get('Vary')).toBe('Accept-Encoding');
-    expect(cached.headers.get('Cache-Control')).toBe('public, max-age=0, s-maxage=1800');
+    expect(cached.headers.get('Cache-Control')).toBe('public, max-age=0, s-maxage=3600');
     expect(cached.headers.get('x-edge-cache')).toBe('HIT');
   });
 });
