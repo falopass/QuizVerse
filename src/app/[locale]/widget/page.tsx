@@ -6,7 +6,7 @@ import { breadcrumbNode, buildGraph, faqNode, webPageNode } from '@/lib/seo/stru
 import { EmbedBuilder } from '@/components/widget/embed-builder';
 import type { EmbedBuilderLabels } from '@/components/widget/embed-builder';
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 const TITLES = {
   es: 'Pon un quiz de QuizVerse en tu web',
