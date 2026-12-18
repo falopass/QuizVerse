@@ -38,6 +38,9 @@ function envValue(plain: string, publicName: string): string | null {
 /** Optional: only emitted when the handle actually belongs to the project. */
 export const TWITTER_HANDLE = envValue('TWITTER_HANDLE', 'NEXT_PUBLIC_TWITTER_HANDLE');
 
+/** Public editorial contact email (shown on /[locale]/contact). */
+export const CONTACT_EMAIL = 'hello@quizverse.org';
+
 /** Verified creator & repository entity URLs (see README.md). */
 export const CREATOR_NAME = 'Diego Bravo Opazo';
 export const CREATOR_GITHUB_URL = 'https://github.com/falopass';

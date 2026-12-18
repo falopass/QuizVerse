@@ -3,6 +3,7 @@ import type { Category, Quiz } from '@/types/quiz';
 import { getLocalizedDifficultyLabel, getLocalizedTypeLabel } from '@/lib/i18n/catalog';
 import {
   BRAND_LOGO,
+  CONTACT_EMAIL,
   CREATOR_NAME,
   CREATOR_SAME_AS,
   ORGANIZATION_SAME_AS,
@@ -50,7 +51,19 @@ export function organizationNode(): JsonLdNode {
     alternateName: 'QuizVerse.org',
     url: SITE_URL,
     description:
-      'Bilingual editorial quiz platform for pop culture trivia and personality tests in English and Spanish at quizverse.org.',
+      'Independent multilingual web platform for free trivia quizzes and personality tests in English and Spanish at quizverse.org, distinct from other products named QuizVerse.',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: CONTACT_EMAIL,
+      availableLanguage: ['en', 'es'],
+    },
+    knowsAbout: [
+      'Online trivia quizzes',
+      'Personality tests',
+      'Pop culture quizzes',
+      'Multilingual quiz games',
+    ],
     logo: {
       '@type': 'ImageObject',
       '@id': `${SITE_URL}/#logo`,
@@ -77,6 +90,9 @@ export function websiteNode(locale: Locale): JsonLdNode {
     '@id': `${SITE_URL}/#website`,
     url: SITE_URL,
     name: SITE_NAME,
+    alternateName: 'QuizVerse.org',
+    description:
+      'Independent multilingual web platform for free trivia quizzes and personality tests in English and Spanish at quizverse.org — distinct from other products named QuizVerse.',
     // Un solo @id para todo el sitio: declarar ambos idiomas evita que /en y
     // /es emitan el mismo nodo WebSite con `inLanguage` contradictorio.
     inLanguage: locale === 'es' ? ['es', 'en'] : ['en', 'es'],

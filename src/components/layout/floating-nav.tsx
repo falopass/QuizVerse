@@ -149,7 +149,12 @@ export function FloatingNav(props: FloatingNavProps) {
               primera pregunta. Explorar ya tiene su enlace, así que la píldora
               no repite /quiz. /random es un route handler 307, no una página
               RSC: sin prefetch el redirect resuelve al hacer clic. */}
-          <Link href={localizeHref(locale, '/random')} prefetch={false} className="arcade-pill">
+          <Link
+            href={localizeHref(locale, '/random')}
+            prefetch={false}
+            rel="nofollow"
+            className="arcade-pill"
+          >
             {labels.randomQuiz} <span aria-hidden="true">↗</span>
           </Link>
           <UserMenu locale={locale} />
@@ -194,6 +199,7 @@ export function FloatingNav(props: FloatingNavProps) {
             <Link
               href={localizeHref(locale, '/random')}
               prefetch={false}
+              rel="nofollow"
               className={cn(isActive('/random') && 'text-accent-primary')}
               aria-current={isActive('/random') ? 'page' : undefined}
               onClick={() => setOpen(false)}
