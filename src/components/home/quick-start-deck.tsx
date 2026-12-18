@@ -177,6 +177,7 @@ export function QuickStartDeck({ items, heading, previousLabel, nextLabel }: Qui
               }}
               href={item.href}
               prefetch={item.prefetch ? undefined : false}
+              rel={item.kind === 'random' ? 'nofollow' : undefined}
               className={cn('qv-l9-card', `qv-l9-card-${item.kind}`)}
               data-active={index === active ? 'true' : undefined}
               onFocus={() => setActive(index)}

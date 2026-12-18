@@ -17,5 +17,11 @@ export async function GET(request: Request, { params }: { params: Promise<{ loca
     locale,
     slug ? `/quiz/${encodeURIComponent(slug)}/play?mode=classic` : '/quiz'
   );
-  return NextResponse.redirect(new URL(target, request.url), 307);
+  return NextResponse.redirect(new URL(target, request.url), {
+    status: 307,
+    headers: {
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
+    },
+  });
 }
