@@ -27,7 +27,7 @@ import {
 
 // Igual que el resto de páginas públicas (ver #376): ni cookies(), ni
 // headers(), ni searchParams — la página queda cacheable al nivel del layout.
-export const revalidate = 300;
+export const revalidate = 3600;
 
 // Sin `generateStaticParams` Next trata la ruta dinámica como totalmente dinámica
 // (`no-store`) aunque haya `revalidate`. Devolver [] no prerenderiza nada en el

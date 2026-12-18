@@ -161,7 +161,7 @@ describe('LocalizedCategoryPage · render', () => {
   });
 
   it('deja la página 1 en ISR bajo demanda', () => {
-    expect(revalidate).toBe(300);
+    expect(revalidate).toBe(3600);
     expect(generateStaticParams()).toEqual([]);
   });
 
