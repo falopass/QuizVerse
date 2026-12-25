@@ -422,7 +422,7 @@ Pipeline-only (scripts, not the Worker): `SUPABASE_DB_URL`, `SEED_*`, `STOCK_COV
 
 ### Production smoke
 
-`scripts/smoke-prod.sh` curl-checks the deployed site (local homes, explore, a quiz detail, play/result, OG, sitemap, robots, `/feed.xml` and `/explore` redirects, real 404s incl. Googlebot UA, and asserts the `/play` HTML never leaks `is_correct`). `.github/workflows/smoke.yml` runs it every 30 min, on `workflow_dispatch` and after each push to `main` (with a wait + retries while Workers Builds publishes). Run by hand: `scripts/smoke-prod.sh [base-url]`.
+`scripts/smoke-prod.sh` curl-checks the deployed site (local homes, explore, a quiz detail, play/result, OG, sitemap, robots, `/feed.xml` and `/explore` redirects, real 404s incl. Googlebot UA, and asserts the `/play` HTML never leaks `is_correct`). `.github/workflows/smoke.yml` runs it every 30 min, on `workflow_dispatch` and after each push to `main` (with a wait + retries while Workers Builds publishes). Run by hand: `scripts/smoke-prod.sh [base-url]`. En Actions usa la dirección interna del Worker (secreto `ORIGEN_WORKER`), porque el WAF del dominio público responde 403 a `curl`; no escribas esa dirección en el repo, que es público.
 
 Product direction: editorial, bilingual, discovery-oriented, ad-supported. NOT a generic quiz template grid.
 

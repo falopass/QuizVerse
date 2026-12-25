@@ -26,7 +26,9 @@ describe('next.config headers()', () => {
     const csp = headerValue(normal, 'Content-Security-Policy-Report-Only');
     expect(csp).toBeDefined();
     expect(csp).toContain("default-src 'self'");
-    expect(csp).toContain("script-src 'self' 'unsafe-inline'");
+    expect(csp).toContain(
+      "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com"
+    );
     expect(csp).toContain("connect-src 'self' https://*.supabase.co");
     expect(csp).toContain("img-src 'self' data: blob:");
     expect(csp).toContain("frame-ancestors 'none'");
@@ -69,6 +71,8 @@ describe('next.config headers()', () => {
 
     expect(csp).not.toContain('googlesyndication');
     expect(csp).not.toContain('doubleclick');
+    expect(csp).not.toContain('fundingchoicesmessages');
+    expect(csp).not.toContain('gstatic');
     expect(csp).not.toContain('frame-src');
   });
 
@@ -86,6 +90,8 @@ describe('next.config headers()', () => {
       'frame-src https://googleads.g.doubleclick.net https://tpc.googlesyndication.com'
     );
     expect(csp).toContain('https://*.googlesyndication.com https://*.doubleclick.net');
+    expect(csp).toContain("font-src 'self' https://fonts.gstatic.com");
+    expect(csp).toContain('https://fundingchoicesmessages.google.com');
   });
 
   it('also opens AdSense origins when only the server publisher is set', async () => {

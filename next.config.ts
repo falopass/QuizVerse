@@ -92,6 +92,12 @@ function supabaseConnectSrc(): string {
  * AdSense: si `ADSENSE_PUBLISHER_ID` o `NEXT_PUBLIC_ADSENSE_PUBLISHER_ID` están
  * definidos en el build se añaden sus orígenes (script, img, frame y connect).
  * Sin publisher la CSP queda igual y los slots ni siquiera se renderizan.
+ * Funding Choices es el mensaje de consentimiento de AdSense: carga su propio
+ * script y las fuentes de Google.
+ *
+ * `static.cloudflareinsights.com` es la analítica que Cloudflare inserta sola.
+ * Sin estos orígenes, cada visita mandaba decenas de reportes de cosas
+ * permitidas y tapaba los que importan.
  *
  * `frameAncestors`: `"'none'"` reproduce el X-Frame-Options: DENY de las rutas
  * normales; las rutas `/embed/{en,es}/*` lo omiten para seguir siendo
@@ -118,18 +124,18 @@ function contentSecurityPolicy(frameAncestors: string | null): string {
     "default-src 'self'",
     // Next.js serializa el payload RSC con <script> inline; sin un nonce por
     // request (middleware) no hay alternativa a 'unsafe-inline' aquí.
-    `script-src 'self' 'unsafe-inline'${ads ? ' https://pagead2.googlesyndication.com' : ''}`,
+    `script-src 'self' 'unsafe-inline'${ads ? ' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com' : ''} https://static.cloudflareinsights.com`,
     // Observación: bloquea handlers inline (onclick=...) sin romper los <script>
     // de hidratación de Next.js. Se mide en report-only antes de mover a enforce.
     "script-src-attr 'none'",
     // Tailwind y los estilos en línea de Framer Motion los necesitan.
-    "style-src 'self' 'unsafe-inline'",
+    `style-src 'self' 'unsafe-inline'${ads ? ' https://fonts.googleapis.com' : ''}`,
     // Mismos hosts que images.remotePatterns; las covers stock se sirven
     // same-origin vía /stock-covers/ y las procedurales vía /covers/.
     `img-src ${imgSources}`,
-    // next/font auto-aloja las fuentes en build.
-    "font-src 'self'",
-    `connect-src 'self' ${supabaseOrigin}${ads ? ' https://*.googlesyndication.com https://*.doubleclick.net' : ''}`,
+    // next/font auto-aloja las fuentes en build; gstatic es solo de AdSense.
+    `font-src 'self'${ads ? ' https://fonts.gstatic.com' : ''}`,
+    `connect-src 'self' ${supabaseOrigin}${ads ? ' https://*.googlesyndication.com https://*.doubleclick.net https://fundingchoicesmessages.google.com' : ''}`,
     "media-src 'self'",
     "worker-src 'self'",
     "manifest-src 'self'",

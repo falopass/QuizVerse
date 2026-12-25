@@ -13,7 +13,9 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     env:
-      SMOKE_BASE_URL: https://quizverse.org
+      # Por la dirección interna del worker: en el dominio público, el WAF
+      # responde 403 a curl y este control salía siempre en rojo.
+      SMOKE_BASE_URL: ${{ secrets.ORIGEN_WORKER || 'https://quizverse.org' }}
     steps:
       - uses: actions/checkout@v5
       - name: Smoke test
