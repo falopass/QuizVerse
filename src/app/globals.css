@@ -3559,6 +3559,42 @@ body:has(.cookie-consent-banner):not(:has(.arcade-play-page, .arcade-play-screen
 .qv-year-review-table tr:last-child td {
   border-bottom: none;
 }
+/* En móvil cada fila pasa a ficha: con cuatro columnas el dato quedaba en una
+   franja mínima y la fuente fuera de pantalla. */
+@media (max-width: 640px) {
+  .qv-year-review-table,
+  .qv-year-review-table tbody,
+  .qv-year-review-table tr,
+  .qv-year-review-table td {
+    display: block;
+  }
+  .qv-year-review-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .qv-year-review-table tr {
+    padding: 14px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .qv-year-review-table tr:last-child {
+    border-bottom: none;
+  }
+  .qv-year-review-table td {
+    padding: 4px 0 0;
+    border-bottom: none;
+  }
+  .qv-year-review-table td:nth-child(-n + 2) {
+    display: inline;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .qv-year-review-table td:nth-child(2)::before {
+    content: ' · ';
+  }
+}
 .qv-year-review-table a,
 .qv-year-review-outlook a {
   color: var(--accent-primary);
