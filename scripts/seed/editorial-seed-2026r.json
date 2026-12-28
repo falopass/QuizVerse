@@ -267,7 +267,7 @@
             { "id": "c", "text": "Ascent", "is_correct": false },
             { "id": "d", "text": "Split", "is_correct": false }
           ],
-          "explanation": "Haven is the only standard map with sites A, B and C, which stretches defences thin."
+          "explanation": "Haven was the first standard map with sites A, B and C; Lotus joined in January 2023."
         },
         {
           "id": "q6",
@@ -368,7 +368,7 @@
             { "id": "c", "text": "Ascent", "is_correct": false },
             { "id": "d", "text": "Split", "is_correct": false }
           ],
-          "explanation": "Haven es el único mapa estándar con puntos A, B y C, lo que estira mucho la defensa."
+          "explanation": "Haven fue el primer mapa estándar con puntos A, B y C; después se sumó Lotus en enero de 2023."
         },
         {
           "id": "q6",

@@ -530,7 +530,7 @@
         },
         {
           "id": "q2",
-          "question": "Liberty City, la ciudad de GTA III, está inspirada en qué ciudad real?",
+          "question": "¿Liberty City, la ciudad de GTA III, está inspirada en qué ciudad real?",
           "options": [
             { "id": "a", "text": "Chicago", "is_correct": false },
             { "id": "b", "text": "Nueva York", "is_correct": true },

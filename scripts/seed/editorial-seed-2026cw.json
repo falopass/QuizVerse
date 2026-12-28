@@ -265,7 +265,7 @@
         },
         {
           "id": "q5",
-          "question": "What is the name of the main villain in the 1990 Christmas film Home Alone?",
+          "question": "What is the name of the main villains in the 1990 Christmas film Home Alone?",
           "options": [
             { "id": "a", "text": "The Wet Bandits (Harry and Marv)", "is_correct": true },
             { "id": "b", "text": "The Sticky Twins", "is_correct": false },

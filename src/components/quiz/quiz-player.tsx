@@ -1146,7 +1146,7 @@ export function QuizPlayer({
                     // Un toque responde: la selección y el veredicto van juntos.
                     void submitCurrentAnswer(optionId);
                   }}
-                  showExplanation={gameMode === 'practice'}
+                  showExplanation={gameMode !== 'timed'}
                   disabled={hasAnsweredCurrent || isCheckingAnswer}
                   isChecking={isCheckingAnswer}
                   showFeedback={showFeedback}
