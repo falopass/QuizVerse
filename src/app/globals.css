@@ -3458,36 +3458,18 @@ body:has(.cookie-consent-banner):not(:has(.arcade-play-page, .arcade-play-screen
 .qv-host-print-header {
   display: none;
 }
-.qv-host-difficulty-note {
-  margin-bottom: 18px;
-  font-size: 13px;
-  color: var(--text-secondary);
-}
 .qv-host-round + .qv-host-round {
   margin-top: 24px;
   padding-top: 20px;
   border-top: 1px solid var(--border-subtle);
 }
 .qv-host-round-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
   margin-bottom: 12px;
 }
 .qv-host-round-head h4 {
   font-size: 16px;
   font-weight: 700;
   color: var(--text-primary);
-}
-.qv-host-round-badge {
-  border: 1px solid var(--border-subtle);
-  border-radius: 999px;
-  padding: 3px 10px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent-primary);
 }
 .qv-host-question-list {
   display: grid;
@@ -3659,15 +3641,14 @@ body:has(.cookie-consent-banner):not(:has(.arcade-play-page, .arcade-play-screen
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
-  .qv-host-print-header h3 {
+  .qv-host-print-title {
     margin-top: 4px;
     font-size: 20px;
     font-weight: 700;
     color: #111111;
   }
   .qv-host-print-meta,
-  .qv-host-print-url,
-  .qv-host-difficulty-note {
+  .qv-host-print-url {
     font-size: 11px;
     color: #444444 !important;
   }
@@ -3677,10 +3658,6 @@ body:has(.cookie-consent-banner):not(:has(.arcade-play-page, .arcade-play-screen
   .qv-host-round-head h4,
   .qv-host-question-text,
   .qv-host-answer-sheet h3 {
-    color: #111111 !important;
-  }
-  .qv-host-round-badge {
-    border-color: #111111 !important;
     color: #111111 !important;
   }
   .qv-host-q-num {

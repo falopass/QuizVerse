@@ -8,6 +8,7 @@ import { ReportButton } from '@/components/shared/report-button';
 import { LikeButton } from '@/components/shared/like-button';
 import { AdSlot } from '@/components/shared/ad-slot';
 import { QuizComments } from '@/components/quiz/quiz-comments';
+import { OutdatedQuestionsNotice } from '@/components/quiz/outdated-questions-notice';
 import { QuizHostSheet } from '@/components/quiz/quiz-host-sheet';
 import { PersonalityEntertainmentNotice } from '@/components/quiz/personality-entertainment-notice';
 import { InviteBar } from '@/components/shared/invite-bar';
@@ -20,9 +21,10 @@ import {
   getQuizClusterBlock,
 } from '@/lib/data/internal-links';
 import { getStockCoverEntry } from '@/lib/data/stock-cover-manifest';
-import { getYearReview2026 } from '@/lib/data/year-review-2026';
+import { formatReviewDate, getYearReview2026 } from '@/lib/data/year-review-2026';
 import { LAUNCH_QUIZZES } from '@/lib/data/launch-catalog';
 import { buildHostRounds } from '@/lib/quiz/host-sheet';
+import { getOutdatedQuestionsKind } from '@/lib/quiz/outdated-questions';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import { getLocaleFromParam } from '@/lib/i18n/server';
 import { localizeHref } from '@/lib/i18n/navigation';
@@ -141,7 +143,10 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
   const questions = quiz.questions.slice(0, PREVIEW_QUESTIONS);
   const results = quiz.results?.slice(0, PREVIEW_RESULTS) ?? [];
   const difficultyLabel = getLocalizedDifficultyLabel(quiz.difficulty, locale);
-  const hostRounds = buildHostRounds(quiz.questions, quiz.difficulty, locale);
+  const isTrivia = quiz.quiz_type === 'trivia';
+  const outdatedKind = getOutdatedQuestionsKind(quiz.slug, quiz.questions);
+  // Solo trivias, y nunca para imprimir preguntas que sabemos incorrectas.
+  const hostRounds = isTrivia && !outdatedKind ? buildHostRounds(quiz.questions, locale) : [];
   const yearReview = getYearReview2026(quiz.slug);
 
   return (
@@ -209,6 +214,13 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
           {quiz.quiz_type === 'personality' ? (
             <PersonalityEntertainmentNotice locale={locale} />
           ) : null}
+          {outdatedKind ? (
+            <OutdatedQuestionsNotice
+              kind={outdatedKind}
+              locale={locale}
+              factsHref={yearReview ? '#year-review-2026' : undefined}
+            />
+          ) : null}
           {quiz.creator ? (
             <p className="arcade-attribution">
               {es ? 'por' : 'by'}{' '}
@@ -255,10 +267,12 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
               <dt>{dictionary.arcade.language}</dt>
               <dd>{getLocalizedLanguageLabel(quiz.language, locale)}</dd>
             </div>
-            <div>
-              <dt>{es ? 'Dificultad' : 'Difficulty'}</dt>
-              <dd>{difficultyLabel}</dd>
-            </div>
+            {isTrivia && (
+              <div>
+                <dt>{es ? 'Dificultad' : 'Difficulty'}</dt>
+                <dd>{difficultyLabel}</dd>
+              </div>
+            )}
             {quiz.category && (
               <div>
                 <dt>{es ? 'Categoría' : 'Category'}</dt>
@@ -347,7 +361,6 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
         estimatedMinutes={quiz.estimated_minutes}
         quizUrl={`${SITE_URL}${canonicalPath}`}
         practiceHref={localizeHref(locale, `/quiz/${quiz.slug}/play?mode=practice`)}
-        isTrivia={quiz.quiz_type === 'trivia'}
         rounds={hostRounds}
       />
 
@@ -370,7 +383,7 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
               <tbody>
                 {yearReview.entries.map((entry) => (
                   <tr key={`${entry.date}-${entry.sourceLabel}`}>
-                    <td className="whitespace-nowrap">{entry.date}</td>
+                    <td className="whitespace-nowrap">{formatReviewDate(entry.date, locale)}</td>
                     <td className="whitespace-nowrap">{entry.category[locale]}</td>
                     <td>{entry.fact[locale]}</td>
                     <td>
@@ -388,7 +401,7 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
             <ul>
               {yearReview.outlookItems.map((item) => (
                 <li key={item.sourceUrl}>
-                  <strong>{item.date}</strong> · {item.fact[locale]}{' '}
+                  <strong>{formatReviewDate(item.date, locale)}</strong> · {item.fact[locale]}{' '}
                   <a href={item.sourceUrl} rel="noopener noreferrer" target="_blank">
                     ({item.sourceLabel})
                   </a>
@@ -397,8 +410,8 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
             </ul>
             <p className="qv-year-review-verified">
               {es
-                ? `Datos comprobados hasta el ${yearReview.updatedThrough} (lectura del ${yearReview.verifiedOn}).`
-                : `Facts checked through ${yearReview.updatedThrough} (read on ${yearReview.verifiedOn}).`}
+                ? `Datos comprobados el ${formatReviewDate(yearReview.verifiedOn, locale, 'long')}.`
+                : `Facts checked on ${formatReviewDate(yearReview.verifiedOn, locale, 'long')}.`}
             </p>
           </div>
         </section>

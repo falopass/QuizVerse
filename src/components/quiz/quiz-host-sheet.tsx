@@ -14,7 +14,6 @@ interface QuizHostSheetProps {
   estimatedMinutes: number;
   quizUrl: string;
   practiceHref: string;
-  isTrivia: boolean;
   rounds: HostSheetRound[];
 }
 
@@ -27,7 +26,6 @@ export function QuizHostSheet({
   estimatedMinutes,
   quizUrl,
   practiceHref,
-  isTrivia,
   rounds,
 }: QuizHostSheetProps) {
   const detailsRef = React.useRef<HTMLDetailsElement | null>(null);
@@ -69,8 +67,8 @@ export function QuizHostSheet({
           </h2>
           <p>
             {es
-              ? `Organiza las ${questionCount} preguntas en ${rounds.length} ${rounds.length === 1 ? 'ronda' : 'rondas'} con dificultad sugerida y una hoja en blanco aparte para que los jugadores anoten sus respuestas.`
-              : `Organises all ${questionCount} questions into ${rounds.length} ${rounds.length === 1 ? 'round' : 'rounds'} with suggested difficulty and a separate blank answer sheet for players.`}
+              ? `Organiza las ${questionCount} preguntas en ${rounds.length} ${rounds.length === 1 ? 'ronda' : 'rondas'} y añade una hoja en blanco aparte para que los jugadores anoten sus respuestas.`
+              : `Organizes all ${questionCount} questions into ${rounds.length} ${rounds.length === 1 ? 'round' : 'rounds'} and adds a separate blank answer sheet for players.`}
           </p>
         </div>
         <div className="qv-host-sheet-actions">
@@ -81,39 +79,31 @@ export function QuizHostSheet({
           >
             {es ? 'Imprimir / Guardar PDF' : 'Print / Save PDF'}
           </button>
-          {isTrivia && (
-            <Link href={practiceHref} className="arcade-back qv-host-practice-link">
-              {es
-                ? 'Ver respuestas y explicaciones en modo Práctica ↗'
-                : 'Answers & explanations in Practice mode ↗'}
-            </Link>
-          )}
+          <Link href={practiceHref} className="arcade-back qv-host-practice-link">
+            {es
+              ? 'Ver respuestas y explicaciones en modo Práctica ↗'
+              : 'Answers & explanations in Practice mode ↗'}
+          </Link>
         </div>
       </div>
 
       <details ref={detailsRef} className="qv-host-details">
         <summary className="qv-host-summary">
           {es
-            ? `Desplegar guion de lectura (${questionCount} preguntas por ronda)`
-            : `Show read-aloud script (${questionCount} questions by round)`}
+            ? `Desplegar guion de lectura (${questionCount} preguntas en rondas)`
+            : `Show read-aloud script (${questionCount} questions in rounds)`}
         </summary>
 
         <div className="qv-host-sheet-body">
           <header className="qv-host-print-header">
             <p className="qv-host-print-brand">QuizVerse</p>
-            <h3>{title}</h3>
+            <p className="qv-host-print-title">{title}</p>
             <p className="qv-host-print-meta">
-              {typeLabel} · {es ? 'Dificultad base' : 'Base difficulty'}: {difficultyLabel} ·{' '}
-              {questionCount} {es ? 'preguntas' : 'questions'} · {estimatedMinutes} min
+              {typeLabel} · {es ? 'Dificultad' : 'Difficulty'}: {difficultyLabel} · {questionCount}{' '}
+              {es ? 'preguntas' : 'questions'} · {estimatedMinutes} min
             </p>
             <p className="qv-host-print-url">{quizUrl}</p>
           </header>
-
-          <p className="qv-host-difficulty-note">
-            {es
-              ? 'La dificultad por ronda es una progresión sugerida para jugar en grupo a partir del nivel general del quiz.'
-              : 'Per-round difficulty is a suggested pacing guide derived from the quiz’s overall difficulty level.'}
-          </p>
 
           {rounds.map((round) => (
             <div key={round.roundNumber} className="qv-host-round">
@@ -121,17 +111,12 @@ export function QuizHostSheet({
                 <h4>
                   {es ? `Ronda ${round.roundNumber}` : `Round ${round.roundNumber}`} · {round.label}
                 </h4>
-                <span className="qv-host-round-badge">
-                  {es ? 'Dificultad' : 'Difficulty'}: {round.difficultyLabel}
-                </span>
               </div>
               <ol className="qv-host-question-list">
                 {round.questions.map((item) => (
                   <li key={item.id} className="qv-host-question-item">
                     <p className="qv-host-question-text">
-                      <span className="qv-host-q-num">
-                        {String(item.number).padStart(2, '0')}.
-                      </span>{' '}
+                      <span className="qv-host-q-num">{String(item.number).padStart(2, '0')}.</span>{' '}
                       {item.question}
                     </p>
                     {item.options.length > 0 && (
@@ -150,7 +135,7 @@ export function QuizHostSheet({
           ))}
 
           <div className="qv-host-answer-sheet">
-            <h3>{es ? 'Hoja de respuestas (apartado)' : 'Blank answer sheet (separate)'}</h3>
+            <h3>{es ? 'Hoja de respuestas en blanco' : 'Blank answer sheet'}</h3>
             <p className="qv-host-answer-note">
               {es
                 ? `Equipo / jugador: __________________________   Puntaje: ____ / ${questionCount}`
@@ -164,13 +149,11 @@ export function QuizHostSheet({
                 </li>
               ))}
             </ol>
-            {isTrivia && (
-              <p className="qv-host-key-pointer">
-                {es
-                  ? `Para comprobar las respuestas correctas y leer la explicación breve de cada una, abre el modo Práctica en ${quizUrl}/play?mode=practice.`
-                  : `To check the verified answers and brief explanations without spoiling the sheet, open Practice mode at ${quizUrl}/play?mode=practice.`}
-              </p>
-            )}
+            <p className="qv-host-key-pointer">
+              {es
+                ? `Para ver las respuestas correctas y la explicación breve de cada una, abre el modo Práctica en ${quizUrl}/play?mode=practice.`
+                : `To see the correct answers and a brief explanation of each one, open Practice mode at ${quizUrl}/play?mode=practice.`}
+            </p>
           </div>
         </div>
       </details>

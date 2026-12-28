@@ -1,5 +1,5 @@
 /**
- * Cronología verificada de cultura pop 2026 (hasta el 27 de diciembre de 2026)
+ * Cronología verificada de cultura pop 2026 (hasta el 28 de diciembre de 2026)
  * y hitos confirmados para 2027, con fuentes comprobadas el 2026-12-28.
  *
  * Puro, sin I/O: solo se muestra en las fichas de cultura pop 2026 en inglés
@@ -19,7 +19,6 @@ export interface YearReviewEntry {
 
 export interface YearReview2026 {
   slug: string;
-  updatedThrough: string;
   verifiedOn: string;
   heading: Record<Locale, string>;
   intro: Record<Locale, string>;
@@ -125,11 +124,11 @@ const VERIFIED_ENTRIES_2026: readonly YearReviewEntry[] = [
     sourceUrl: 'https://en.wikipedia.org/wiki/The_Game_Awards_2026',
   },
   {
-    date: '2026-12-17',
+    date: '2026-12-28',
     category: { en: 'Film', es: 'Cine' },
     fact: {
-      en: 'Top worldwide box office of 2026 (through Dec 17): Spider-Man: Brand New Day ($2.54B), followed by The Odyssey ($1.81B) and Avengers: Doomsday ($1.55B).',
-      es: 'Taquilla mundial de 2026 (hasta el 17 de diciembre): Spider-Man: Brand New Day (2.540 M$), seguida de The Odyssey (1.810 M$) y Avengers: Doomsday (1.550 M$).',
+      en: 'Top worldwide box office of 2026, as listed on 28 December: Spider-Man: Brand New Day ($2.54B), followed by The Odyssey ($1.81B) and Avengers: Doomsday ($1.55B, released on 18 December and still in theaters).',
+      es: 'Taquilla mundial de 2026, según los totales publicados al 28 de diciembre: Spider-Man: Brand New Day (2.540 M$), seguida de The Odyssey (1.810 M$) y Avengers: Doomsday (1.550 M$, estrenada el 18 de diciembre en Estados Unidos y todavía en cines).',
     },
     sourceLabel: 'Wikipedia — 2026 in film',
     sourceUrl: 'https://en.wikipedia.org/wiki/2026_in_film',
@@ -159,19 +158,33 @@ const CONFIRMED_OUTLOOK_2027: readonly YearReviewEntry[] = [
   },
 ];
 
+/** Fecha legible para la tabla; los valores que no son un día (p. ej. «2027») pasan igual. */
+export function formatReviewDate(
+  value: string,
+  locale: Locale,
+  month: 'short' | 'long' = 'short'
+): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  return new Intl.DateTimeFormat(locale === 'es' ? 'es-ES' : 'en-US', {
+    day: 'numeric',
+    month,
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${value}T00:00:00Z`));
+}
+
 export function getYearReview2026(slug: string): YearReview2026 | null {
   if (!TARGET_SLUGS.has(slug)) return null;
   return {
     slug,
-    updatedThrough: '2026-12-27',
     verifiedOn: '2026-12-28',
     heading: {
       en: 'Verified 2026 pop culture timeline',
       es: 'Cronología verificada de la cultura pop 2026',
     },
     intro: {
-      en: 'Key 2026 winners, box office milestones and launches checked through 27 December 2026, with direct sources below.',
-      es: 'Principales ganadores, taquilla y lanzamientos de 2026 comprobados hasta el 27 de diciembre de 2026, con sus fuentes directas.',
+      en: 'Key 2026 winners, box office milestones and launches checked through 28 December 2026, with direct sources below.',
+      es: 'Principales ganadores, taquilla y lanzamientos de 2026 comprobados hasta el 28 de diciembre de 2026, con sus fuentes directas.',
     },
     entries: VERIFIED_ENTRIES_2026,
     outlookHeading: {
