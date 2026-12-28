@@ -28,6 +28,7 @@ const CATEGORIES = new Set([
 const NON_EDITORIAL_SQL = new Set([
   'audit-export.sql',
   'fix-seo-audit-fact-checks.sql',
+  'correccion-2026-12-28.sql',
   'neutral-spanish.sql',
   'quizverse-bootstrap.sql',
 ]);

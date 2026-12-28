@@ -8,6 +8,8 @@ import { ReportButton } from '@/components/shared/report-button';
 import { LikeButton } from '@/components/shared/like-button';
 import { AdSlot } from '@/components/shared/ad-slot';
 import { QuizComments } from '@/components/quiz/quiz-comments';
+import { OutdatedQuestionsNotice } from '@/components/quiz/outdated-questions-notice';
+import { QuizHostSheet } from '@/components/quiz/quiz-host-sheet';
 import { PersonalityEntertainmentNotice } from '@/components/quiz/personality-entertainment-notice';
 import { InviteBar } from '@/components/shared/invite-bar';
 import { QuizCoverArt } from '@/components/shared/quiz-cover-art';
@@ -19,12 +21,16 @@ import {
   getQuizClusterBlock,
 } from '@/lib/data/internal-links';
 import { getStockCoverEntry } from '@/lib/data/stock-cover-manifest';
+import { formatReviewDate, getYearReview2026 } from '@/lib/data/year-review-2026';
 import { LAUNCH_QUIZZES } from '@/lib/data/launch-catalog';
+import { buildHostRounds } from '@/lib/quiz/host-sheet';
+import { getOutdatedQuestionsKind } from '@/lib/quiz/outdated-questions';
 import { getDictionary } from '@/lib/i18n/dictionaries';
 import { getLocaleFromParam } from '@/lib/i18n/server';
 import { localizeHref } from '@/lib/i18n/navigation';
 import { formatMessage } from '@/lib/i18n/format';
 import {
+  getLocalizedDifficultyLabel,
   getLocalizedLanguageLabel,
   getLocalizedTypeLabel,
   localizeCategory,
@@ -136,6 +142,12 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
   const canonicalPath = quizPath(locale, quiz.slug);
   const questions = quiz.questions.slice(0, PREVIEW_QUESTIONS);
   const results = quiz.results?.slice(0, PREVIEW_RESULTS) ?? [];
+  const difficultyLabel = getLocalizedDifficultyLabel(quiz.difficulty, locale);
+  const isTrivia = quiz.quiz_type === 'trivia';
+  const outdatedKind = getOutdatedQuestionsKind(quiz.slug, quiz.questions);
+  // Solo trivias, y nunca para imprimir preguntas que sabemos incorrectas.
+  const hostRounds = isTrivia && !outdatedKind ? buildHostRounds(quiz.questions, locale) : [];
+  const yearReview = getYearReview2026(quiz.slug);
 
   return (
     <div className="arcade-wrap arcade-page arcade-detail-page">
@@ -202,6 +214,13 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
           {quiz.quiz_type === 'personality' ? (
             <PersonalityEntertainmentNotice locale={locale} />
           ) : null}
+          {outdatedKind ? (
+            <OutdatedQuestionsNotice
+              kind={outdatedKind}
+              locale={locale}
+              factsHref={yearReview ? '#year-review-2026' : undefined}
+            />
+          ) : null}
           {quiz.creator ? (
             <p className="arcade-attribution">
               {es ? 'por' : 'by'}{' '}
@@ -248,6 +267,12 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
               <dt>{dictionary.arcade.language}</dt>
               <dd>{getLocalizedLanguageLabel(quiz.language, locale)}</dd>
             </div>
+            {isTrivia && (
+              <div>
+                <dt>{es ? 'Dificultad' : 'Difficulty'}</dt>
+                <dd>{difficultyLabel}</dd>
+              </div>
+            )}
             {quiz.category && (
               <div>
                 <dt>{es ? 'Categoría' : 'Category'}</dt>
@@ -324,6 +349,71 @@ export async function QuizDetailPage({ params }: QuizDetailPageProps) {
               </li>
             ))}
           </ol>
+        </section>
+      )}
+
+      <QuizHostSheet
+        title={quiz.title}
+        locale={locale}
+        typeLabel={getLocalizedTypeLabel(quiz.quiz_type, locale)}
+        difficultyLabel={difficultyLabel}
+        questionCount={quiz.questions.length}
+        estimatedMinutes={quiz.estimated_minutes}
+        quizUrl={`${SITE_URL}${canonicalPath}`}
+        practiceHref={localizeHref(locale, `/quiz/${quiz.slug}/play?mode=practice`)}
+        rounds={hostRounds}
+      />
+
+      {yearReview && (
+        <section className="arcade-related qv-year-review" aria-labelledby="year-review-2026">
+          <div className="arcade-section-head">
+            <h2 id="year-review-2026">{yearReview.heading[locale]}</h2>
+            <p>{yearReview.intro[locale]}</p>
+          </div>
+          <div className="qv-year-review-table-wrap">
+            <table className="qv-year-review-table">
+              <thead>
+                <tr>
+                  <th scope="col">{es ? 'Fecha' : 'Date'}</th>
+                  <th scope="col">{es ? 'Área' : 'Category'}</th>
+                  <th scope="col">{es ? 'Hecho verificado' : 'Verified fact'}</th>
+                  <th scope="col">{es ? 'Fuente' : 'Source'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {yearReview.entries.map((entry) => (
+                  <tr key={`${entry.date}-${entry.sourceLabel}`}>
+                    <td className="whitespace-nowrap">{formatReviewDate(entry.date, locale)}</td>
+                    <td className="whitespace-nowrap">{entry.category[locale]}</td>
+                    <td>{entry.fact[locale]}</td>
+                    <td>
+                      <a href={entry.sourceUrl} rel="noopener noreferrer" target="_blank">
+                        {entry.sourceLabel}
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="qv-year-review-outlook">
+            <h3>{yearReview.outlookHeading[locale]}</h3>
+            <ul>
+              {yearReview.outlookItems.map((item) => (
+                <li key={item.sourceUrl}>
+                  <strong>{formatReviewDate(item.date, locale)}</strong> · {item.fact[locale]}{' '}
+                  <a href={item.sourceUrl} rel="noopener noreferrer" target="_blank">
+                    ({item.sourceLabel})
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="qv-year-review-verified">
+              {es
+                ? `Datos comprobados el ${formatReviewDate(yearReview.verifiedOn, locale, 'long')}.`
+                : `Facts checked on ${formatReviewDate(yearReview.verifiedOn, locale, 'long')}.`}
+            </p>
+          </div>
         </section>
       )}
 

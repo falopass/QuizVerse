@@ -3423,3 +3423,262 @@ body:has(.cookie-consent-banner):not(:has(.arcade-play-page, .arcade-play-screen
   --font-display: var(--font-archivo), Impact, sans-serif;
 }
 /* === fin QA final === */
+
+/* === Hoja imprimible / lectura en voz alta y cronología 2026 === */
+.qv-host-sheet-screen-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.qv-host-sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.qv-host-details {
+  margin-top: 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background: var(--bg-secondary);
+}
+.qv-host-summary {
+  cursor: pointer;
+  padding: 14px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.qv-host-sheet-body {
+  border-top: 1px solid var(--border-subtle);
+  padding: 20px;
+}
+.qv-host-print-header {
+  display: none;
+}
+.qv-host-round + .qv-host-round {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+.qv-host-round-head {
+  margin-bottom: 12px;
+}
+.qv-host-round-head h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.qv-host-question-list {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.qv-host-question-text {
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.qv-host-q-num {
+  color: var(--accent-primary);
+  font-variant-numeric: tabular-nums;
+}
+.qv-host-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 6px 14px;
+  margin-top: 6px;
+  padding-left: 20px;
+  list-style: none;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.qv-host-answer-sheet {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--border-subtle);
+}
+.qv-host-answer-sheet h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.qv-host-answer-note,
+.qv-host-key-pointer {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.qv-host-answer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px 20px;
+  margin-top: 14px;
+  padding: 0;
+  list-style: none;
+}
+.qv-host-answer-grid li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.qv-host-answer-line {
+  flex: 1;
+  border-bottom: 1px solid var(--border-subtle);
+  min-height: 16px;
+}
+.qv-year-review-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background: var(--bg-secondary);
+}
+.qv-year-review-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+.qv-year-review-table th,
+.qv-year-review-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+.qv-year-review-table th {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+.qv-year-review-table tr:last-child td {
+  border-bottom: none;
+}
+.qv-year-review-table a,
+.qv-year-review-outlook a {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.qv-year-review-outlook {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background: var(--bg-secondary);
+}
+.qv-year-review-outlook h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.qv-year-review-outlook ul {
+  margin-top: 10px;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+.qv-year-review-verified {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  aside,
+  .cookie-consent-banner,
+  .arcade-detail,
+  .arcade-detail-trail,
+  .arcade-related:not(.qv-host-sheet),
+  .qv-host-sheet-screen-head,
+  .qv-host-summary,
+  .qv-host-key-pointer {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    padding: 0 !important;
+  }
+  .arcade-wrap,
+  .arcade-page,
+  .arcade-detail-page {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .qv-host-sheet {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .qv-host-details,
+  .qv-host-sheet-body {
+    display: block !important;
+    border: none !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .qv-host-print-header {
+    display: block !important;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #111111;
+  }
+  .qv-host-print-brand {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .qv-host-print-title {
+    margin-top: 4px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #111111;
+  }
+  .qv-host-print-meta,
+  .qv-host-print-url {
+    font-size: 11px;
+    color: #444444 !important;
+  }
+  .qv-host-round {
+    border-color: #cccccc !important;
+  }
+  .qv-host-round-head h4,
+  .qv-host-question-text,
+  .qv-host-answer-sheet h3 {
+    color: #111111 !important;
+  }
+  .qv-host-q-num {
+    color: #111111 !important;
+  }
+  .qv-host-options {
+    color: #222222 !important;
+  }
+  .qv-host-question-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .qv-host-answer-sheet {
+    break-before: page;
+    page-break-before: always;
+    border-top: none !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+  .qv-host-answer-line {
+    border-bottom-color: #222222 !important;
+  }
+}
+/* === fin hoja imprimible / cronología 2026 === */

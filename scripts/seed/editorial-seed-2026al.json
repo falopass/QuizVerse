@@ -1614,7 +1614,7 @@
             { "id": "c", "text": "Harry Potter and the Deathly Hallows", "is_correct": true },
             { "id": "d", "text": "Harry Potter and the Cursed Child", "is_correct": false }
           ],
-          "explanation": "Deathly Hallows sold about 15 million copies in its first 24 hours and closed the story Rowling began in 1997."
+          "explanation": "Deathly Hallows sold nearly 11 million copies across the US and UK in its first 24 hours and closed the story Rowling began in 1997."
         }
       ]
     },
@@ -1715,7 +1715,7 @@
             { "id": "c", "text": "Harry Potter y las Reliquias de la Muerte", "is_correct": true },
             { "id": "d", "text": "Harry Potter y el legado maldito", "is_correct": false }
           ],
-          "explanation": "Las Reliquias de la Muerte vendieron unos 15 millones de ejemplares en sus primeras 24 horas y cerraron la historia que Rowling empezó en 1997."
+          "explanation": "Las Reliquias de la Muerte vendieron cerca de 11 millones de ejemplares entre EE. UU. y el Reino Unido en sus primeras 24 horas y cerraron la historia que Rowling empezó en 1997."
         }
       ]
     }
